@@ -1,5 +1,15 @@
 # glpusa
 
+## New custom homepage (in progress)
+
+`public/index.html` is now a hand-written landing page (no Gatsby), styled by `public/assets/site.css` with `public/assets/site.js` for the hero video swap and the pill-dust particles. Layout: serif headline, floating Wegovy pill card ($29 seal), two cream program cards with phone mockups, trust strip, footer.
+
+Hero video: drop `hero.mp4` (+ optional `hero.webm`, `hero-poster.jpg`) into `public/media/` and the page uses it automatically; until then an animated sunlit-field placeholder shows. See `public/media/README.txt`.
+
+The previous Gatsby mirror homepage is in git history (commit b93b6b1); all other mirrored pages under `public/` are untouched.
+
+---
+
 Static Gatsby site for GLPUSA, built from a mirror of the maximustribe.com layout (captured 2026-11-30) and rebranded.
 
 ## Rebrand status
