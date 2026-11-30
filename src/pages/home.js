@@ -4,14 +4,9 @@ const { I, money } = H;
 
 module.exports = function home() {
 
-  // Hero trio: vial, tablet, pen — three even, centered columns on one floating stage.
-  const trio = [
-    { form: 'vial', p: D.product('tirzepatide-vial'), art: H.productArt(D.product('tirzepatide-vial'), { tilt: -6 }), label: 'Injectable vial' },
-    { form: 'tablet', p: D.product('semaglutide-tablets'), art: H.productArt(D.product('semaglutide-tablets'), { tilt: -5 }), label: 'Tablet' },
-    { form: 'pen', p: D.product('tirzepatide-pen'), art: H.productArt(D.product('tirzepatide-pen'), { tilt: 8 }), label: 'Injectable pen' },
-  ];
+  // Hero: three big separate cards — vial, tablet, pen.
   const body = `
-<section class="hero hero--center">
+<section class="hero hero--cards">
   <div class="wrap">
     <div class="hero__copy hero__copy--center">
       <p class="eyebrow">Semaglutide · Tirzepatide · Prescription only</p>
@@ -27,24 +22,12 @@ module.exports = function home() {
         <li>${I.checkCircle} Free, unmarked shipping</li>
       </ul>
     </div>
-    <div class="trio" data-tilt>
-      <div class="trio__pill"><span class="chip chip--rx">Rx only</span><span class="chip" style="background:#fff">Compounded in the USA</span></div>
-      ${trio.map((t, i) => `<div class="trio__col" style="--i:${i};--glow:${D.COMPOUNDS[t.p.compound].tint}">
-        <a class="trio__art ${H.artClass(t.p)}" href="${D.FORMS[t.form].path}" aria-label="${t.label}">${t.art}</a>
-        <div class="trio__label"><b>${t.label}</b><span>${D.FORMS[t.form].tagline}</span></div>
-        <a class="trio__price" href="${D.FORMS[t.form].path}"><small>From</small> ${money(D.fromPrice(D.byForm(t.form)))}<small>/mo</small> ${I.arrow}</a>
-      </div>`).join('')}
+    <div class="hero__cards" data-tilt>
+      ${H.formCard('vial', { hero: true, index: 0, compound: 'tirzepatide' })}
+      ${H.formCard('tablet', { hero: true, index: 1, compound: 'semaglutide' })}
+      ${H.formCard('pen', { hero: true, index: 2, compound: 'tirzepatide' })}
     </div>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="between mb-32">
-      <div><p class="eyebrow">Three forms</p><h2 class="h2 mt-8">Three ways to take it. <span class="accent">One molecule choice.</span></h2></div>
-      <p class="lead" style="max-width:38ch">Pick the form that fits your life. Your provider picks the dose and moves it at your pace.</p>
-    </div>
-    <div class="grid grid-3">${['tablet', 'vial', 'pen'].map((f) => H.formCard(f)).join('')}</div>
+    <p class="tiny center mt-24">Pick the form that fits your life. Your provider picks the dose and moves it at your pace.</p>
   </div>
 </section>
 

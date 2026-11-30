@@ -69,22 +69,23 @@ function productCard(p, opts = {}) {
 </article>`;
 }
 
-function formCard(formKey) {
+function formCard(formKey, { hero = false, index = 0, compound } = {}) {
   const f = D.FORMS[formKey];
   const list = D.byForm(formKey);
-  const lead = list[0];
+  const lead = compound ? list.find((p) => p.compound === compound) || list[0] : list[0];
   const facts = [
     [I.calendar, f.routine],
     [I.needle, f.needle],
     [I.snow, f.storage],
   ];
-  return `<a class="formcard" href="${f.path}" data-form="${formKey}">
-  <div class="formcard__art">${productArt(lead, { tilt: formKey === 'tablet' ? -6 : formKey === 'pen' ? 10 : 0 })}</div>
+  const tilt = formKey === 'tablet' ? -6 : formKey === 'pen' ? 10 : -4;
+  return `<a class="formcard ${hero ? 'formcard--hero' : ''}" href="${f.path}" data-form="${formKey}" style="--i:${index}">
+  <div class="formcard__art">${hero ? '<span class="chip chip--rx formcard__chip">Rx only</span>' : ''}<div class="formcard__float ${artClass(lead)}">${productArt(lead, { tilt })}</div></div>
   <div class="formcard__body">
     <h3>${f.name}</h3>
     <p class="muted">${f.tagline}</p>
     <ul class="formcard__facts">${facts.map(([ic, t]) => `<li>${ic}${t}</li>`).join('')}</ul>
-    <div class="formcard__foot"><span class="from"><small>From</small> ${money(D.fromPrice(list))}<small>/mo</small></span><span class="link">See ${f.name.toLowerCase()} ${I.arrow}</span></div>
+    <div class="formcard__foot"><span class="from"><small>From</small> ${money(D.fromPrice(list))}<small>/mo</small></span><span class="${hero ? 'btn btn--secondary btn--sm' : 'link'}">See ${hero ? f.singular.toLowerCase() + 's' : f.name.toLowerCase()} ${I.arrow}</span></div>
   </div>
 </a>`;
 }
