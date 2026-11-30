@@ -4,7 +4,7 @@ const D = require('../data/catalog');
 const UPDATED = 'November 30, 2026';
 const legalPage = ({ title, path, description, sections, intro }) => {
   const body = `
-<section class="wrap" style="padding:40px 0 8px"><p class="eyebrow">Legal · Updated ${UPDATED}</p><h1 class="h1 mt-16" style="max-width:16ch">${title}</h1>${intro ? `<p class="lead mt-16">${intro}</p>` : ''}
+<section class="wrap" style="padding-top:40px;padding-bottom:8px"><p class="eyebrow">Legal · Updated ${UPDATED}</p><h1 class="h1 mt-16" style="max-width:16ch">${title}</h1>${intro ? `<p class="lead mt-16">${intro}</p>` : ''}
 <div class="toc">${sections.map(([h], i) => `<a href="#s${i + 1}">${h}</a>`).join('')}</div></section>
 <section class="section section--tight"><div class="wrap wrap--prose prose">${sections.map(([h, html], i) => `<h2 id="s${i + 1}">${i + 1}. ${h}</h2>${html}`).join('')}</div></section>`;
   return H.layout({ title, description, path, body });

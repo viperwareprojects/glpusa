@@ -2,7 +2,7 @@ const H = require('../lib/html');
 const D = require('../data/catalog');
 const { I, money } = H;
 
-const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding:40px 0 8px"><p class="eyebrow">${eyebrow}</p><h1 class="h1 mt-16" style="max-width:16ch">${h1}</h1>${lead ? `<p class="lead mt-16">${lead}</p>` : ''}</section>`;
+const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding-top:40px;padding-bottom:8px"><p class="eyebrow">${eyebrow}</p><h1 class="h1 mt-16" style="max-width:16ch">${h1}</h1>${lead ? `<p class="lead mt-16">${lead}</p>` : ''}</section>`;
 
 function compare() {
   const body = `
