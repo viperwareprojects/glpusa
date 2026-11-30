@@ -3,34 +3,23 @@ const D = require('../data/catalog');
 const { I, money } = H;
 
 module.exports = function home() {
-  const sema = D.COMPOUNDS.semaglutide, tirz = D.COMPOUNDS.tirzepatide;
-  const heroArt = {
-    tablet: H.productArt(D.product('semaglutide-tablets'), { tilt: -7 }),
-    vial: H.productArt(D.product('tirzepatide-vial'), { tilt: -8 }),
-    pen: H.productArt(D.product('semaglutide-pen'), { tilt: 12 }),
-  };
-  const glow = {
-    tablet: `radial-gradient(70% 60% at 50% 60%, ${sema.tint}66 0%, transparent 70%)`,
-    vial: `radial-gradient(70% 60% at 50% 60%, ${tirz.tint}66 0%, transparent 70%)`,
-    pen: `radial-gradient(70% 60% at 50% 60%, ${sema.tint}66 0%, transparent 70%)`,
-  };
-  const caption = (f, p) => `<div class="stage__caption" data-caption="${f}" hidden><div><div class="name">${p.name}</div><div class="sub">${D.FORMS[f].tagline}</div></div><div class="from"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></div></div>`;
 
+  // Hero trio: vial, tablet, pen — three even, centered columns on one floating stage.
+  const trio = [
+    { form: 'vial', p: D.product('tirzepatide-vial'), art: H.productArt(D.product('tirzepatide-vial'), { tilt: -6 }), label: 'Injectable vial' },
+    { form: 'tablet', p: D.product('semaglutide-tablets'), art: H.productArt(D.product('semaglutide-tablets'), { tilt: -5 }), label: 'Tablet' },
+    { form: 'pen', p: D.product('tirzepatide-pen'), art: H.productArt(D.product('tirzepatide-pen'), { tilt: 8 }), label: 'Injectable pen' },
+  ];
   const body = `
-<section class="hero" data-form-switch>
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
+<section class="hero hero--center">
+  <div class="wrap">
+    <div class="hero__copy hero__copy--center">
       <p class="eyebrow">Semaglutide · Tirzepatide · Prescription only</p>
       <h1 class="h1 mt-16">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
-      <p class="lead">Semaglutide and tirzepatide as a daily tablet, a weekly vial, or a disposable pen. Prescribed by a licensed US provider, compounded by a licensed US pharmacy, shipped free.</p>
-      <div class="seg" role="group" aria-label="Choose a form">
-        <button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button>
-        <button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button>
-        <button class="seg__btn" data-form="pen" aria-pressed="false">Pen</button>
-      </div>
+      <p class="lead">Semaglutide and tirzepatide as a weekly vial, a daily tablet, or a disposable pen. Prescribed by a licensed US provider, compounded by a licensed US pharmacy, shipped free.</p>
       <div class="hero__ctas">
         <a class="btn btn--primary btn--lg" href="/intake">Get started ${I.arrow}</a>
-        <a class="btn btn--secondary btn--lg" data-form-cta data-href-tablet="/tablets" data-href-vial="/injectable-vials" data-href-pen="/weight-loss-pens" href="/injectable-vials"><span data-form-label>See injectable vials</span></a>
+        <a class="btn btn--secondary btn--lg" href="/find-my-form">Find my form</a>
       </div>
       <ul class="hero__trust">
         <li>${I.checkCircle} Not charged until approved</li>
@@ -38,15 +27,13 @@ module.exports = function home() {
         <li>${I.checkCircle} Free, unmarked shipping</li>
       </ul>
     </div>
-    <div class="stage" data-stage data-tilt>
-      ${['tablet', 'vial', 'pen'].map((f) => `<div class="stage__glow" data-stage-glow="${f}" style="background:${glow[f]}"></div>`).join('')}
-      <div class="stage__pill"><span class="chip chip--rx">Rx only</span><span class="chip" style="background:#fff">Compounded in the USA</span></div>
-      <div class="stage__item is-tablet" data-stage-item="tablet">${heroArt.tablet}</div>
-      <div class="stage__item" data-stage-item="vial" data-active>${heroArt.vial}</div>
-      <div class="stage__item is-pen" data-stage-item="pen">${heroArt.pen}</div>
-      ${caption('tablet', D.product('semaglutide-tablets'))}
-      ${caption('vial', D.product('tirzepatide-vial'))}
-      ${caption('pen', D.product('semaglutide-pen'))}
+    <div class="trio" data-tilt>
+      <div class="trio__pill"><span class="chip chip--rx">Rx only</span><span class="chip" style="background:#fff">Compounded in the USA</span></div>
+      ${trio.map((t, i) => `<div class="trio__col" style="--i:${i};--glow:${D.COMPOUNDS[t.p.compound].tint}">
+        <a class="trio__art ${H.artClass(t.p)}" href="${D.FORMS[t.form].path}" aria-label="${t.label}">${t.art}</a>
+        <div class="trio__label"><b>${t.label}</b><span>${D.FORMS[t.form].tagline}</span></div>
+        <a class="trio__price" href="${D.FORMS[t.form].path}"><small>From</small> ${money(D.fromPrice(D.byForm(t.form)))}<small>/mo</small> ${I.arrow}</a>
+      </div>`).join('')}
     </div>
   </div>
 </section>
