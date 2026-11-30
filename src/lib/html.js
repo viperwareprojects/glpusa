@@ -275,7 +275,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${D.SITE.url}${path === '/' ? '' : path}">
-<meta property="og:image" content="${D.SITE.url}/og.png">
+<meta property="og:image" content="${D.SITE.url}/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f4ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

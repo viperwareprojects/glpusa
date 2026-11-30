@@ -39,12 +39,12 @@ const icon = `<!doctype html><html><head><meta charset="utf-8"><style>body{margi
   await page.goto('file://' + tmp); // file:// so the self-hosted fonts load
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(STATIC, 'og.png') });
+  await page.screenshot({ path: path.join(STATIC, 'og.jpg'), type: 'jpeg', quality: 72 });
   await page.setViewportSize({ width: 180, height: 180 });
   fs.writeFileSync(tmp, icon);
   await page.goto('file://' + tmp);
   await page.screenshot({ path: path.join(STATIC, 'apple-touch-icon.png') });
   fs.unlinkSync(tmp);
   await browser.close();
-  console.log('wrote og.png and apple-touch-icon.png');
+  console.log('wrote og.jpg and apple-touch-icon.png');
 })();
