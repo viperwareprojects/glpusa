@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://glpusa.vercel.app/sitemap-index.xml
-Host: https://glpusa.vercel.app
+Sitemap: https://glpusa-one.vercel.app/sitemap-index.xml
+Host: https://glpusa-one.vercel.app
