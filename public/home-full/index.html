@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLPUSA | GLP-1 Weight Loss, Online</title>
+<meta name="description" content="Doctor-prescribed GLP-1s, testosterone, peptides and at-home labs. 100% online, no insurance needed, shipped to your door.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon-48x48.png">
+<link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+<meta property="og:title" content="GLPUSA | GLP-1 Weight Loss, Online">
+<meta property="og:description" content="Lose the weight. Keep your vibe. Doctor-prescribed GLP-1s shipped to your door.">
+<meta property="og:image" content="/images/share.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F2EA; --paper:#FFFDF9; --ink:#141210; --muted:#6B665E; --line:rgba(20,18,16,.1);
+  --cobalt:#2F4BFF; --cobalt-dark:#1F36D6; --butter:#FFE468; --sky:#CFE3FF; --mint:#CDEFD9; --peach:#FFD6C4; --lilac:#E2D9FF;
+  --r:28px; --rs:18px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.02;font-weight:700}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;transition:transform .15s,background .15s,box-shadow .15s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cobalt);color:#fff;box-shadow:0 10px 30px -10px rgba(47,75,255,.6)}
+.btn-primary:hover{background:var(--cobalt-dark)}
+.btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-butter{background:var(--butter);color:var(--ink)}
+.btn-sm{padding:11px 18px;font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* promo */
+.promo{background:var(--butter);text-align:center;font-size:14px;font-weight:600;padding:10px 16px}
+.promo a{text-decoration:underline;text-underline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--cobalt);display:inline-block}
+.links{display:flex;gap:28px;font-weight:600;font-size:15px}
+.links a{opacity:.8}.links a:hover{opacity:1}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px auto;width:22px;border-radius:2px}
+.mobile{display:none;border-top:1px solid var(--line);background:var(--cream)}
+.mobile a{display:block;padding:16px 0;font-weight:600;font-size:18px;border-bottom:1px solid var(--line)}
+.nav.open .mobile{display:block}
+@media(max-width:900px){.links,.nav-cta .btn-ghost{display:none}.burger{display:block}}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--cobalt)}
+.hero p.lead{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:480px;margin:24px 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--muted);font-weight:500}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px}
+
+/* floating stage */
+.stage{position:relative;height:560px}
+.blob{position:absolute;inset:8% 4%;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:radial-gradient(circle at 30% 30%,var(--lilac),transparent 60%),radial-gradient(circle at 70% 70%,var(--sky),transparent 60%),linear-gradient(160deg,var(--mint),var(--peach));filter:blur(2px);animation:morph 14s ease-in-out infinite alternate}
+.fl{position:absolute;background:var(--paper);border-radius:var(--rs);box-shadow:0 20px 50px -20px rgba(20,18,16,.35),0 1px 0 rgba(255,255,255,.8) inset;padding:14px 16px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:12px;animation:float var(--d,6s) ease-in-out infinite;will-change:transform}
+.fl small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.fl .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.fl img{border-radius:12px;object-fit:cover;background:#F0F2F1}
+.fl-pen{left:6%;top:12%;--d:7s;padding:14px}.fl-pen img{width:96px;height:120px}
+.fl-pill{right:4%;top:6%;--d:8s;padding:14px}.fl-pill img{width:72px;height:72px}
+.fl-photo{right:10%;top:36%;--d:9s;padding:8px}.fl-photo img{width:190px;height:190px;border-radius:14px}
+.fl-rx{left:2%;top:50%;--d:7.5s}
+.fl-weight{left:14%;bottom:8%;--d:6.5s}
+.fl-vial{right:2%;bottom:6%;--d:6s;padding:12px}.fl-vial img{width:86px;height:84px}
+.fl.sm{font-size:13px;padding:10px 14px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-16px) rotate(var(--rot,0deg))}}
+@keyframes morph{0%{border-radius:48% 52% 45% 55%/55% 45% 55% 45%}100%{border-radius:55% 45% 58% 42%/45% 58% 42% 55%;transform:rotate(6deg) scale(1.04)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{height:420px}.hero{padding-top:48px}}
+@media(max-width:520px){.stage{height:380px}.fl-rx,.fl-weight{display:none}.fl-pen{left:0;top:22%}.fl-pen img{width:80px;height:100px}.fl-pill{right:0;top:0}.fl-photo{right:0;top:54%}.fl-photo img{width:150px;height:150px}.fl-vial{left:2%;bottom:0;right:auto}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin:24px 0 0;background:var(--paper)}
+.marquee div{display:flex;gap:48px;white-space:nowrap;animation:scroll 32s linear infinite;font-family:var(--display);font-weight:700;font-size:20px;width:max-content}
+.marquee span::before{content:"✦";color:var(--cobalt);margin-right:48px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:88px 0}
+.s-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.s-head h2{font-size:clamp(34px,4.5vw,56px)}
+.s-head p{color:var(--muted);max-width:440px;font-size:17px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{border-radius:var(--r);padding:30px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(20,18,16,.35)}
+.card h3{font-size:clamp(26px,2.6vw,36px);margin:10px 0 6px}
+.card>div{position:relative;z-index:1}
+.card p{color:rgba(20,18,16,.7);font-size:15px;max-width:300px}
+.card .price{font-weight:700;font-size:15px;margin-top:14px}
+.card .go{position:absolute;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px}
+.card .art{position:absolute;right:0;top:0;height:100%;width:46%;object-fit:cover;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.card .art.pad{object-fit:contain;mask-image:none;-webkit-mask-image:none;right:10px;top:10px;height:calc(100% - 20px);width:42%;border-radius:20px}
+.big{grid-column:span 3;min-height:380px}
+.small{grid-column:span 2;min-height:230px}
+.small h3{font-size:24px}
+.small .art{width:40%}.small .art.pad{width:36%}
+.small p,.small h3{max-width:60%}
+.bg-butter{background:var(--butter)}.bg-sky{background:var(--sky)}.bg-mint{background:var(--mint)}.bg-peach{background:var(--peach)}.bg-lilac{background:var(--lilac)}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 10px;border-radius:999px;text-transform:uppercase}
+.tag.new{background:var(--cobalt)}
+.card .tag{align-self:flex-start;position:relative;z-index:1}
+@media(max-width:900px){.big{grid-column:span 6}.small{grid-column:span 3}}
+@media(max-width:560px){.small{grid-column:span 6}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--paper);border-radius:var(--r);padding:32px;border:1px solid var(--line)}
+.step .n{font-family:var(--display);font-size:64px;font-weight:800;color:var(--cobalt);line-height:1;letter-spacing:-.05em}
+.step h3{font-size:24px;margin:18px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* strip */
+.strip{display:flex;gap:14px;overflow-x:auto;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;width:300px;height:360px;object-fit:cover;border-radius:24px;scroll-snap-align:start}
+.strip img:nth-child(even){margin-top:28px}
+@media(max-width:600px){.strip img{width:220px;height:270px}}
+
+/* why */
+.why{background:var(--ink);color:var(--cream);border-radius:40px;padding:72px 48px}
+.why h2{font-size:clamp(34px,4.5vw,56px);max-width:620px}
+.why h2 em{font-style:normal;color:var(--butter)}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.perk{border:1px solid rgba(255,255,255,.14);border-radius:var(--rs);padding:24px}
+.perk .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+.perk h3{font-size:20px;margin-bottom:6px}
+.perk p{font-size:14px;opacity:.7}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,1fr)}.why{padding:48px 24px;border-radius:28px}}
+@media(max-width:520px){.perks{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px;margin-inline:auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--display);font-weight:700;font-size:22px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;color:var(--cobalt);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:16px;max-width:640px}
+
+/* cta */
+.cta{background:var(--cobalt);color:#fff;border-radius:40px;padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(40px,6vw,80px);font-weight:800}
+.cta p{opacity:.85;margin:16px 0 32px;font-size:18px}
+.cta .dot{position:absolute;border-radius:50%;opacity:.25;animation:float 8s ease-in-out infinite}
+@media(max-width:600px){.cta{padding:56px 20px;border-radius:28px}}
+
+/* footer */
+footer{padding:56px 0 40px;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.fgrid h4{color:var(--ink);font-size:14px;margin-bottom:12px}
+.fgrid a{display:block;padding:4px 0}
+.fgrid a:hover{color:var(--ink)}
+.legal{border-top:1px solid var(--line);padding-top:24px;font-size:12px;line-height:1.6}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="promo">GLP-1s from <strong>$149.99/mo</strong>. No insurance needed. <a href="/contact">See if you qualify →</a></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>GLPUSA</a>
+    <div class="links">
+      <a href="/weight-loss">Weight Loss</a>
+      <a href="/glp-1/microdosing">GLP-1 Microdose</a>
+      <a href="/testosterone">Testosterone</a>
+      <a href="/peptides">Peptides</a>
+      <a href="/lab-tests">Labs</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="/contact">Log in</a>
+      <a class="btn btn-primary btn-sm" href="/contact">Get started</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile"><div class="wrap">
+    <a href="/weight-loss">Weight Loss</a>
+    <a href="/glp-1/microdosing">GLP-1 Microdose</a>
+    <a href="/testosterone">Testosterone</a>
+    <a href="/peptides">Peptides</a>
+    <a href="/lab-tests">Labs</a>
+    <a href="/contact">Log in</a>
+  </div></div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Lose the weight.<br>Keep <em>your vibe.</em></h1>
+      <p class="lead">Doctor-prescribed GLP-1s, shipped to your door. No insurance, no waiting rooms, no judgment.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/contact">See if I qualify →</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Licensed US providers</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>US compounding pharmacies</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>100% online</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="fl fl-pen" style="--rot:-6deg"><img src="https://cdn.sanity.io/images/qag74ilj/production/0079cbc05b3c8868f268ec1745e3567ffb1a778e-686x572.jpg?rect=418,71,268,337&w=400&auto=format&q=80" alt=""><div>Zepbound®<small>Tirzepatide pen</small></div></div>
+      <div class="fl fl-pill" style="--rot:5deg"><img src="https://cdn.sanity.io/images/qag74ilj/production/15977b45467d7d8301782be5e4dff4fed8cbcbb1-686x572.jpg?rect=459,180,182,188&w=300&auto=format&q=80" alt=""><div>Foundayo™<small>GLP-1 tablet</small></div></div>
+      <div class="fl fl-photo" style="--rot:3deg"><img src="https://cdn.sanity.io/images/qag74ilj/production/f9d7852e3e7f5b9a371d663c77ea127b73ab45f7-686x730.jpg?w=500&auto=format&q=80&h=500&fit=crop" alt=""></div>
+      <div class="fl fl-rx sm" style="--rot:4deg"><span class="ic" style="background:var(--sky)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span><div>Rx approved<small>Dr. Patel, 2 min ago</small></div></div>
+      <div class="fl fl-weight sm" style="--rot:-3deg"><span class="ic" style="background:var(--mint)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><div>−1.8 lbs this week<small>Progress check-in</small></div></div>
+      <div class="fl fl-vial" style="--rot:8deg"><img src="https://cdn.sanity.io/images/qag74ilj/production/fbafad017d3c2e85bdb631679dbbf540bc4e1a93-686x572.jpg?rect=386,166,260,252&w=300&auto=format&q=80" alt=""><div>Compounded<small>GLP-1 + GIP</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div>
+  <span>Tirzepatide</span><span>Semaglutide</span><span>GLP-1 tablets</span><span>Microdosing</span><span>Testosterone</span><span>Peptides</span><span>At-home labs</span>
+  <span>Tirzepatide</span><span>Semaglutide</span><span>GLP-1 tablets</span><span>Microdosing</span><span>Testosterone</span><span>Peptides</span><span>At-home labs</span>
+</div></div>
+
+<section class="s" id="treatments">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Pick your thing.</h2>
+      <p>Every treatment is prescribed by a licensed provider after a quick online visit. Nothing is one-size-fits-all.</p>
+    </div>
+    <div class="bento">
+      <a class="card big bg-butter" href="/weight-loss">
+        <span class="tag">Most popular</span>
+        <img class="art" src="https://cdn.sanity.io/images/qag74ilj/production/814ee182816cdfa3c5582c1921537a9cca565d08-1024x1024.jpg?w=800&auto=format&q=80" alt="">
+        <div><h3>Weight loss</h3><p>Compounded and brand-name GLP-1s: tirzepatide, semaglutide, Wegovy®, Zepbound®.</p><div class="price">From $149.99/mo</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="card big bg-sky" href="/testosterone">
+        <img class="art" src="https://cdn.sanity.io/images/qag74ilj/production/805ef5f81a13706454ce7be880d7757b9a0d5dfc-1504x1566.png?w=800&auto=format&q=80" alt="">
+        <div><h3>Testosterone</h3><p>Oral, cream, injectable and enclomiphene options. Labs included.</p><div class="price">From $99.99/mo</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="card small bg-peach" href="/glp-1/foundayo-tablets">
+        <span class="tag new">New</span>
+        <img class="art pad" src="https://cdn.sanity.io/images/qag74ilj/production/14ce648a399b6675d671b036ebcd8267a06cdb6f-686x572.jpg?rect=460,179,181,189&w=500&auto=format&q=80" alt="">
+        <div><h3>GLP-1 tablets</h3><p>Same science, no needles.</p><div class="price">From $199.99/mo</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="card small bg-mint" href="/lab-tests">
+        <img class="art pad" src="https://cdn.sanity.io/images/qag74ilj/production/1bdf8ef0842e8cb701a83cae02890653e4d3850f-960x544.jpg?w=800&auto=format&q=80" alt="">
+        <div><h3>At-home labs</h3><p>Finger-prick kits. Results in days.</p><div class="price">From $35</div></div>
+        <span class="go">→</span>
+      </a>
+      <a class="card small bg-lilac" href="/peptides">
+        <img class="art pad" src="https://cdn.sanity.io/images/qag74ilj/production/fbafad017d3c2e85bdb631679dbbf540bc4e1a93-686x572.jpg?rect=386,166,260,252&w=800&auto=format&q=80" alt="">
+        <div><h3>Peptides</h3><p>Recovery, sleep, longevity.</p><div class="price">Join the waitlist</div></div>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Three steps. That's it.</h2>
+      <p>Most people finish the whole thing on their phone in under ten minutes.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tell us about you</h3><p>A short online health visit. Goals, history, what you've tried.</p></div>
+      <div class="step"><div class="n">2</div><h3>A provider reviews</h3><p>A licensed US provider checks your info and writes a prescription if it's a fit.</p></div>
+      <div class="step"><div class="n">3</div><h3>Meds show up</h3><p>Shipped discreetly to your door. Message your care team any time, adjust as you go.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="s-head"><h2>For every body.</h2><p>Not a men's brand. Not a women's brand. Just care that works for whoever you are.</p></div>
+  </div>
+  <div class="strip">
+    <img src="https://cdn.sanity.io/images/qag74ilj/production/f9d7852e3e7f5b9a371d663c77ea127b73ab45f7-686x730.jpg?w=700&auto=format&q=80&h=800&fit=crop" alt="Three friends laughing together">
+    <img src="https://cdn.sanity.io/images/qag74ilj/production/85b35b47f46ffeb944f992f55e416bd30eaec5bf-686x730.jpg?w=700&auto=format&q=80&h=800&fit=crop" alt="Person dancing in workout clothes">
+    <img src="https://cdn.sanity.io/images/qag74ilj/production/b1164c1b540ef212c8c7cee0e57f95dbb176d420-686x686.jpg?w=700&auto=format&q=80&h=800&fit=crop" alt="Two people smiling in workout clothes">
+    <img src="https://cdn.sanity.io/images/qag74ilj/production/5361d77231edd5643c3c35fda1a3872165f4b2f9-1024x1024.jpg?w=700&auto=format&q=80&h=800&fit=crop" alt="Two people standing back to back">
+    <img src="https://cdn.sanity.io/images/qag74ilj/production/7c254e8a64e128aaba0638599d21394b1aada8e1-686x686.jpg?w=700&auto=format&q=80&h=800&fit=crop" alt="Hand holding a GLP-1 tablet">
+  </div>
+</section>
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="why">
+      <span class="eyebrow" style="color:rgba(246,242,234,.6)">Why GLPUSA</span>
+      <h2 style="margin-top:14px">Straightforward care, <em>zero runaround.</em></h2>
+      <div class="perks">
+        <div class="perk"><div class="ic" style="background:var(--butter)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.2"><path d="M4 7h16v10H4zM4 11h16"/></svg></div><h3>No insurance needed</h3><p>Flat monthly pricing. What you see is what you pay.</p></div>
+        <div class="perk"><div class="ic" style="background:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Discreet shipping</h3><p>Plain packaging, straight to your door.</p></div>
+        <div class="perk"><div class="ic" style="background:var(--sky)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Message your provider</h3><p>Questions, side effects, dose changes. Real humans answer.</p></div>
+        <div class="perk"><div class="ic" style="background:var(--peach)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141210" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Cancel anytime</h3><p>No contracts. Pause or stop whenever.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="s-head" style="justify-content:center;text-align:center"><h2>Questions, answered.</h2></div>
+    <div class="faq">
+      <details open><summary>Do I need insurance?</summary><p>No. GLPUSA doesn't take or require insurance. Pricing is a flat monthly rate that covers your provider visit, prescription and shipping.</p></details>
+      <details><summary>Who prescribes the medication?</summary><p>Licensed US providers review every intake. If a treatment is right for you, they write the prescription and it's filled by a licensed US pharmacy.</p></details>
+      <details><summary>What's the difference between compounded and brand-name GLP-1s?</summary><p>Brand-name options like Wegovy® and Zepbound® are FDA-approved products. Compounded tirzepatide and semaglutide use the same active ingredients but are prepared by licensed compounding pharmacies and are not FDA-approved for safety, efficacy or quality. Your provider will walk you through which fits you.</p></details>
+      <details><summary>How fast does it ship?</summary><p>Once your provider approves, your order ships in discreet packaging. Most people have it within a few days.</p></details>
+      <details><summary>Is this for men or women?</summary><p>Both. Weight loss, labs and peptides are for every adult. Testosterone protocols are reviewed case by case.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <span class="dot" style="width:220px;height:220px;background:var(--butter);left:-60px;top:-60px;--d:9s"></span>
+      <span class="dot" style="width:160px;height:160px;background:var(--mint);right:-40px;bottom:-40px;--d:7s"></span>
+      <span class="dot" style="width:90px;height:90px;background:var(--peach);right:18%;top:14%;--d:6s"></span>
+      <h2>Ready when you are.</h2>
+      <p>Five minutes online. A provider reviews. Meds at your door.</p>
+      <a class="btn btn-butter" href="/contact">See if I qualify →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px"><i></i>GLPUSA</a>
+        <p>Modern telehealth for weight loss, hormones and performance. 100% online.</p>
+        <p style="margin-top:12px"><a href="mailto:support@glpusa.com">support@glpusa.com</a><br>(555) 555-0100</p>
+      </div>
+      <div><h4>Treatments</h4><a href="/weight-loss">Weight loss</a><a href="/glp-1/microdosing">GLP-1 microdose</a><a href="/testosterone">Testosterone</a><a href="/peptides">Peptides</a><a href="/lab-tests">Lab tests</a></div>
+      <div><h4>Company</h4><a href="/about-us">About</a><a href="/science">Science</a><a href="/safety">Safety</a><a href="/contact">Contact</a></div>
+      <div><h4>Legal</h4><a href="/privacy-policy">Privacy</a><a href="/terms-of-use">Terms</a><a href="/subscription-terms">Subscription terms</a><a href="/accessibility-statement">Accessibility</a></div>
+    </div>
+    <div class="legal">© <span id="y"></span> GLPUSA. All rights reserved. Prescription treatments require an online consultation with a licensed provider who will determine if a prescription is appropriate. Compounded medications are prepared by licensed pharmacies and are not FDA-approved for safety, efficacy or quality. Individual results vary. Pricing shown is a starting monthly rate and may vary by plan and dose.</div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
