@@ -7,8 +7,8 @@ module.exports = function home() {
   // Hero: three floating renders (vial, tablet, pen) straight on the page — no cards, no borders.
   const trio = [
     ['vial', D.product('zepbound-vial'), -4],
-    ['tablet', D.product('wegovy-pill'), -6],
-    ['pen', D.product('wegovy-pen'), 10],
+    ['tablet', D.product('foundayo'), -6],
+    ['pen', D.product('ozempic-pen'), 10],
   ];
   const body = `
 <section class="hero hero--float">
