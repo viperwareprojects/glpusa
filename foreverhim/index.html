@@ -35,7 +35,7 @@
   --shadow:0 1px 2px rgba(14,20,22,.04),0 12px 32px -12px rgba(14,20,22,.18);
   --display:"Bricolage Grotesque",system-ui,sans-serif;
   --body:"Inter",system-ui,sans-serif;
-  --max:1320px;
+  --max:1440px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -57,16 +57,17 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-
 .arrow{width:18px;height:18px;flex:none}
 
 /* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid #efece7}
 .top.scrolled{border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.04em}
-.logo-mark{width:34px;height:34px}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.top-actions{justify-self:end}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.04em}
+.logo-mark{width:30px;height:30px}
 .logo b{font-weight:700;color:var(--copper-deep)}
-.nav{display:flex;gap:30px;font-size:14.5px;font-weight:500;color:var(--slate)}
+.nav{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--slate)}
 .nav a:hover{color:var(--ink)}
 .top-actions{display:flex;align-items:center;gap:10px}
-.login{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:background .2s}
+.login{height:40px;padding:0 16px;border-radius:999px;border:0;font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:background .2s}
 .login:hover{background:var(--paper)}
 .top .btn{height:40px;padding:0 18px;font-size:14px}
 .burger{display:none;width:40px;height:40px;border-radius:999px;align-items:center;justify-content:center}
@@ -281,6 +282,8 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 }
 @media (max-width:860px){
   .nav,.top-actions .btn{display:none}
+  .top .wrap{display:flex;justify-content:space-between}
+  .logo-mark{flex:none}
   .burger{display:flex}
   .drawer{display:block;position:fixed;inset:72px 0 0;background:#fff;z-index:49;padding:24px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
   .menu-open .drawer{opacity:1;transform:none;pointer-events:auto}
@@ -324,13 +327,13 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 }
 /* ---------- hero: three product columns on white ---------- */
 .hx{background:#fff;color:var(--ink)}
-.hx-inner{max-width:1600px;margin:0 auto;padding:48px 24px 40px}
-.hx h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.025em;font-variation-settings:"opsz" 144,"SOFT" 30}
+.hx-inner{max-width:var(--max);margin:0 auto;padding:56px 24px 40px}
+.hx h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 30}
 .hx h1 em{font-style:italic;color:var(--copper-deep)}
-.hx-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.hx-top p{max-width:340px;color:var(--slate);font-size:16px;padding-bottom:10px}
+.hx-top{display:block;max-width:860px}
+.hx-top p{max-width:520px;color:var(--slate);font-size:17px;line-height:1.55;margin-top:16px}
 .hx-top p strong{color:var(--ink);font-weight:600}
-.hx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.hx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 
 .hc{position:relative;border-radius:26px;overflow:hidden;min-height:700px;padding:28px;display:flex;flex-direction:column;isolation:isolate;background:var(--bg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .hc:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(14,20,22,.45)}
@@ -534,8 +537,6 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
       <a href="#weight-loss">Weight loss</a>
       <a href="#programs">Peptides</a>
       <a href="#programs">Testosterone</a>
-      <a href="#programs">Sexual health</a>
-      <a href="#programs">Hair</a>
       <a href="#how">How it works</a>
     </nav>
     <div class="top-actions">
@@ -561,8 +562,8 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 <section class="hx" aria-label="ForeverHim programs">
 <div class="hx-inner">
 <div class="hx-top">
-<h1 class="rv">Same you.<br><em>Different man.</em></h1>
-<p class="rv"><strong>Prescription men's health, handled online.</strong> Real US-licensed providers, a plan built around you, delivered to your door.</p>
+<h1 class="rv">Same you. <em>Different man.</em></h1>
+<p class="rv">Prescription men's health from US-licensed providers. A plan built around you, delivered to your door.</p>
 </div>
 <div class="hx-cards">
 <article class="hc hc-wl rv" style="--dot:#3f7fb8" data-dust="214,168,82|196,150,60|178,182,192">
