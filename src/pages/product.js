@@ -27,7 +27,7 @@ module.exports = function product(p) {
       <div class="pstage" data-pstage data-tilt>
         <div class="${H.artClass(p)}" style="height:100%;display:grid;place-items:center">${mainArt}</div>
         <div class="pstage__strength" data-stage-strength>${starter.label} starter</div>
-        <div class="pstage__label">${H.hasImage(p) ? `Manufacturer product image. ${p.brand} is a trademark of ${maker.name}.` : 'Illustrative render. Manufacturer-sealed product ships.'}</div>
+        <div class="pstage__label">${H.hasImage(p) ? `Manufacturer product image. ${p.brand} is a trademark of ${maker.name}.` : p.compounded ? 'Illustrative render. Compounded product; pharmacy labeling varies.' : 'Illustrative render. Manufacturer-sealed product ships.'}</div>
       </div>
     </div>
     <div class="buybox" data-configurator="${p.sku}">
@@ -61,7 +61,7 @@ module.exports = function product(p) {
         <p class="eyebrow">About ${c.name.toLowerCase()}</p>
         <h3 class="h3 mt-8">${c.mechanism}</h3>
         <p class="muted mt-12">${c.blurb}</p>
-        <p class="mt-16">${p.brand} is made by ${maker.name}. ${p.indication === 't2d' ? 'It is FDA-approved for type 2 diabetes; a licensed provider may prescribe it for weight management only where clinically appropriate.' : 'It is FDA-approved for chronic weight management in adults with obesity, or overweight with a weight-related condition, alongside diet and exercise.'}</p>
+        <p class="mt-16">${p.compounded ? `Compounded by a licensed US pharmacy on your prescription. Compounded medications are not FDA-approved and are not ${c.key === 'semaglutide' ? 'Wegovy\u00ae or Ozempic\u00ae' : 'Zepbound\u00ae or Mounjaro\u00ae'}; they contain the same active molecule at a lower monthly price.` : `${p.brand} is made by ${maker.name}. ${p.indication === 't2d' ? 'It is FDA-approved for type 2 diabetes; a licensed provider may prescribe it for weight management only where clinically appropriate.' : 'It is FDA-approved for chronic weight management in adults with obesity, or overweight with a weight-related condition, alongside diet and exercise.'}`}</p>
       </div>
     </div>
   </div>
@@ -80,7 +80,7 @@ module.exports = function product(p) {
       <div>
         <p class="eyebrow">Dosing ladder and price</p>
         <h2 class="h2 mt-8">Start low. <span class="accent">Move up at your pace.</span></h2>
-        <p class="lead mt-16">Almost everyone starts at ${starter.label} and steps up roughly every four weeks, only if side effects are manageable. Your provider sets the pace. The price changes with the strength ${maker.short} charges for; every step is shown here before you start.</p>
+        <p class="lead mt-16">Almost everyone starts at ${starter.label} and steps up roughly every four weeks, only if side effects are manageable. Your provider sets the pace. The price changes with the strength; every step is shown here before you start.</p>
         ${ladder}
       </div>
       <div class="fit">
@@ -114,7 +114,7 @@ module.exports = function product(p) {
         <p class="eyebrow">Pricing and billing</p>
         <h2 class="h3 mt-8">How the plan works</h2>
         <ul class="icon-list mt-24">
-          <li>${I.checkCircle}<span><strong>Billed monthly, per strength.</strong> The price tracks the manufacturer's cash-pay price for the strength you are prescribed. Step-ups are shown before they happen.</span></li>
+          <li>${I.checkCircle}<span><strong>Billed monthly, per strength.</strong> The price follows the strength you are prescribed. Step-ups are shown before they happen.</span></li>
           <li>${I.checkCircle}<span><strong>Not charged until approved.</strong> Payment is only taken after a licensed provider writes your prescription.</span></li>
           <li>${I.checkCircle}<span><strong>No consultation fee, no membership.</strong> Cash-pay keeps the price on the page the price you pay. FSA/HSA eligible.</span></li>
           <li>${I.checkCircle}<span><strong>Pause or cancel</strong> from your account before the next fulfillment date. Shipped medication cannot be returned.</span></li>
@@ -145,7 +145,7 @@ module.exports = function product(p) {
 
   return H.layout({
     title: p.name,
-    description: `${p.name} by ${maker.name}: ${f.tagline} From ${money(D.minPrice(p))}/mo with provider review and free shipping. Prescription only.`,
+    description: `${p.name}${p.compounded ? '' : ' by ' + maker.name}: ${f.tagline} From ${money(D.minPrice(p))}/mo with provider review and free shipping. Prescription only.`,
     path: `/products/${p.sku}`,
     body,
     bodyClass: 'page-product',
@@ -154,7 +154,7 @@ module.exports = function product(p) {
       '@type': 'Product',
       name: p.name,
       description: `${f.tagline} ${p.brand} (${c.name.toLowerCase()}) by ${maker.name}, prescription only.`,
-      brand: { '@type': 'Brand', name: maker.name },
+      brand: { '@type': 'Brand', name: p.compounded ? 'GLPUSA' : maker.name },
       offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: D.minPrice(p), highPrice: D.maxPrice(p), offerCount: p.strengths.length, availability: 'https://schema.org/InStock', url: `${D.SITE.url}/products/${p.sku}` },
     },
   });

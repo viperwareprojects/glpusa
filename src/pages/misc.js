@@ -6,7 +6,7 @@ const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding-to
 
 function compare() {
   const body = `
-${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side by side.</span>', 'Eight FDA-approved products in three forms. The table says what each one asks of you and what it costs. Your provider sets the dose either way.')}
+${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side by side.</span>', 'Ten products in three forms, brand and compounded. The table says what each one asks of you and what it costs. Your provider sets the dose either way.')}
 <section class="section section--tight" data-form-switch="vial">
   <div class="wrap">
     <div class="row mb-24"><span class="muted small">Highlight:</span><div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form"><button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button><button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button><button class="seg__btn" data-form="pen" aria-pressed="false">Pen</button></div></div>
@@ -15,12 +15,12 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">All eight products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
+    <div class="mb-32"><p class="eyebrow">All ten products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
     <div class="tablewrap"><table class="compare compare--wide">
       <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${D.PRODUCTS.map((p) => `<th scope="col"><a href="/products/${p.sku}">${p.name}</a><span class="sub">${D.MAKERS[p.maker].name}</span></th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Molecule</th>${D.PRODUCTS.map((p) => `<td>${H.compoundChip(p)}</td>`).join('')}</tr>
-        <tr><th scope="row">FDA approval</th>${D.PRODUCTS.map((p) => `<td class="${p.indication === 't2d' ? 'no' : 'yes'}">${p.indication === 't2d' ? 'Type 2 diabetes' : 'Weight management'}</td>`).join('')}</tr>
+        <tr><th scope="row">FDA approval</th>${D.PRODUCTS.map((p) => `<td class="${p.compounded || p.indication === 't2d' ? 'no' : 'yes'}">${p.compounded ? 'Compounded, not FDA-approved' : p.indication === 't2d' ? 'Type 2 diabetes' : 'Weight management'}</td>`).join('')}</tr>
         <tr><th scope="row">Routine</th>${D.PRODUCTS.map((p) => `<td>${D.FORMS[p.form].routine}</td>`).join('')}</tr>
         <tr><th scope="row">Strengths</th>${D.PRODUCTS.map((p) => `<td>${p.strengths.map((s) => s.label).join(', ')}</td>`).join('')}</tr>
         <tr><th scope="row">Per month</th>${D.PRODUCTS.map((p) => `<td>${p.unit}</td>`).join('')}</tr>
@@ -43,7 +43,7 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
         <tr><th scope="row">Provider review</th><td class="is-hi yes">Included, within 24 hours</td><td>Separate prescription needed</td><td>Often a separate membership</td><td>In person, appointment required</td></tr>
         <tr><th scope="row">Supplies and shipping</th><td class="is-hi yes">Included</td><td>Varies</td><td>Varies</td><td>Pharmacy pickup</td></tr>
         <tr><th scope="row">Dose changes</th><td class="is-hi yes">Included, by message</td><td>New prescription each step</td><td>Varies</td><td>Follow-up visit</td></tr>
-        <tr><th scope="row">FDA-approved product</th><td class="is-hi yes">Yes, manufacturer-sealed</td><td class="yes">Yes</td><td class="no">Often compounded</td><td>Either</td></tr>
+        <tr><th scope="row">FDA-approved product</th><td class="is-hi yes">Yes for the brand products; compounded vials labeled as such</td><td class="yes">Yes</td><td class="no">Often compounded</td><td>Either</td></tr>
         <tr><th scope="row">Cancel</th><td class="is-hi yes">From your account, any time</td><td>Varies</td><td>Often a retention flow</td><td>Stop going</td></tr>
       </tbody>
     </table></div>
@@ -162,7 +162,7 @@ ${pageHead('Safety information', 'Read this before you start. <span class="accen
       <h2>Pregnancy and breastfeeding</h2>
       <p>Do not use if pregnant, planning pregnancy within two months, or breastfeeding. GLP-1 medications may reduce the effectiveness of oral contraceptives, especially tirzepatide; use a non-oral method for four weeks after starting and after each dose increase.</p>
       <h2>About these medications</h2>
-      <p>Every product is an FDA-approved, manufacturer-sealed medication from Novo Nordisk or Eli Lilly, dispensed by a licensed US pharmacy. The manufacturer's Medication Guide and Instructions for Use ship with every order and take precedence over anything on this page.</p>
+      <p>Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® are FDA-approved, manufacturer-sealed medications dispensed by a licensed US pharmacy; the manufacturer's Medication Guide ships with every order and takes precedence over anything on this page. GLPUSA-branded semaglutide and tirzepatide vials are compounded by licensed US pharmacies, are not FDA-approved, and carry the same class warnings below.</p>
       <p>${D.COMPLIANCE}</p>
       <p>Pharmacy partner names are listed here as they are contracted.</p>
       <h2>Reporting</h2>
@@ -204,8 +204,8 @@ ${pageHead('About', 'The real medications, <span class="accent">without the runa
 <section class="section section--alt">
   <div class="wrap wrap--prose prose">
     <h2>What we sell, and what we don't</h2>
-    <p>The FDA-approved GLP-1s and nothing else: Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic® and Mounjaro®. Three forms: a daily pill, a weekly vial, and pre-filled weekly pens. That is the whole catalog on purpose. No compounded look-alikes, no peptide stacks, no hormone menus.</p>
-    <p>All of it is prescription only, manufacturer-sealed, and dispensed by a licensed US pharmacy after a licensed provider decides treatment is appropriate.</p>
+    <p>The FDA-approved GLP-1s: Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic® and Mounjaro®. Plus GLPUSA compounded semaglutide and tirzepatide vials for a lower monthly price, labeled as compounded everywhere they appear. Three forms: a daily pill, a weekly vial, and pre-filled weekly pens. No peptide stacks, no hormone menus.</p>
+    <p>All of it is prescription only and dispensed by a licensed US pharmacy after a licensed provider decides treatment is appropriate.</p>
     <h2>How we price</h2>
     <p>One number per strength, per month. It includes the provider review, dose changes, supplies, messaging and shipping. No consultation fee, no membership, no insurance billing. Prices follow the manufacturers’ cash-pay programs, and the same price feeds every page on this site, so what you see on the homepage is what you see at checkout.</p>
     <h2>Contact</h2>

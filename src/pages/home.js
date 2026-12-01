@@ -6,7 +6,7 @@ module.exports = function home() {
 
   // Hero: three floating renders (vial, tablet, pen) straight on the page — no cards, no borders.
   const trio = [
-    ['vial', D.product('zepbound-vial'), -4],
+    ['vial', D.product('glpusa-semaglutide-vial'), -4],
     ['tablet', D.product('foundayo'), -6],
     ['pen', D.product('ozempic-pen'), 10],
   ];
@@ -15,7 +15,7 @@ module.exports = function home() {
   <div class="wrap">
     <div class="hero__top">
       <h1 class="h1">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
-      <p class="lead">Wegovy®, Zepbound®, Foundayo™ and the rest of the FDA-approved GLP-1s, as a daily pill, a weekly vial, or a pre-filled pen. Manufacturer-sealed, prescribed online, shipped free.</p>
+      <p class="lead">Wegovy®, Zepbound®, Foundayo™ and the rest of the FDA-approved GLP-1s, plus compounded vials for less. A daily pill, a weekly vial, or a pre-filled pen. Prescribed online, shipped free.</p>
     </div>
     <div class="float3" data-tilt>
       ${trio.map(([f, p, tilt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
@@ -38,7 +38,7 @@ module.exports = function home() {
 <section class="section section--alt" id="lineup">
   <div class="wrap">
     <div class="between mb-24">
-      <div><p class="eyebrow">The full lineup</p><h2 class="h2 mt-8">Eight products. Two manufacturers. <span class="accent">Every form.</span></h2></div>
+      <div><p class="eyebrow">The full lineup</p><h2 class="h2 mt-8">Ten products. Brand and compounded. <span class="accent">Every form.</span></h2></div>
       <div class="filters" data-filter-group="#catalog" role="group" aria-label="Filter products">
         <button class="chip" data-filter="all" aria-pressed="true">All</button>
         <button class="chip" data-filter="tablet" aria-pressed="false">Tablets</button>
@@ -46,6 +46,7 @@ module.exports = function home() {
         <button class="chip" data-filter="pen" aria-pressed="false">Pens</button>
         <button class="chip" data-filter="novo" aria-pressed="false">Novo Nordisk</button>
         <button class="chip" data-filter="lilly" aria-pressed="false">Lilly</button>
+        <button class="chip" data-filter="glpusa" aria-pressed="false">Compounded</button>
       </div>
     </div>
     <div class="grid grid-3" id="catalog">${D.PRODUCTS.map((p) => H.productCard(p)).join('')}</div>
@@ -91,7 +92,7 @@ module.exports = function home() {
 
 <section class="section section--alt">
   <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">Safety and standards</p><h2 class="h2 mt-8">The real products, from licensed US pharmacies. <span class="accent">Prescribed only when it's right for you.</span></h2></div>
+    <div class="mb-32"><p class="eyebrow">Safety and standards</p><h2 class="h2 mt-8">Licensed US pharmacies, brand or compounded. <span class="accent">Prescribed only when it's right for you.</span></h2></div>
     ${H.trustStrip()}
     <p class="compliance mt-24">${D.COMPLIANCE}</p>
   </div>

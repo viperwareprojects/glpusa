@@ -11,9 +11,9 @@ const COPY = {
     faqs: ['Are these the real brand-name medications?', 'What strength will I start on?', 'How is it shipped?'],
   },
   vial: {
-    h1: 'Zepbound® vials. <span class="accent">The lowest tirzepatide price.</span>',
-    lead: 'FDA-approved tirzepatide in manufacturer-filled single-dose vials. One 40-second injection a week with a thin insulin syringe. Syringes, swabs, a sharps pouch and a dosing card in every box.',
-    honest: ['The vial is the same Zepbound® as the pens, for less at most strengths. The difference is that you draw up the dose yourself.', 'Most first-timers are fine after the first injection. The needle is the thin insulin type and the card shows the exact line.', 'Vials ship cold-packed and live in the fridge. One vial is one dose, so nothing is wasted.'],
+    h1: 'The weekly vial. <span class="accent">Brand or compounded.</span>',
+    lead: 'Zepbound® single-dose vials from Lilly, or GLPUSA compounded semaglutide and tirzepatide for the lowest monthly price. One 40-second injection a week with a thin insulin syringe. Syringes, swabs, a sharps pouch and a dosing card in every box.',
+    honest: ['Zepbound® vials are the FDA-approved brand product. The GLPUSA vials are compounded by a licensed US pharmacy: same active molecule, lower price, not FDA-approved. Every product page says which it is.', 'Most first-timers are fine after the first injection. The needle is the thin insulin type and the card shows the exact line.', 'Vials ship cold-packed and live in the fridge.'],
     routine: [['Draw up', 'Wipe the stopper, draw the whole vial into the syringe.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in, press slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Same day next week.']],
     faqs: ['Semaglutide, tirzepatide or orforglipron?', 'What are the side effects?', 'How is it shipped?'],
   },

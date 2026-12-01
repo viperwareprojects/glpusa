@@ -45,16 +45,17 @@ function productArt(p, opts = {}) {
   const c = D.COMPOUNDS[p.compound];
   const id = `a${++artSeq}`;
   const tilt = opts.tilt ?? 0;
-  if (p.form === 'vial') return art.vial({ tint: c.tint, name: plain(p), sub: p.strengths[0].label, brand: 'glpusa', id, tilt });
-  if (p.form === 'pen') return art.pen({ tint: c.tint, name: plain(p), sub: p.strengths[0].label, dose: p.strengths[0].label.replace(' mg', ''), brand: 'glpusa', id, tilt });
-  return art.bottle({ tint: c.tint, name: plain(p), sub: p.strengths[0].label + ' tablets', brand: 'glpusa', id, tilt });
+  const label = p.compounded ? p.compound : plain(p);
+  if (p.form === 'vial') return art.vial({ tint: c.tint, name: label, sub: p.compounded ? '' : p.strengths[0].label, brand: 'glpusa', id, tilt });
+  if (p.form === 'pen') return art.pen({ tint: c.tint, name: label, sub: p.strengths[0].label, dose: p.strengths[0].label.replace(' mg', ''), brand: 'glpusa', id, tilt });
+  return art.bottle({ tint: c.tint, name: label, sub: p.strengths[0].label + ' tablets', brand: 'glpusa', id, tilt });
 }
 function artClass(p) { return p.form === 'tablet' ? 'art-tablet is-tablet' : p.form === 'pen' ? 'is-pen' : 'is-vial'; }
 
 /* ---------- small components ---------- */
 const makerChip = (p) => `<span class="chip chip--${p.maker}">${D.MAKERS[p.maker].name}</span>`;
 const compoundChip = (p) => `<span class="chip chip--${p.compound === 'semaglutide' ? 'sema' : p.compound === 'tirzepatide' ? 'tirz' : 'orfo'}"><i class="dot"></i>${D.COMPOUNDS[p.compound].name}</span>`;
-const fdaChip = (p) => (p.indication === 't2d' ? '<span class="chip chip--warn">FDA-approved for type 2 diabetes</span>' : '<span class="chip chip--ok">FDA-approved for weight loss</span>');
+const fdaChip = (p) => (p.compounded ? '<span class="chip chip--warn">Compounded · not FDA-approved</span>' : p.indication === 't2d' ? '<span class="chip chip--warn">FDA-approved for type 2 diabetes</span>' : '<span class="chip chip--ok">FDA-approved for weight loss</span>');
 const rxChip = () => '<span class="chip chip--rx">Rx only</span>';
 const fromPrice = (p, cls = 'from') => `<span class="${cls}"><small>From</small> ${money(D.minPrice(p))}<small>/mo</small></span>`;
 const btn = (label, href, cls = 'btn--primary', extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label}</a>`;
@@ -159,7 +160,7 @@ function priceStrip() {
 
 function trustStrip() {
   const T = [
-    [I.shield, 'FDA-approved, manufacturer-sealed', 'Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae exactly as Novo Nordisk and Lilly make them. Nothing compounded.'],
+    [I.shield, 'Brand or compounded, clearly labeled', 'Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae exactly as Novo Nordisk and Lilly make them, plus GLPUSA compounded vials that say so on every page.'],
     [I.stethoscope, 'Licensed US providers', 'Every intake is reviewed by a provider licensed in your state. Asynchronous, within 24 hours.'],
     [I.flask, 'Licensed US pharmacies', 'Dispensed by licensed, accredited US pharmacies. Cold chain tracked to your door.'],
     [I.pause, 'Pause or cancel any time', 'From your account, before the next fulfillment date. You keep what already shipped.'],

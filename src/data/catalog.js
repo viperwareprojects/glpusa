@@ -5,6 +5,7 @@
 const MAKERS = {
   novo: { key: 'novo', name: 'Novo Nordisk', short: 'Novo' },
   lilly: { key: 'lilly', name: 'Eli Lilly', short: 'Lilly' },
+  glpusa: { key: 'glpusa', name: 'GLPUSA compounded', short: 'GLPUSA' },
 };
 
 const COMPOUNDS = {
@@ -25,9 +26,9 @@ const FORMS = {
   vial: {
     key: 'vial', name: 'Injectable vials', singular: 'Vial', path: '/injectable-vials',
     routine: 'One injection, once a week', needle: 'Single-dose vial, you draw it up', storage: 'Refrigerate',
-    tagline: 'Weekly. The lowest Zepbound® price.',
-    oneLiner: 'Zepbound® in single-dose vials. The lowest-cost way to take tirzepatide.',
-    bestIf: 'you want the lowest tirzepatide price and a 40-second weekly injection does not bother you.',
+    tagline: 'Weekly. Our lowest prices.',
+    oneLiner: 'Brand Zepbound® or GLPUSA compounded vials. The lowest-cost way to take a GLP-1.',
+    bestIf: 'you want the lowest price and a 40-second weekly injection does not bother you.',
     considerIf: 'drawing up a dose sounds like a hassle. The pens do it for you.',
   },
   pen: {
@@ -36,7 +37,7 @@ const FORMS = {
     tagline: 'Weekly. Pre-filled by the manufacturer.',
     oneLiner: 'The pens you have heard of. Pre-filled, pre-measured, once a week.',
     bestIf: 'you want the easiest weekly routine and the exact product your doctor would name.',
-    considerIf: 'price matters most. The Zepbound® vial is the same medication for less.',
+    considerIf: 'price matters most. A vial is the same molecule for less.',
   },
 };
 
@@ -112,6 +113,51 @@ const PRODUCTS = [
     ],
   },
   // ------------------------------------------------------------------ VIALS
+  {
+    sku: 'glpusa-semaglutide-vial', brand: 'GLPUSA', name: 'Compounded Semaglutide Vial', maker: 'glpusa', compound: 'semaglutide', form: 'vial', compounded: true,
+    subtitle: 'The weekly shot, at the lowest price.', indication: 'weight', badge: 'Lowest price',
+    strengths: [
+      { label: '0.25 mg', detail: 'weekly · starter', price: 129 },
+      { label: '0.5 mg', detail: 'weekly', price: 129 },
+      { label: '1 mg', detail: 'weekly', price: 129 },
+      { label: '1.7 mg', detail: 'weekly', price: 149 },
+      { label: '2.4 mg', detail: 'weekly · full dose', price: 149 },
+    ],
+    unit: 'Multi-dose vial, 4 weekly doses',
+    bullets: ['Semaglutide compounded by a licensed US pharmacy on your prescription', 'One 40-second injection a week, same day each week', 'Vial, insulin syringes, swabs, sharps pouch and dosing card in every box', 'Our lowest monthly price for semaglutide'],
+    inBox: ['Multi-dose vial, pharmacy-labeled', 'Insulin syringes and alcohol swabs', 'Sharps pouch', 'Printed dosing card and injection guide', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free cold-packed shipping'],
+    howTo: [['Draw up', 'Wipe the stopper, draw your prescribed units into the insulin syringe. The dosing card shows the exact line.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in. Press the plunger slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Syringe into the sharps pouch. Same day next week.']],
+    goodFit: ['You want the lowest monthly price', 'A weekly task suits you better than a daily rule', 'You are fine handling a small syringe'],
+    otherForm: ['You want the FDA-approved brand product (the Wegovy® pen)', 'You never want a needle (the pills)'],
+    faq: [
+      ['Is this the same as Wegovy®?', 'Same active molecule, different product. It is compounded by a licensed US pharmacy, not made by Novo Nordisk, and compounded medications are not FDA-approved. That is why it costs what it does. The Wegovy® pen and pill are the FDA-approved products.'],
+      ['I have never injected anything. Is that a problem?', 'Most people are fine after the first one. The needle is the thin insulin type, the kit has a printed guide, and your care team walks you through it over message.'],
+      ['Does it need to stay cold?', 'Yes. It ships cold-packed; keep it in the fridge.'],
+    ],
+  },
+  {
+    sku: 'glpusa-tirzepatide-vial', brand: 'GLPUSA', name: 'Compounded Tirzepatide Vial', maker: 'glpusa', compound: 'tirzepatide', form: 'vial', compounded: true,
+    subtitle: 'Dual-action, weekly, compounded.', indication: 'weight',
+    strengths: [
+      { label: '2.5 mg', detail: 'weekly · starter', price: 169 },
+      { label: '5 mg', detail: 'weekly', price: 169 },
+      { label: '7.5 mg', detail: 'weekly', price: 169 },
+      { label: '10 mg', detail: 'weekly', price: 209 },
+      { label: '12.5 mg', detail: 'weekly', price: 209 },
+      { label: '15 mg', detail: 'weekly · full dose', price: 209 },
+    ],
+    unit: 'Multi-dose vial, 4 weekly doses',
+    bullets: ['Tirzepatide compounded by a licensed US pharmacy on your prescription', 'Acts on GIP and GLP-1 receptors', 'Vial sized to your prescribed weekly dose, no wasted medication', 'Full injection kit and printed dosing card included'],
+    inBox: ['Multi-dose vial, pharmacy-labeled', 'Insulin syringes and alcohol swabs', 'Sharps pouch', 'Printed dosing card and injection guide', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free cold-packed shipping'],
+    howTo: [['Draw up', 'Wipe the stopper, draw your prescribed units into the insulin syringe. The dosing card shows the exact line.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in. Press the plunger slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Syringe into the sharps pouch. Same day next week.']],
+    goodFit: ['You want tirzepatide at the lowest monthly price', 'A weekly task suits you', 'You are fine handling a small syringe'],
+    otherForm: ['You want the FDA-approved brand product (Zepbound® vial or KwikPen®)', 'You never want a needle (the pills)'],
+    faq: [
+      ['Is this the same as Zepbound®?', 'Same active molecule, different product. It is compounded by a licensed US pharmacy, not made by Eli Lilly, and compounded medications are not FDA-approved. The Zepbound® vial and KwikPen® are the FDA-approved products.'],
+      ['How many doses are in a vial?', 'Each shipment covers four weekly doses at your prescribed strength.'],
+      ['Does it need to stay cold?', 'Yes. It ships cold-packed; keep it in the fridge.'],
+    ],
+  },
   {
     sku: 'zepbound-vial', brand: 'Zepbound®', name: 'Zepbound® Vial', maker: 'lilly', compound: 'tirzepatide', form: 'vial',
     subtitle: 'Tirzepatide at the lowest price.', indication: 'weight', badge: 'Best value',
@@ -234,8 +280,8 @@ const FAQ = [
   { cat: 'Prescriptions', q: 'Do I need a prescription?', a: 'Yes. Every product on GLPUSA is prescription-only. After you complete the intake, a licensed provider in your state reviews it within 24 hours and either writes the prescription or tells you why it is not right for you. You are not charged unless you are approved.' },
   { cat: 'Prescriptions', q: 'Do I ever talk to a real person?', a: 'Yes. The review is done by a licensed provider, and you can message your care team any time. Replies typically come the same business day.' },
   { cat: 'Prescriptions', q: 'Is there a consultation or membership fee?', a: 'No consultation fee and no membership. The price next to each product is the price. The review is asynchronous: the provider reads your intake and messages you if they have questions.' },
-  { cat: 'Products', q: 'Are these the real brand-name medications?', a: 'Yes. Wegovy®, Ozempic®, Zepbound®, Mounjaro® and Foundayo™ are manufacturer-sealed products from Novo Nordisk and Eli Lilly, dispensed by licensed US pharmacies on your prescription. GLPUSA does not sell compounded or research-grade GLP-1s.' },
-  { cat: 'Products', q: 'What is the difference between the pill, the vial and the pens?', a: 'Same molecules, different delivery. Pills are daily and need no needle or fridge. The Zepbound® vial is weekly with a syringe you draw up yourself and is the lowest-cost tirzepatide. Pens are weekly and pre-filled by the manufacturer: click or dial, press, done.' },
+  { cat: 'Products', q: 'Are these the real brand-name medications?', a: 'Wegovy®, Ozempic®, Zepbound®, Mounjaro® and Foundayo™ are manufacturer-sealed products from Novo Nordisk and Eli Lilly, dispensed by licensed US pharmacies on your prescription. The GLPUSA-branded semaglutide and tirzepatide vials are compounded by licensed US pharmacies: same active molecules at a lower price, but compounded medications are not FDA-approved and are not the brand products. Every product page says which it is.' },
+  { cat: 'Products', q: 'What is the difference between the pill, the vial and the pens?', a: 'Same molecules, different delivery. Pills are daily and need no needle or fridge. Vials are weekly with a syringe you draw up yourself and are the lowest-cost option: Zepbound® vials are the FDA-approved brand, the GLPUSA vials are compounded. Pens are weekly and pre-filled by the manufacturer: click or dial, press, done.' },
   { cat: 'Products', q: 'Semaglutide, tirzepatide or orforglipron?', a: 'Semaglutide (Wegovy®, Ozempic®) is the original weekly GLP-1. Tirzepatide (Zepbound®, Mounjaro®) acts on two receptors and produced more weight loss on average in head-to-head trials. Orforglipron (Foundayo™) is a small-molecule GLP-1 pill with no food or water rules. Your provider recommends one based on your history, and you can switch later.' },
   { cat: 'Products', q: 'Why are Ozempic® and Mounjaro® listed if they are diabetes drugs?', a: 'They are FDA-approved for type 2 diabetes. Some patients and insurance plans need them specifically. A licensed provider may prescribe them for weight management only where clinically appropriate; most people without diabetes are prescribed Wegovy®, Zepbound® or Foundayo™ instead.' },
   { cat: 'Products', q: 'What strength will I start on?', a: 'Almost everyone starts at the lowest strength and moves up roughly every four weeks only if side effects are manageable. You can note a preference in the configurator, but your provider sets the starting strength and the pace.' },
@@ -251,7 +297,7 @@ const FAQ = [
   { cat: 'Account', q: 'Can I cancel or pause?', a: 'Yes, from your account, any time before your next fulfillment date. You keep what has already shipped for that cycle. Medication cannot be returned once shipped, but if a provider does not approve you, you are never charged.' },
 ];
 
-const COMPLIANCE = 'GLPUSA arranges prescriptions from licensed US providers and dispensing of FDA-approved, manufacturer-sealed medications by licensed US pharmacies. A prescription is required and is issued only when a licensed provider determines treatment is appropriate. Wegovy®, Ozempic®, FlexTouch® and NovoCare® are registered trademarks of Novo Nordisk A/S. Zepbound®, Mounjaro® and KwikPen® are registered trademarks, and Foundayo™ is a trademark, of Eli Lilly and Company. GLPUSA is not affiliated with or endorsed by Novo Nordisk or Eli Lilly. Ozempic® and Mounjaro® are FDA-approved for type 2 diabetes and are prescribed for weight management only where a licensed provider determines it is clinically appropriate. Prices reflect manufacturer cash-pay programs and may change. Individual results vary. This site is not medical advice.';
+const COMPLIANCE = 'GLPUSA arranges prescriptions from licensed US providers and dispensing of medications by licensed US pharmacies. Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae are FDA-approved, manufacturer-sealed products. GLPUSA-branded semaglutide and tirzepatide vials are compounded medications prepared by licensed US pharmacies on the order of a licensed provider for an individual patient; compounded medications are not FDA-approved and have not been evaluated by the FDA for safety, effectiveness or quality, and they are not Wegovy\u00ae, Ozempic\u00ae, Zepbound\u00ae or Mounjaro\u00ae. A prescription is required and is issued only when a licensed provider determines treatment is appropriate. Wegovy®, Ozempic®, FlexTouch® and NovoCare® are registered trademarks of Novo Nordisk A/S. Zepbound®, Mounjaro® and KwikPen® are registered trademarks, and Foundayo™ is a trademark, of Eli Lilly and Company. GLPUSA is not affiliated with or endorsed by Novo Nordisk or Eli Lilly. Ozempic® and Mounjaro® are FDA-approved for type 2 diabetes and are prescribed for weight management only where a licensed provider determines it is clinically appropriate. Prices reflect manufacturer cash-pay programs and may change. Individual results vary. This site is not medical advice.';
 
 const INTAKE_NOTE = 'Completing this intake does not guarantee a prescription. A licensed provider determines whether treatment is appropriate for you. Your information is protected under our Privacy Policy and Consumer Health Data notice.';
 
