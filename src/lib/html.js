@@ -113,6 +113,21 @@ function accordion(items, { id = 'faq', open = -1 } = {}) {
     .join('')}</div>`;
 }
 
+function categoryAccordion() {
+  const forms = ['tablet', 'vial', 'pen'];
+  return `<div class="acc acc--cat" data-accordion id="lineup-cats">${forms.map((key) => {
+    const f = D.FORMS[key];
+    const list = D.byForm(key);
+    return `<div class="acc__item" id="cat-${key}" data-q="${esc(f.name.toLowerCase())}">
+  <h3><button class="acc__btn" aria-expanded="false" aria-controls="cat-${key}-p"><span class="acc__title"><b>${f.name}</b><small>${list.length} products · ${f.tagline}</small></span><span class="acc__from"><small>From</small> ${money(D.fromPrice(list))}<small>/mo</small></span><span class="plus">${I.plus}</span></button></h3>
+  <div class="acc__panel" id="cat-${key}-p"><div>
+    <ul class="plist">${list.map((p) => `<li><a href="/products/${p.sku}"><div class="plist__art">${productArt(p)}</div><div class="plist__body"><div class="row" style="gap:6px">${makerChip(p)}${compoundChip(p)}${p.badge ? `<span class="chip">${p.badge}</span>` : ''}</div><b>${p.name}</b><small>${p.subtitle} ${D.FORMS[p.form].routine}.</small></div><div class="plist__price"><small>From</small> ${money(D.minPrice(p))}<small>/mo</small></div><span class="btn btn--secondary btn--sm">Choose strength</span></a></li>`).join('')}</ul>
+    <p class="plist__more"><a class="link" href="${f.path}">Everything about ${f.name.toLowerCase()} ${I.arrow}</a></p>
+  </div></div>
+</div>`;
+  }).join('')}</div>`;
+}
+
 function steps() {
   const S = [
     ['Answer the intake', 'About three minutes on your goals, history and medications. No appointment.', '3 min'],
@@ -148,7 +163,19 @@ function compareTable({ highlight = '', full = false } = {}) {
 </table></div>`;
 }
 
-function priceStrip() {
+function priceStrip({ summary = false } = {}) {
+  if (summary) {
+    return `<div class="pricegrid">${['tablet', 'vial', 'pen'].map((key) => {
+      const f = D.FORMS[key];
+      const list = D.byForm(key);
+      const lead = list.find((p) => p.indication === 'weight') || list[0];
+      return `<a class="pricecard" href="${f.path}">
+  <div class="pricecard__art">${productArt(lead)}</div>
+  <div><div class="pricecard__name">${f.name}</div><div class="pricecard__meta">${list.map((p) => p.brand).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</div></div>
+  <div class="pricecard__price"><div class="amt num"><small>from</small> ${D.fromPrice(list)}<small>/mo</small></div><div class="tot">${list.length} products</div></div>
+</a>`;
+    }).join('')}</div>`;
+  }
   return `<div class="pricegrid">${D.PRODUCTS.map(
     (p) => `<a class="pricecard" href="/products/${p.sku}">
   <div class="pricecard__art">${productArt(p)}</div>
@@ -308,4 +335,4 @@ ${cartDrawer()}
 </html>`;
 }
 
-module.exports = { esc, money, I, hasImage, productArt, artClass, makerChip, compoundChip, rxChip, fdaChip, fromPrice, btn, checkList, productCard, formCard, accordion, steps, compareTable, priceStrip, trustStrip, ctaBand, quiz, layout };
+module.exports = { esc, money, I, hasImage, productArt, artClass, makerChip, compoundChip, rxChip, fdaChip, fromPrice, btn, checkList, productCard, formCard, accordion, categoryAccordion, steps, compareTable, priceStrip, trustStrip, ctaBand, quiz, layout };

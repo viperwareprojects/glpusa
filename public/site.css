@@ -629,3 +629,34 @@ strong { font-weight: 600; }
 .related .art .prodimg { max-height: 64px; max-width: 48px; width: auto; height: auto; }
 .quiz__result .art .prodimg { max-height: 172px; max-width: 100%; width: auto; height: auto; }
 .sticky-bar__art .prodimg { max-height: 56px; max-width: 40px; width: auto; height: auto; }
+
+/* ---------- category accordion (home lineup) ---------- */
+.acc--cat { border-top: 1px solid var(--line); }
+.acc--cat .acc__btn { padding: 24px 0; gap: 16px; align-items: center; }
+.acc--cat .acc__title { display: flex; flex-direction: column; gap: 3px; flex: 1; text-align: left; }
+.acc--cat .acc__title b { font-size: 24px; letter-spacing: -0.02em; }
+.acc--cat .acc__title small { font-family: var(--font); font-weight: 500; font-size: 14px; color: var(--ink-2); letter-spacing: 0; }
+.acc--cat .acc__from { font-family: var(--font); font-weight: 700; font-size: 18px; white-space: nowrap; letter-spacing: 0; }
+.acc--cat .acc__from small { font-weight: 500; color: var(--ink-2); font-size: 13px; }
+.plist { display: grid; gap: 10px; padding: 4px 0 8px; }
+.plist a { display: grid; grid-template-columns: 76px 1fr auto auto; gap: 20px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: var(--white); transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.plist a:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.plist__art { width: 76px; height: 92px; display: grid; place-items: center; }
+.plist__art svg, .plist__art .prodimg { max-height: 92px; max-width: 76px; width: auto; height: auto; }
+.plist__body b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin-top: 6px; }
+.plist__body small { display: block; color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.plist__price { font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plist__price small { font-weight: 500; color: var(--ink-2); font-size: 13px; }
+.plist__more { padding: 8px 0 24px; }
+.section--alt .plist a { background: var(--white); }
+@media (max-width: 720px) {
+  .acc--cat .acc__btn { padding: 18px 0; }
+  .acc--cat .acc__title b { font-size: 20px; }
+  .acc--cat .acc__from { display: none; }
+  .plist a { grid-template-columns: 56px 1fr; gap: 12px 14px; padding: 12px; }
+  .plist__art { width: 56px; height: 72px; }
+  .plist__art svg, .plist__art .prodimg { max-height: 72px; max-width: 56px; }
+  .plist__body b { font-size: 17px; }
+  .plist__price { grid-column: 2; font-size: 18px; }
+  .plist a .btn { grid-column: 2; justify-self: start; }
+}

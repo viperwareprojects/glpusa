@@ -38,19 +38,11 @@ module.exports = function home() {
 <section class="section section--alt" id="lineup">
   <div class="wrap">
     <div class="between mb-24">
-      <div><p class="eyebrow">The full lineup</p><h2 class="h2 mt-8">Ten products. Brand and compounded. <span class="accent">Every form.</span></h2></div>
-      <div class="filters" data-filter-group="#catalog" role="group" aria-label="Filter products">
-        <button class="chip" data-filter="all" aria-pressed="true">All</button>
-        <button class="chip" data-filter="tablet" aria-pressed="false">Tablets</button>
-        <button class="chip" data-filter="vial" aria-pressed="false">Vials</button>
-        <button class="chip" data-filter="pen" aria-pressed="false">Pens</button>
-        <button class="chip" data-filter="novo" aria-pressed="false">Novo Nordisk</button>
-        <button class="chip" data-filter="lilly" aria-pressed="false">Lilly</button>
-        <button class="chip" data-filter="glpusa" aria-pressed="false">Compounded</button>
-      </div>
+      <div><p class="eyebrow">The full lineup</p><h2 class="h2 mt-8">Ten products, <span class="accent">three categories.</span></h2></div>
+      <p class="lead" style="max-width:40ch">Open a category to see what is in it. Prices are per month at the starting strength.</p>
     </div>
-    <div class="grid grid-3" id="catalog">${D.PRODUCTS.map((p) => H.productCard(p)).join('')}</div>
-    <p class="tiny mt-24">Prices are per month at the starting strength and follow the manufacturers’ cash-pay programs. Every price includes the provider review, dose changes, supplies, messaging and shipping. You are not charged until a licensed provider approves your prescription.</p>
+    ${H.categoryAccordion()}
+    <p class="tiny mt-24">Every price includes the provider review, dose changes, supplies, messaging and shipping. You are not charged until a licensed provider approves your prescription.</p>
   </div>
 </section>
 
@@ -82,7 +74,7 @@ module.exports = function home() {
 <section class="section">
   <div class="wrap">
     <div class="mb-32"><p class="eyebrow">Pricing</p><h2 class="h2 mt-8">One number per strength. <span class="accent">No membership fee.</span></h2><p class="lead mt-16">Provider review, dose changes, supplies, messaging and shipping are in the price. No consultation fee, no membership, FSA/HSA eligible.</p></div>
-    ${H.priceStrip()}
+    ${H.priceStrip({ summary: true })}
     <div class="grid grid-2 mt-48" style="align-items:start">
       <div class="card card--soft"><h3 class="h4">Included in every plan</h3>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes or pen needles, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
       <div class="card"><h3 class="h4">Not charged until approved</h3><p class="muted mt-8">You complete the intake first. A licensed provider reviews it. Only if they write the prescription are you charged and does your order ship. If treatment is not right for you, you pay nothing.</p><a class="btn btn--primary mt-24" href="/pricing">See full pricing ${I.arrow}</a></div>
