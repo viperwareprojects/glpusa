@@ -4,30 +4,34 @@ const { I, money } = H;
 
 module.exports = function home() {
 
-  // Hero: three big separate cards — vial, tablet, pen.
+  // Hero: three floating renders (vial, tablet, pen) straight on the page — no cards, no borders.
+  const trio = [
+    ['vial', D.product('tirzepatide-vial'), -4],
+    ['tablet', D.product('semaglutide-tablets'), -6],
+    ['pen', D.product('tirzepatide-pen'), 10],
+  ];
   const body = `
-<section class="hero hero--cards">
+<section class="hero hero--float">
   <div class="wrap">
-    <div class="hero__copy hero__copy--center">
-      <p class="eyebrow">Semaglutide · Tirzepatide · Prescription only</p>
-      <h1 class="h1 mt-16">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
-      <p class="lead">Semaglutide and tirzepatide as a weekly vial, a daily tablet, or a disposable pen. Prescribed by a licensed US provider, compounded by a licensed US pharmacy, shipped free.</p>
-      <div class="hero__ctas">
-        <a class="btn btn--primary btn--lg" href="/intake">Get started ${I.arrow}</a>
-        <a class="btn btn--secondary btn--lg" href="/find-my-form">Find my form</a>
-      </div>
-      <ul class="hero__trust">
-        <li>${I.checkCircle} Not charged until approved</li>
-        <li>${I.checkCircle} Provider review within 24 hours</li>
-        <li>${I.checkCircle} Free, unmarked shipping</li>
-      </ul>
+    <div class="hero__top">
+      <h1 class="h1">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
+      <p class="lead">Semaglutide and tirzepatide as a weekly vial, a daily tablet, or a disposable pen. Prescription only, provider-reviewed, shipped free.</p>
     </div>
-    <div class="hero__cards" data-tilt>
-      ${H.formCard('vial', { hero: true, index: 0, compound: 'tirzepatide' })}
-      ${H.formCard('tablet', { hero: true, index: 1, compound: 'semaglutide' })}
-      ${H.formCard('pen', { hero: true, index: 2, compound: 'tirzepatide' })}
+    <div class="float3" data-tilt>
+      ${trio.map(([f, p, tilt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
+        <div class="float3__art ${H.artClass(p)}">${H.productArt(p, { tilt })}</div>
+        <h2>${D.FORMS[f].name}</h2>
+        <p>${D.FORMS[f].tagline}</p>
+        <span class="from"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></span>
+        <span class="btn btn--primary btn--sm">See ${D.FORMS[f].singular.toLowerCase()}s ${I.arrow}</span>
+      </a>`).join('')}
     </div>
-    <p class="tiny center mt-24">Pick the form that fits your life. Your provider picks the dose and moves it at your pace.</p>
+    <ul class="hero__trust">
+      <li>${I.checkCircle} Not charged until approved</li>
+      <li>${I.checkCircle} Provider review within 24 hours</li>
+      <li>${I.checkCircle} Free, unmarked shipping</li>
+      <li><a class="link" href="/find-my-form">Not sure? Find my form</a></li>
+    </ul>
   </div>
 </section>
 

@@ -208,8 +208,7 @@ function header(path) {
     ['/pricing', 'Pricing'],
   ];
   const cur = (href) => (path === href || (href !== '/' && path.startsWith(href + '/')) ? 'aria-current="page"' : '');
-  return `<div class="announce" data-announce><div class="wrap"><span>Semaglutide from ${money(D.fromPrice(D.byCompound('semaglutide')))}/mo · Tirzepatide from ${money(D.fromPrice(D.byCompound('tirzepatide')))}/mo · Provider review included.</span> <a href="/pricing">See pricing</a><button class="announce__close" data-announce-dismiss aria-label="Dismiss">${I.x}</button></div></div>
-<header class="header" data-header>
+  return `<header class="header" data-header>
   <div class="wrap">
     <a class="logo" href="/" aria-label="GLPUSA home">GLP<span>USA</span></a>
     <nav class="nav" aria-label="Primary">${links.map(([h, l]) => `<a href="${h}" ${cur(h)}>${l}</a>`).join('')}</nav>
