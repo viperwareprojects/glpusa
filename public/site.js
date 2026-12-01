@@ -110,6 +110,13 @@
     apply(['tablet', 'vial', 'pen'].includes(initial) ? initial : 'vial', false);
   });
 
+  /* ---------- landing gate: header slides in once it scrolls away ---------- */
+  const gate = $('[data-gate]');
+  if (gate) {
+    const io = new IntersectionObserver(([e]) => document.body.classList.toggle('is-past-gate', e.intersectionRatio < 0.12), { threshold: [0, 0.12, 0.5, 1] });
+    io.observe(gate);
+  }
+
   /* ---------- pointer tilt on stages ---------- */
   if (!reduced && window.matchMedia('(hover: hover)').matches) {
     $$('[data-tilt]').forEach((el) => {

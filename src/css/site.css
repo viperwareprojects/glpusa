@@ -664,3 +664,43 @@ strong { font-weight: 600; }
   .plist__price { grid-column: 2; font-size: 18px; }
   .plist a .btn { grid-column: 2; justify-self: start; }
 }
+
+/* ---------- landing gate: three floating cards, nothing else ---------- */
+.page-home .header { position: fixed; top: 0; left: 0; right: 0; transform: translateY(-100%); transition: transform 0.3s ease; }
+.page-home.is-past-gate .header { transform: none; }
+.gate { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 72px var(--gutter) 40px; background: var(--white); }
+.gate__logo { position: absolute; top: 22px; left: var(--gutter); }
+.gate__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 380px)); gap: 28px; width: 100%; max-width: 1200px; justify-content: center; align-items: center; }
+.gcard { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 540px; padding: 44px 28px 36px; border-radius: 30px; color: #fff; overflow: hidden; isolation: isolate; box-shadow: 0 30px 60px -22px var(--glow, rgba(18, 20, 23, 0.4)); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease; }
+.gcard:hover { transform: translateY(-10px); box-shadow: 0 44px 80px -24px var(--glow, rgba(18, 20, 23, 0.5)); }
+.gcard--vial { --glow: rgba(107, 78, 224, 0.55); background: linear-gradient(165deg, #8f72f8 0%, #6d4fe2 50%, #5236c7 100%); }
+.gcard--tablet { --glow: rgba(224, 84, 44, 0.5); background: linear-gradient(165deg, #f58357 0%, #e8603a 50%, #cf4520 100%); transform: translateY(-18px); }
+.gcard--tablet:hover { transform: translateY(-28px); }
+.gcard--pen { --glow: rgba(45, 95, 215, 0.55); background: linear-gradient(165deg, #5fa0f8 0%, #3c78e5 50%, #2854cc 100%); }
+.gcard__glow { position: absolute; left: 50%; top: 34%; width: 85%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 65%); pointer-events: none; z-index: -1; }
+.gcard__art { height: 250px; width: 100%; display: flex; align-items: flex-end; justify-content: center; animation: card-float 7s ease-in-out infinite; animation-delay: calc(var(--i) * -2.3s); }
+.gcard__art svg, .gcard__art .prodimg { height: 100%; width: auto; max-width: 80%; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.35)); }
+.gcard__art.is-tablet svg, .gcard__art.is-tablet .prodimg { height: 84%; margin-bottom: 8%; }
+.gcard__floor { width: 58%; height: 16px; margin-top: 10px; border-radius: 50%; background: rgba(0, 0, 0, 0.32); filter: blur(10px); }
+.gcard h2 { margin-top: 22px; font-size: 28px; letter-spacing: -0.02em; color: #fff; }
+.gcard p { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+.gcard .from { margin-top: 14px; font-size: 20px; color: #fff; white-space: nowrap; }
+.gcard .from small { color: rgba(255, 255, 255, 0.82); }
+.gcard .btn { margin-top: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+@media (prefers-reduced-motion: reduce) { .gcard__art { animation: none; } }
+@media (max-width: 1100px) { .gcard { min-height: 480px; padding: 36px 20px 30px; } .gcard__art { height: 210px; } .gcard h2 { font-size: 24px; } }
+@media (max-width: 760px) {
+  .gate { padding: 64px var(--gutter) 16px; }
+  .gate__grid { grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); gap: 12px; height: calc(100svh - 80px); }
+  .gcard, .gcard--tablet, .gcard--tablet:hover, .gcard:hover { transform: none; }
+  .gcard { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto auto auto auto; align-items: center; justify-items: start; text-align: left; min-height: 0; padding: 14px 18px 14px 12px; border-radius: 22px; column-gap: 12px; }
+  .gcard__glow { left: 20%; top: 50%; width: 60%; }
+  .gcard__art { grid-row: 1 / span 4; height: 100%; max-height: 24svh; align-items: center; animation: none; }
+  .gcard__art svg, .gcard__art .prodimg { max-width: 92%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.3)); }
+  .gcard__art.is-tablet svg, .gcard__art.is-tablet .prodimg { height: 78%; margin-bottom: 0; }
+  .gcard__floor { display: none; }
+  .gcard h2 { margin-top: 0; font-size: 21px; }
+  .gcard p { margin-top: 2px; font-size: 13px; }
+  .gcard .from { margin-top: 6px; font-size: 17px; }
+  .gcard .btn { margin-top: 8px; height: 34px; padding: 0 12px; font-size: 13px; }
+}
