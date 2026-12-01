@@ -322,107 +322,72 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
   .faq .ans{padding-right:0}
   .lineup-head,.rail{padding-inline:16px}
 }
-/* ---------- cinematic hero ---------- */
-.hx{position:relative;min-height:min(100svh,960px);overflow:hidden;color:#fff;isolation:isolate;background:#2a3b1f}
-.hx-media{position:absolute;inset:0;z-index:-2}
-.hx-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.hx-video.ready{opacity:1}
-/* sunny fallback scene (shows until a video is added) */
-.hx-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#f7c98a 0%,#f4b675 26%,#e8a36a 44%,#a8a35e 58%,#58703a 72%,#2f4a24 100%)}
-.hx-sun{position:absolute;right:16%;top:12%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#fffbe9 0%,#fff1c4 28%,rgba(255,221,150,.55) 46%,rgba(255,200,120,0) 70%);filter:blur(1px);animation:sunPulse 6s ease-in-out infinite}
-.hx-sun::after{content:"";position:absolute;inset:-160%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.55),rgba(255,210,150,.18) 35%,transparent 60%)}
-@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.hx-rays{position:absolute;right:calc(16% + 110px);top:calc(12% + 110px);width:2400px;height:2400px;margin:-1200px -1200px 0 0;background:repeating-conic-gradient(from 0deg,rgba(255,244,210,.12) 0deg 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);animation:spin 120s linear infinite;mix-blend-mode:screen}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hx-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%}
-.hx-ball{position:absolute;left:0;top:0;width:54px;offset-path:path("M -80 560 C 300 80, 900 40, 1500 420");offset-rotate:auto;animation:throw 7s cubic-bezier(.35,.1,.45,1) infinite;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
-.hx-ball svg{animation:spiral .35s linear infinite}
-@keyframes throw{0%{offset-distance:0%;opacity:0}6%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
-@keyframes spiral{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
-.hx-bokeh{position:absolute;inset:0;pointer-events:none}
-.hx-bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.55),rgba(255,240,200,0) 70%);animation:drift linear infinite}
-@keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate3d(-60px,-120px,0);opacity:0}}
-.hx-grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hx-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,18,14,.55) 0%,rgba(12,18,14,.25) 45%,rgba(12,18,14,0) 70%),linear-gradient(180deg,rgba(12,18,14,.35) 0%,rgba(12,18,14,0) 30%,rgba(12,18,14,0) 70%,rgba(12,18,14,.35) 100%)}
-.hx-inner{max-width:var(--max);margin:0 auto;padding:56px 24px 64px}
-.hx h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(48px,7.4vw,108px);line-height:.98;letter-spacing:-.025em;text-shadow:0 2px 30px rgba(0,0,0,.25);font-variation-settings:"opsz" 144,"SOFT" 30}
-.hx h1 em{font-style:italic;color:#ffd9b8}
-.hx-cards{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,540px);gap:16px;margin-top:44px}
-.hx-right{display:grid;gap:16px}
+/* ---------- hero: three product columns on white ---------- */
+.hx{background:#fff;color:var(--ink)}
+.hx-inner{max-width:1600px;margin:0 auto;padding:48px 24px 40px}
+.hx h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.025em;font-variation-settings:"opsz" 144,"SOFT" 30}
+.hx h1 em{font-style:italic;color:var(--copper-deep)}
+.hx-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hx-top p{max-width:340px;color:var(--slate);font-size:16px;padding-bottom:10px}
+.hx-top p strong{color:var(--ink);font-weight:600}
+.hx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 
-/* card base */
-.hc{position:relative;border-radius:22px;overflow:hidden;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.hc-label{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.hc-label::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(233,135,79,.2)}
-.hc h2{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.08;font-size:clamp(22px,2.1vw,27px);margin-top:16px}
-.hc .btn{height:48px;padding:0 22px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.hc{position:relative;border-radius:26px;overflow:hidden;min-height:700px;padding:28px;display:flex;flex-direction:column;isolation:isolate;background:var(--bg);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.hc:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(14,20,22,.45)}
+.hc::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 26% at 18% 66%,rgba(255,255,255,.7),transparent 70%),
+  radial-gradient(50% 20% at 86% 74%,rgba(255,255,255,.6),transparent 70%),
+  radial-gradient(80% 26% at 50% 96%,rgba(255,255,255,.85),transparent 70%);filter:blur(6px)}
+.hc-wl{--bg:linear-gradient(180deg,#8fb7dc 0%,#a9c9e6 34%,#cfe0ef 66%,#edf2f6 100%)}
+.hc-pep{--bg:linear-gradient(180deg,#b79cc4 0%,#cbb6d6 34%,#e3d6ea 66%,#f4eff6 100%)}
+.hc-t{--bg:linear-gradient(180deg,#e9a77a 0%,#f0bf98 34%,#f6dcc6 66%,#faf1e9 100%)}
+.hc-label{position:relative;z-index:3;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.hc-label::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot,var(--copper));box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.hc h2{position:relative;z-index:3;font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.06;font-size:clamp(24px,2.1vw,32px);margin-top:16px;max-width:15ch}
+.hc .sub{position:relative;z-index:3;margin-top:10px;font-size:15px;color:rgba(14,20,22,.7);max-width:24ch}
 
-/* pill card */
-.hc-pill{grid-row:span 2;min-height:580px;padding:24px;display:flex;flex-direction:column;background:linear-gradient(180deg,#8fb7dc 0%,#a9c9e6 34%,#cfe0ef 64%,#e9eff4 100%)}
-.hc-pill::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(60% 30% at 20% 62%,rgba(255,255,255,.75),transparent 70%),
-  radial-gradient(50% 22% at 85% 70%,rgba(255,255,255,.65),transparent 70%),
-  radial-gradient(70% 26% at 50% 92%,rgba(255,255,255,.9),transparent 70%);
-  filter:blur(6px)}
-.hc-pill .hc-label,.hc-pill h2{position:relative;z-index:2}
-.hc-pill h2{max-width:15ch}
-.pill-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
-.pill-glow{position:absolute;left:58%;top:52%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,248,226,.95) 0%,rgba(255,236,196,.55) 22%,rgba(255,230,190,0) 60%);mix-blend-mode:screen;animation:glow 5s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
-.pill-dust{position:absolute;inset:0;width:100%;height:100%}
-.pill{position:absolute;left:56%;top:54%;width:250px;margin:-115px 0 0 -125px;will-change:transform}
-.pill-shadow{position:absolute;left:56%;top:76%;width:180px;height:26px;margin-left:-90px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,60,80,.35),transparent);filter:blur(4px);will-change:transform,opacity}
-.price-seal{position:absolute;left:22px;top:44%;z-index:3;width:118px;height:118px;display:grid;place-items:center;text-align:center;color:var(--ink);animation:sealBob 5s ease-in-out infinite}
-.price-seal svg{position:absolute;inset:0}
-.price-seal b{position:relative;font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1}
-.price-seal b sup{font-size:16px;vertical-align:top;position:relative;top:3px}
+.stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.glow{position:absolute;left:64%;top:68%;width:400px;height:400px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,250,232,.95) 0%,rgba(255,240,206,.5) 24%,rgba(255,236,200,0) 60%);mix-blend-mode:screen;animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.dust{position:absolute;inset:0;width:100%;height:100%}
+.prod{position:absolute;left:64%;top:69%;will-change:transform;filter:drop-shadow(0 30px 24px rgba(30,40,60,.18))}
+.prod.pill{width:250px;margin:-115px 0 0 -125px}
+.prod.vial{width:150px;margin:-150px 0 0 -75px}
+.p-shadow{position:absolute;left:64%;top:89%;width:170px;height:24px;margin-left:-85px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,50,70,.32),transparent);filter:blur(4px);will-change:transform,opacity}
+
+.seal{position:absolute;left:24px;top:58%;z-index:3;width:116px;height:116px;display:grid;place-items:center;color:var(--ink);animation:sealBob 5s ease-in-out infinite}
+.seal svg{position:absolute;inset:0}
+.seal b{position:relative;font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.seal b sup{font-size:15px;vertical-align:top;position:relative;top:3px}
+.seal b small{font-size:13px;font-weight:600;letter-spacing:-.01em}
 @keyframes sealBob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-3deg) translateY(-4px)}}
-.hc-pill-foot{position:relative;z-index:3;margin-top:auto;display:flex;align-items:flex-end;gap:14px}
-.hc-pill-foot small{font-size:10.5px;line-height:1.35;color:rgba(14,20,22,.72);max-width:24ch}
 
-/* program cards */
-.hc-prog{min-height:282px;background:#f7f3ea;padding:28px;display:grid;grid-template-columns:1.05fr .95fr;gap:10px}
-.hc-prog .copy{display:flex;flex-direction:column}
-.hc-prog .copy .btn{margin-top:auto;align-self:flex-start}
-.hc-prog .copy h2{margin-bottom:22px}
-.hc-prog .art{position:relative;margin:-28px -28px -28px 0}
-.phone-m{position:absolute;z-index:3;right:28px;top:26px;width:168px;height:340px;border-radius:30px;background:#111;padding:6px;box-shadow:0 24px 40px -18px rgba(0,0,0,.45)}
-.phone-m .scr{height:100%;border-radius:25px;background:#fbfaf7;overflow:hidden;padding:24px 11px 0;font-size:8.5px;color:var(--ink);position:relative}
-.phone-m .scr::before{content:"";position:absolute;left:50%;top:7px;width:46px;height:12px;border-radius:9px;background:#111;transform:translateX(-50%)}
-.phone-m .ttl{font-family:var(--display);font-weight:700;font-size:12px;text-align:center;letter-spacing:-.02em}
-.phone-m .row{background:#fff;border:1px solid #ece8e1;border-radius:10px;padding:7px 8px;margin-top:7px}
-.phone-m .row b{font-weight:700}
-.phone-m .bar{height:4px;border-radius:9px;background:#eee;margin-top:5px;overflow:hidden}
-.phone-m .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--copper));border-radius:9px}
-.phone-m .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
-.phone-m .tile2{border-radius:9px;height:52px;padding:6px;color:#fff;font-weight:700;display:flex;align-items:flex-end}
-.phone-m .chip{display:inline-block;padding:2px 6px;border-radius:9px;background:var(--copper);color:#fff;font-weight:700;font-size:7.5px;float:right}
-.prog-pen{position:absolute;right:196px;top:70px;width:38px;transform:rotate(-8deg);z-index:1;filter:drop-shadow(0 16px 14px rgba(0,0,0,.25))}
-.prog-tab{position:absolute;right:206px;top:26px;width:58px;z-index:2;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.hc-foot{position:relative;z-index:3;margin-top:auto;display:flex;align-items:flex-end;gap:14px}
+.hc-foot .btn{height:50px;padding:0 24px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;flex:none}
+.hc-foot small{font-size:10.5px;line-height:1.35;color:rgba(14,20,22,.7);max-width:24ch}
 
-/* below hero */
-.hero-below{padding:28px 0 0}
+.hero-below{padding:20px 0 0}
 
-@media (max-width:980px){
-  .hx-cards{grid-template-columns:1fr;max-width:620px}
-  .hc-pill{grid-row:auto;min-height:540px}
+@media (max-width:1100px){
+  .hx-cards{grid-template-columns:1fr 1fr}
+  .hc-t{grid-column:1/-1;min-height:560px}
+}
+@media (max-width:760px){
+  .hx-top{flex-direction:column;align-items:flex-start}
+  .hx-cards{grid-template-columns:1fr}
+  .hc,.hc-t{min-height:560px}
 }
 @media (max-width:600px){
-  .hx-inner{padding:36px 16px 40px}
-  .hx-sun{width:140px;height:140px;right:8%;top:6%}
-  .hx-ball{width:38px}
-  .hc-pill{min-height:500px}
-  .pill{width:200px;margin:-92px 0 0 -100px;left:58%}
-  .pill-glow{width:300px;height:300px}
-  .price-seal{width:100px;height:100px;top:40%}
-  .price-seal b{font-size:25px}
-  .hc-prog{grid-template-columns:1fr;min-height:0;padding:24px}
-  .hc-prog .art{height:220px;margin:6px -24px -24px}
-  .phone-m{right:50%;transform:translateX(30%);top:10px;height:300px}
-  .prog-pen{right:auto;left:18%}
-  .prog-tab{right:auto;left:10%}
+  .hx-inner{padding:32px 16px 32px}
+  .hc,.hc-t{padding:24px;min-height:620px}
+  .hc-foot{flex-direction:column;align-items:flex-start;gap:10px}
+  .hc-foot small{max-width:none}
+  .prod.pill{width:200px;margin:-92px 0 0 -100px}
+  .prod.vial{width:124px;margin:-124px 0 0 -62px}
+  .glow{width:300px;height:300px}
+  .seal{width:100px;height:100px;left:18px}
+  .seal b{font-size:25px}
 }
-@media (prefers-reduced-motion:reduce){.hx-ball{display:none}}
 </style>
 </head>
 <body>
@@ -555,54 +520,19 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 
 <main>
 <!-- ===== hero ===== -->
-<section class="hx" aria-label="ForeverHim">
-  <div class="hx-media" aria-hidden="true">
-    <!-- Sunny fallback scene: visible until hero video loads -->
-    <div class="hx-scene">
-      <div class="hx-rays"></div>
-      <div class="hx-sun"></div>
-      <svg class="hx-hills" viewBox="0 0 1440 520" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9a52"/><stop offset="1" stop-color="#5d7436"/></linearGradient>
-          <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8a3c"/><stop offset="1" stop-color="#3f5a26"/></linearGradient>
-          <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c8a33"/><stop offset="1" stop-color="#2b4a1c"/></linearGradient>
-          <pattern id="mow" width="180" height="520" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="90" height="520" fill="#fff" opacity=".05"/></pattern>
-        </defs>
-        <path d="M0 150C180 100 340 120 520 140S880 90 1080 110 1340 150 1440 130V520H0z" fill="url(#hill1)" opacity=".75"/>
-        <g fill="#3e5527" opacity=".55"><circle cx="120" cy="150" r="46"/><circle cx="170" cy="140" r="38"/><circle cx="1250" cy="130" r="52"/><circle cx="1310" cy="140" r="40"/><circle cx="1190" cy="146" r="34"/><circle cx="640" cy="148" r="30"/></g>
-        <path d="M0 230C240 190 520 220 760 210S1200 180 1440 220V520H0z" fill="url(#hill2)"/>
-        <path d="M0 290C320 270 700 285 1000 280S1300 270 1440 285V520H0z" fill="url(#field)"/>
-        <path d="M0 290C320 270 700 285 1000 280S1300 270 1440 285V520H0z" fill="url(#mow)"/>
-        <g stroke="#fff" stroke-opacity=".55" stroke-width="3"><path d="M120 520L380 290"/><path d="M1320 520L1060 288"/><path d="M380 290H1060" stroke-opacity=".35"/></g>
-      </svg>
-      <div class="hx-ball">
-        <svg viewBox="0 0 60 34"><ellipse cx="30" cy="17" rx="29" ry="16" fill="#7a3b1c"/><ellipse cx="30" cy="13" rx="22" ry="8" fill="#a4552b" opacity=".6"/><path d="M18 17h24" stroke="#fff" stroke-width="2"/><g stroke="#fff" stroke-width="1.6"><path d="M22 14v6M26 14v6M30 14v6M34 14v6M38 14v6"/></g><path d="M4 12c-2 3-2 7 0 10M56 12c2 3 2 7 0 10" stroke="#fff" stroke-width="1.8" fill="none"/></svg>
-      </div>
-      <div class="hx-bokeh" id="bokeh"></div>
-      <div class="hx-grain"></div>
-    </div>
-    <!-- HERO VIDEO: drop a licensed clip at foreverhim/assets/hero.mp4 (and optional hero.webm). -->
-    <video class="hx-video" id="heroVideo" autoplay muted loop playsinline preload="metadata">
-      <source src="assets/hero.webm" type="video/webm">
-      <source src="assets/hero.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="hx-shade"></div>
-
-  <div class="hx-inner">
-    <h1 class="rv">Same you.<br><em>Different man.</em></h1>
-
-    <div class="hx-cards">
-      <!-- Pill offer card -->
-      <article class="hc hc-pill rv">
-        <span class="hc-label">Oral GLP-1 Program</span>
-        <h2>The daily weight-loss pill, plus a care team built for men.</h2>
-
-        <div class="pill-stage" aria-hidden="true">
-          <div class="pill-glow"></div>
-          <canvas class="pill-dust" id="pillDust"></canvas>
-          <div class="pill-shadow" id="pillShadow"></div>
-          <svg class="pill" id="pill" viewBox="0 0 260 240">
+<section class="hx" aria-label="ForeverHim programs">
+<div class="hx-inner">
+<div class="hx-top">
+<h1 class="rv">Same you.<br><em>Different man.</em></h1>
+<p class="rv"><strong>Prescription men's health, handled online.</strong> Real US-licensed providers, a plan built around you, delivered to your door.</p>
+</div>
+<div class="hx-cards">
+<article class="hc hc-wl rv" style="--dot:#3f7fb8" data-dust="255,255,255|255,244,214|255,226,170">
+<span class="hc-label">Weight Loss</span>
+<h2>The daily weight-loss pill, plus a care team built for men.</h2>
+<p class="sub">Oral and injectable GLP-1 options, prescribed online.</p>
+<div class="stage" aria-hidden="true"><div class="glow"></div><canvas class="dust"></canvas><div class="p-shadow"></div>
+<svg class="prod pill" viewBox="0 0 260 240">
             <defs>
               <radialGradient id="pfFace" cx=".36" cy=".3" r=".85">
                 <stop offset="0" stop-color="#ffffff"/>
@@ -647,78 +577,93 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
             <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#pfRim)"/>
             <path d="M200 40c26 16 42 40 44 70" stroke="#fff6df" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
           </svg>
-        </div>
-
-        <div class="price-seal" aria-label="Get started for just $49">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <path d="M60 4l9 7 11-3 6 10 11 2 1 11 9 7-4 10 4 10-9 7-1 11-11 2-6 10-11-3-9 7-9-7-11 3-6-10-11-2-1-11-9-7 4-10-4-10 9-7 1-11 11-2 6-10 11 3z" fill="#fde9a8" stroke="#e8c66a" stroke-width="1.5"/>
-            <circle cx="60" cy="60" r="40" fill="none" stroke="#0e1416" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/>
-            <path id="sealTop" d="M22 62a38 38 0 0 1 76 0" fill="none"/>
-            <path id="sealBot" d="M24 62a36 36 0 0 0 72 0" fill="none"/>
-            <text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416"><textPath href="#sealTop" startOffset="50%" text-anchor="middle">GET STARTED</textPath></text>
-            <text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416" dy="7"><textPath href="#sealBot" startOffset="50%" text-anchor="middle">FOR JUST</textPath></text>
-          </svg>
-          <b>$49<sup>*</sup></b>
-        </div>
-
-        <div class="hc-pill-foot">
-          <a href="#weight-loss" class="btn btn-dark">Start now</a>
-          <small>*First-month price. Placeholder pricing — final terms set at checkout. Rx required.</small>
-        </div>
-      </article>
-
-      <div class="hx-right">
-        <!-- GLP-1 Rx program -->
-        <article class="hc hc-prog rv">
-          <div class="copy">
-            <span class="hc-label">GLP-1 Rx Program</span>
-            <h2>Weight loss with medication and a coach in your corner</h2>
-            <a href="#weight-loss" class="btn btn-dark">See if you qualify</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <svg class="prog-tab" viewBox="0 0 160 160"><use href="#tablet"/></svg>
-            <svg class="prog-pen" viewBox="0 0 80 400"><use href="#pen"/></svg>
-            <div class="phone-m"><div class="scr">
-              <div class="ttl">forever<span style="color:var(--copper-deep)">him</span></div>
-              <div class="row"><b>Protein</b> <span style="float:right">142 / 180 g</span><div class="bar"><i style="width:78%"></i></div></div>
-              <div class="row"><span class="chip">+12 pts</span><b>Step goal hit</b><div style="margin-top:3px;color:var(--slate)">9,214 / 8,000 steps</div></div>
-              <div class="row"><b>Train today</b><div class="grid2">
-                <div class="tile2" style="background:linear-gradient(160deg,#2f6f6a,#173a37)">Strength 30</div>
-                <div class="tile2" style="background:linear-gradient(160deg,#e9874f,#c4622c)">Mobility 15</div>
-              </div></div>
-            </div></div>
-          </div>
-        </article>
-
-        <!-- Coaching program -->
-        <article class="hc hc-prog rv">
-          <div class="copy">
-            <span class="hc-label">ForeverHim Coaching</span>
-            <h2>Habit-based coaching to keep it off for good</h2>
-            <a href="#how" class="btn btn-dark">Start your trial</a>
-          </div>
-          <div class="art" aria-hidden="true">
-            <div class="phone-m"><div class="scr">
-              <div class="ttl">Progress</div>
-              <div class="grid2">
-                <div class="row" style="margin:0"><b style="font-size:12px">-18.4</b><div style="color:var(--slate)">lbs total</div></div>
-                <div class="row" style="margin:0"><b style="font-size:12px">11</b><div style="color:var(--slate)">week streak</div></div>
-              </div>
-              <div class="row"><b>Weight</b> <span style="color:var(--slate)">· last 8 weeks</span>
-                <svg viewBox="0 0 140 70" style="width:100%;margin-top:6px">
-                  <defs><linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f6a" stop-opacity=".25"/><stop offset="1" stop-color="#2f6f6a" stop-opacity="0"/></linearGradient></defs>
-                  <path d="M0 12 L20 18 L40 22 L60 30 L80 34 L100 42 L120 46 L140 54 V70 H0z" fill="url(#wfill)"/>
-                  <path d="M0 12 L20 18 L40 22 L60 30 L80 34 L100 42 L120 46 L140 54" fill="none" stroke="#2f6f6a" stroke-width="2" stroke-linejoin="round"/>
-                  <circle cx="140" cy="54" r="3.5" fill="#e9874f" stroke="#fff" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <div class="row"><b>Coach Marcus</b><div style="margin-top:3px;color:var(--slate)">"Big week. Let's lock in Sunday meal prep."</div></div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="seal" aria-label="Get Started for just $49">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M60 4l9 7 11-3 6 10 11 2 1 11 9 7-4 10 4 10-9 7-1 11-11 2-6 10-11-3-9 7-9-7-11 3-6-10-11-2-1-11-9-7 4-10-4-10 9-7 1-11 11-2 6-10 11 3z" fill="#fde9a8" stroke="#e8c66a" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="40" fill="none" stroke="#0e1416" stroke-width="1" stroke-dasharray="2 3" opacity=".45"/>
+<path id="s1t" d="M22 62a38 38 0 0 1 76 0" fill="none"/><path id="s1b" d="M24 62a36 36 0 0 0 72 0" fill="none"/>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416"><textPath href="#s1t" startOffset="50%" text-anchor="middle">GET STARTED</textPath></text>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416" dy="7"><textPath href="#s1b" startOffset="50%" text-anchor="middle">FOR JUST</textPath></text>
+</svg><b>$49<sup>*</sup></b></div>
+<div class="hc-foot"><a href="#weight-loss" class="btn btn-dark">Start now</a><small>*First-month price. Placeholder pricing; final terms at checkout. Rx required.</small></div>
+</article>
+<article class="hc hc-pep rv" style="--dot:#6d4a73" data-dust="255,255,255|246,226,255|255,236,214">
+<span class="hc-label">Peptides</span>
+<h2>Recover harder. Sleep deeper. Age slower.</h2>
+<p class="sub">Provider-selected peptide protocols with supplies included.</p>
+<div class="stage" aria-hidden="true"><div class="glow"></div><canvas class="dust"></canvas><div class="p-shadow"></div>
+<svg class="prod vial" viewBox="0 0 150 300">
+<defs>
+<linearGradient id="vpcap" x1="0" x2="1"><stop offset="0" stop-color="#c9a8d6"/><stop offset=".35" stop-color="#f1def7"/><stop offset=".6" stop-color="#d8bde3"/><stop offset="1" stop-color="#a585b3"/></linearGradient>
+<linearGradient id="vpglass" x1="0" x2="1"><stop offset="0" stop-color="#3a2140"/><stop offset=".28" stop-color="#7d5687"/><stop offset=".55" stop-color="#b28fbd"/><stop offset=".82" stop-color="#7d5687"/><stop offset="1" stop-color="#3a2140"/></linearGradient>
+<linearGradient id="vpneck" x1="0" x2="1"><stop offset="0" stop-color="#9c978e"/><stop offset=".4" stop-color="#e6e2da"/><stop offset="1" stop-color="#8f8a81"/></linearGradient>
+<linearGradient id="vplab" x1="0" x2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".8" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8d3ca"/></linearGradient>
+<filter id="vpblur"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="37" y="6" width="76" height="46" rx="9" fill="url(#vpcap)"/>
+<rect x="37" y="14" width="76" height="4" fill="#fff" opacity=".25"/>
+<rect x="37" y="40" width="76" height="3" fill="#000" opacity=".12"/>
+<rect x="45" y="50" width="60" height="22" fill="url(#vpneck)"/>
+<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v170c0 16-13 30-30 30H56c-17 0-30-14-30-30z" fill="url(#vpglass)"/>
+<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v8H26z" fill="#fff" opacity=".18"/>
+<rect x="26" y="140" width="98" height="96" fill="url(#vplab)"/>
+<text x="75" y="178" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="17" fill="#0e1416">PEPTIDE</text>
+<text x="75" y="198" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" letter-spacing="1" fill="#6d4a73">PROTOCOL</text>
+<rect x="52" y="210" width="46" height="3" rx="1.5" fill="#0e1416" opacity=".2"/>
+<rect x="33" y="96" width="9" height="186" rx="4.5" fill="#fff" opacity=".42" filter="url(#vpblur)"/>
+<rect x="110" y="104" width="5" height="160" rx="2.5" fill="#fff" opacity=".22"/>
+</svg>
+</div>
+<div class="seal" aria-label="Protocols from $99">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M60 4l9 7 11-3 6 10 11 2 1 11 9 7-4 10 4 10-9 7-1 11-11 2-6 10-11-3-9 7-9-7-11 3-6-10-11-2-1-11-9-7 4-10-4-10 9-7 1-11 11-2 6-10 11 3z" fill="#f1e3f6" stroke="#c9a8d6" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="40" fill="none" stroke="#0e1416" stroke-width="1" stroke-dasharray="2 3" opacity=".45"/>
+<path id="s2t" d="M22 62a38 38 0 0 1 76 0" fill="none"/><path id="s2b" d="M24 62a36 36 0 0 0 72 0" fill="none"/>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416"><textPath href="#s2t" startOffset="50%" text-anchor="middle">PROTOCOLS</textPath></text>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416" dy="7"><textPath href="#s2b" startOffset="50%" text-anchor="middle">FROM</textPath></text>
+</svg><b>$99<sup>*</sup></b></div>
+<div class="hc-foot"><a href="#programs" class="btn btn-dark">Find my protocol</a><small>*Monthly starting price. Placeholder pricing. Rx required.</small></div>
+</article>
+<article class="hc hc-t rv" style="--dot:#c4622c" data-dust="255,255,255|255,236,214|255,214,170">
+<span class="hc-label">Testosterone</span>
+<h2>Get your edge back: energy, drive and strength.</h2>
+<p class="sub">At-home lab panel first, then a plan built on your numbers.</p>
+<div class="stage" aria-hidden="true"><div class="glow"></div><canvas class="dust"></canvas><div class="p-shadow"></div>
+<svg class="prod vial" viewBox="0 0 150 300">
+<defs>
+<linearGradient id="vtcap" x1="0" x2="1"><stop offset="0" stop-color="#2b2f31"/><stop offset=".35" stop-color="#7c8487"/><stop offset=".6" stop-color="#4a5154"/><stop offset="1" stop-color="#1c1f20"/></linearGradient>
+<linearGradient id="vtglass" x1="0" x2="1"><stop offset="0" stop-color="#4a210b"/><stop offset=".28" stop-color="#b55822"/><stop offset=".55" stop-color="#f0a36d"/><stop offset=".82" stop-color="#b55822"/><stop offset="1" stop-color="#4a210b"/></linearGradient>
+<linearGradient id="vtneck" x1="0" x2="1"><stop offset="0" stop-color="#9c978e"/><stop offset=".4" stop-color="#e6e2da"/><stop offset="1" stop-color="#8f8a81"/></linearGradient>
+<linearGradient id="vtlab" x1="0" x2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".8" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8d3ca"/></linearGradient>
+<filter id="vtblur"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="37" y="6" width="76" height="46" rx="9" fill="url(#vtcap)"/>
+<rect x="37" y="14" width="76" height="4" fill="#fff" opacity=".25"/>
+<rect x="37" y="40" width="76" height="3" fill="#000" opacity=".12"/>
+<rect x="45" y="50" width="60" height="22" fill="url(#vtneck)"/>
+<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v170c0 16-13 30-30 30H56c-17 0-30-14-30-30z" fill="url(#vtglass)"/>
+<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v8H26z" fill="#fff" opacity=".18"/>
+<rect x="26" y="140" width="98" height="96" fill="url(#vtlab)"/>
+<text x="75" y="178" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="17" fill="#0e1416">FOREVER</text>
+<text x="75" y="198" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" letter-spacing="1" fill="#c4622c">TESTOSTERONE</text>
+<rect x="52" y="210" width="46" height="3" rx="1.5" fill="#0e1416" opacity=".2"/>
+<rect x="33" y="96" width="9" height="186" rx="4.5" fill="#fff" opacity=".42" filter="url(#vtblur)"/>
+<rect x="110" y="104" width="5" height="160" rx="2.5" fill="#fff" opacity=".22"/>
+</svg>
+</div>
+<div class="seal" aria-label="Trt Plans from $79">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M60 4l9 7 11-3 6 10 11 2 1 11 9 7-4 10 4 10-9 7-1 11-11 2-6 10-11-3-9 7-9-7-11 3-6-10-11-2-1-11-9-7 4-10-4-10 9-7 1-11 11-2 6-10 11 3z" fill="#fde0c8" stroke="#e9a77a" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="40" fill="none" stroke="#0e1416" stroke-width="1" stroke-dasharray="2 3" opacity=".45"/>
+<path id="s3t" d="M22 62a38 38 0 0 1 76 0" fill="none"/><path id="s3b" d="M24 62a36 36 0 0 0 72 0" fill="none"/>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416"><textPath href="#s3t" startOffset="50%" text-anchor="middle">TRT PLANS</textPath></text>
+<text font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#0e1416" dy="7"><textPath href="#s3b" startOffset="50%" text-anchor="middle">FROM</textPath></text>
+</svg><b>$79<sup>*</sup></b></div>
+<div class="hc-foot"><a href="#programs" class="btn btn-dark">Check my levels</a><small>*Monthly starting price. Placeholder pricing. Labs and Rx required.</small></div>
+</article>
+</div>
+</div>
 </section>
 
 <section class="hero-below">
@@ -1012,91 +957,67 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 
-/* ---- hero: video, bokeh, floating pill + rising dust ---- */
+
+/* ---- hero: floating products with rising dust (one system per card) ---- */
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sprite=(rgb)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(.25,`rgba(${rgb},.7)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return c};
 
-  // Show the video only once it can actually play; otherwise the sunny scene stays.
-  const v=document.getElementById('heroVideo');
-  if(v){
-    v.addEventListener('canplay',()=>v.classList.add('ready'),{once:true});
-    v.addEventListener('error',()=>v.remove(),true);
-    if(reduce){v.removeAttribute('autoplay');v.pause()}
-  }
+  const systems=[...document.querySelectorAll('.hc')].map((card,idx)=>{
+    const cv=card.querySelector('.dust'),prod=card.querySelector('.prod'),sh=card.querySelector('.p-shadow');
+    if(!cv||!prod)return null;
+    const ctx=cv.getContext('2d');
+    const sprites=(card.dataset.dust||'255,255,255').split('|').map(sprite);
+    const s={card,cv,ctx,prod,sh,sprites,P:[],W:0,H:0,visible:true,phase:idx*1.9,isPill:prod.classList.contains('pill')};
+    s.resize=()=>{const d=Math.min(devicePixelRatio||1,2);s.W=cv.clientWidth;s.H=cv.clientHeight;cv.width=s.W*d;cv.height=s.H*d;ctx.setTransform(d,0,0,d,0,0)};
+    s.resize();
+    new IntersectionObserver(e=>s.visible=e[0].isIntersecting).observe(card);
+    return s;
+  }).filter(Boolean);
+  addEventListener('resize',()=>systems.forEach(s=>s.resize()));
 
-  // Sunlight bokeh
-  const bk=document.getElementById('bokeh');
-  if(bk&&!reduce){
-    for(let i=0;i<22;i++){
-      const s=10+Math.random()*60,el=document.createElement('i');
-      el.style.cssText=`width:${s}px;height:${s}px;left:${40+Math.random()*60}%;top:${Math.random()*70}%;animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*20}s;opacity:${.3+Math.random()*.6}`;
-      bk.appendChild(el);
-    }
-  }
-
-  const pill=document.getElementById('pill'),shadow=document.getElementById('pillShadow'),cv=document.getElementById('pillDust');
-  if(!pill||!cv)return;
-  const ctx=cv.getContext('2d');
-  let W=0,H=0,dpr=1;
-  const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
-  resize();addEventListener('resize',resize);
-
-  // Pre-rendered glowing sprites (warm white + soft gold)
-  const sprite=(r,g,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.25,`rgba(${r},${g},${b},.7)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c};
-  const sprites=[sprite(255,255,255),sprite(255,244,214),sprite(255,226,170)];
-
-  const P=[];const MAX=reduce?0:260;
-  let visible=true,t0=performance.now();
-  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
-
-  function pillBox(){
-    const pr=pill.getBoundingClientRect(),cr=cv.getBoundingClientRect();
-    return {cx:pr.left-cr.left+pr.width/2,cy:pr.top-cr.top+pr.height*.46,rx:pr.width*.44,ry:pr.height*.36};
-  }
-  function spawn(b,n){
-    for(let i=0;i<n&&P.length<MAX;i++){
-      // emit from the upper half of the pill face and its rim
-      const a=Math.PI+Math.random()*Math.PI,k=Math.sqrt(Math.random());
-      const rim=Math.random()<.45;
-      const x=b.cx+Math.cos(a)*b.rx*(rim?1:k);
-      const y=b.cy+Math.sin(a)*b.ry*(rim?1:k);
+  const MAX=reduce?0:240;
+  function spawn(s,n){
+    const pr=s.prod.getBoundingClientRect(),cr=s.cv.getBoundingClientRect();
+    const cx=pr.left-cr.left+pr.width/2;
+    // pill: emit from the top face; vial: from the cap and shoulders
+    const cy=s.isPill?pr.top-cr.top+pr.height*.46:pr.top-cr.top+pr.height*.3;
+    const rx=s.isPill?pr.width*.44:pr.width*.4,ry=s.isPill?pr.height*.36:pr.height*.28;
+    for(let i=0;i<n&&s.P.length<MAX;i++){
+      const a=Math.PI+Math.random()*Math.PI,rim=Math.random()<.45,k=rim?1:Math.sqrt(Math.random());
       const big=Math.random()<.07;
-      P.push({x,y,vx:(Math.random()-.5)*.25,vy:-(.25+Math.random()*.75),
-        s:big?3+Math.random()*3:.6+Math.random()*1.9,life:0,max:2.2+Math.random()*3.6,
-        ph:Math.random()*6.28,fr:.6+Math.random()*1.4,sp:sprites[(Math.random()*3)|0],tw:Math.random()<.3});
+      s.P.push({x:cx+Math.cos(a)*rx*k,y:cy+Math.sin(a)*ry*k,vx:(Math.random()-.5)*.25,vy:-(.25+Math.random()*.75),
+        sz:big?3+Math.random()*3:.6+Math.random()*1.9,life:0,max:2.2+Math.random()*3.6,ph:Math.random()*6.28,fr:.6+Math.random()*1.4,
+        sp:s.sprites[(Math.random()*s.sprites.length)|0],tw:Math.random()<.3});
     }
   }
 
-  let last=performance.now();
+  let last=performance.now();const t0=last;
   function frame(now){
     requestAnimationFrame(frame);
-    const dt=Math.min((now-last)/1000,.05);last=now;
-    const t=(now-t0)/1000;
-    // float: slow bob + gentle tilt
-    const y=Math.sin(t*1.15)*14,r=Math.sin(t*.8)*3.2,ry=Math.sin(t*.6)*6;
-    pill.style.transform=`translateY(${y}px) rotate(${r}deg) rotateY(${ry}deg)`;
-    const k=1-(y+14)/28; // 1 when highest
-    shadow.style.transform=`scale(${1-k*.25})`;shadow.style.opacity=.9-k*.4;
-    if(!visible||reduce)return;
-    const b=pillBox();
-    spawn(b,dt*70);
-    ctx.clearRect(0,0,W,H);
-    ctx.globalCompositeOperation='lighter';
-    for(let i=P.length-1;i>=0;i--){
-      const p=P[i];p.life+=dt;
-      if(p.life>p.max){P.splice(i,1);continue}
-      p.ph+=dt*p.fr;
-      p.vx+=Math.sin(p.ph)*.012;           // lazy side-to-side drift
-      p.vy-=.004;                          // warm air lifts it a touch faster
-      p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;
-      const u=p.life/p.max;
-      let a=u<.12?u/.12:1-(u-.12)/.88;     // fade in, long fade out
-      if(p.tw)a*=.55+.45*Math.sin(p.ph*5); // sparkle
-      const s=p.s*(1+u*.6)*4;
-      ctx.globalAlpha=Math.max(0,a)*.9;
-      ctx.drawImage(p.sp,p.x-s/2,p.y-s/2,s,s);
+    const dt=Math.min((now-last)/1000,.05);last=now;const t=(now-t0)/1000;
+    for(const s of systems){
+      const tt=t+s.phase;
+      const y=Math.sin(tt*1.15)*14,r=Math.sin(tt*.8)*(s.isPill?3.2:2.2);
+      s.prod.style.transform=`translateY(${y}px) rotate(${r}deg)`;
+      const k=1-(y+14)/28;
+      if(s.sh){s.sh.style.transform=`scale(${1-k*.25})`;s.sh.style.opacity=.9-k*.4}
+      if(!s.visible||reduce)continue;
+      spawn(s,dt*70);
+      const {ctx,P}=s;
+      ctx.clearRect(0,0,s.W,s.H);ctx.globalCompositeOperation='lighter';
+      for(let i=P.length-1;i>=0;i--){
+        const p=P[i];p.life+=dt;
+        if(p.life>p.max){P.splice(i,1);continue}
+        p.ph+=dt*p.fr;p.vx+=Math.sin(p.ph)*.012;p.vy-=.004;
+        p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;
+        const u=p.life/p.max;let a=u<.12?u/.12:1-(u-.12)/.88;
+        if(p.tw)a*=.55+.45*Math.sin(p.ph*5);
+        const z=p.sz*(1+u*.6)*4;
+        ctx.globalAlpha=Math.max(0,a)*.9;ctx.drawImage(p.sp,p.x-z/2,p.y-z/2,z,z);
+      }
+      ctx.globalAlpha=1;
     }
-    ctx.globalAlpha=1;
   }
   requestAnimationFrame(frame);
 })();
