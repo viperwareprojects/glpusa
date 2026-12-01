@@ -221,6 +221,7 @@ for k, t in enumerate([
     ("Black text", "Formula. Recalculates if you change a blue or yellow cell."),
     ("Green text", "Formula pulling from another sheet."),
     ("Yellow fill", "Your inputs: patients per month on the Volume Scenario sheet."),
+    ("Quick View", "Rimo's cheapest tier (T1) next to Orbit for every matched compound and strength; green = cheaper, red = more expensive."),
     ("Offers", "Rimo's three tiers and what each requires; Orbit's single-price model; live scorecard."),
     ("Strength Grid", "Every mg strength either vendor offers, side by side by molecule and route, with $/mg and which vendor is cheaper at that strength."),
     ("All Strengths", "The same strengths as one flat list for filtering and sorting."),
@@ -404,6 +405,64 @@ for k, (lab, col) in enumerate((("Rimo Growth", "B"), ("Rimo Enterprise", "C"), 
 ws.cell(row=b0 + 5, column=1, value="Caveats: Orbit product cost excludes shipping and kits if Orbit charges them separately. Product mix uses only the matched GLP-1 and peptide compounds; orals and sexual health are not in the volume model.").font = NOTE
 ws.freeze_panes = "B6"
 FEES_WS = ws
+
+
+# ------------------------------------------------------------------ Quick View (first tab)
+ws = wb.create_sheet("Quick View", 0)
+ws["A1"] = "Rimo cheapest (Enterprise T1) vs Orbit: green = cheaper, red = more expensive"; ws["A1"].font = font(bold=True, size=14)
+ws["A2"] = "Same basis per row. Prices pull from the Comparison and Strength Grid sheets. Rimo T1 is Rimo's lowest tier (Enterprise fee prepaid upfront)."; ws["A2"].font = NOTE
+qcols = ["Compound", "Basis", "Rimo T1 $", "Orbit $", "Rimo vs Orbit $", "Rimo vs Orbit %", "Cheaper", "Orbit item matched"]
+header(ws, 4, qcols, [48, 30, 13, 13, 14, 13, 12, 60])
+GREENF = PatternFill("solid", fgColor="C6EFCE"); REDF = PatternFill("solid", fgColor="FFC7CE")
+q = 5
+def qsec(title):
+    global q
+    ws.cell(row=q, column=1, value=title).font = SEC
+    for j in range(1, 9): ws.cell(row=q, column=j).fill = SFILL
+    q += 1
+def qrow(name, basis, rimo_ref, orbit_ref, item_ref):
+    global q
+    ws.cell(row=q, column=1, value=name); ws.cell(row=q, column=2, value=basis)
+    ws[f"C{q}"] = rimo_ref; ws[f"D{q}"] = orbit_ref; ws[f"E{q}"] = f"=C{q}-D{q}"; ws[f"F{q}"] = f'=IF(D{q}=0,0,C{q}/D{q}-1)'
+    ws[f"G{q}"] = f'=IF(C{q}<D{q},"Rimo",IF(C{q}>D{q},"Orbit","Tie"))'
+    ws[f"H{q}"] = item_ref
+    for c in "CDE": ws[f"{c}{q}"].number_format = CUR
+    ws[f"F{q}"].number_format = PCT
+    for c in "CD": ws[f"{c}{q}"].font = GREEN
+    ws[f"H{q}"].font = NOTE
+    q += 1
+q_first = q
+cur_group = None
+for i, r in enumerate(rows, 6):
+    if r["group"] != cur_group:
+        cur_group = r["group"]; qsec(cur_group)
+    qrow(r["item"], r["basis"], f"=Comparison!P{i}", f"=Comparison!Q{i}", f"=Comparison!I{i}")
+q_last = q - 1
+q += 1
+qsec("By strength: sizes both vendors carry (total mg per unit)")
+gws = wb["Strength Grid"]
+for gr in range(6, glast + 1):
+    if gws[f"B{gr}"].value is not None and gws[f"F{gr}"].value is not None and gws[f"I{gr}"].value is not None:
+        qrow(f'{gws[f"A{gr}"].value} · {gws[f"B{gr}"].value:g} mg', "per unit at this mg", f"='Strength Grid'!F{gr}", f"='Strength Grid'!I{gr}", f"='Strength Grid'!G{gr}")
+q_end = q - 1
+rngC = f"C{q_first}:C{q_end}"; rngD = f"D{q_first}:D{q_end}"
+ws.conditional_formatting.add(rngC, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$C{q_first}<$D{q_first})'], fill=GREENF))
+ws.conditional_formatting.add(rngC, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$C{q_first}>$D{q_first})'], fill=REDF))
+ws.conditional_formatting.add(rngD, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$D{q_first}<$C{q_first})'], fill=GREENF))
+ws.conditional_formatting.add(rngD, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$D{q_first}>$C{q_first})'], fill=REDF))
+ws.conditional_formatting.add(f"G{q_first}:G{q_end}", FormulaRule(formula=[f'$G{q_first}="Rimo"'], fill=GREENF))
+ws.conditional_formatting.add(f"G{q_first}:G{q_end}", FormulaRule(formula=[f'$G{q_first}="Orbit"'], fill=REDF))
+ws.conditional_formatting.add(f"E{q_first}:F{q_end}", CellIsRule(operator="lessThan", formula=["0"], font=Font(name=F, color="006100")))
+ws.conditional_formatting.add(f"E{q_first}:F{q_end}", CellIsRule(operator="greaterThan", formula=["0"], font=Font(name=F, color="9C0006")))
+ws.freeze_panes = "C5"
+# tally
+ws["J4"] = "Tally"; ws["J4"].font = HDR; ws["J4"].fill = HFILL; ws["K4"] = ""; ws["K4"].fill = HFILL
+ws["J5"] = "Rows where Rimo T1 is cheaper"; ws["K5"] = f'=COUNTIF(G{q_first}:G{q_end},"Rimo")'
+ws["J6"] = "Rows where Orbit is cheaper"; ws["K6"] = f'=COUNTIF(G{q_first}:G{q_end},"Orbit")'
+ws["J7"] = "Ties"; ws["K7"] = f'=COUNTIF(G{q_first}:G{q_end},"Tie")'
+ws["J8"] = "Colors: green cell = cheaper vendor on that row, red = more expensive. Rimo vs Orbit $ and % are negative (green text) when Rimo is cheaper."; ws["J8"].font = NOTE
+ws["K5"].fill = GREENF; ws["K6"].fill = REDF
+ws.column_dimensions["J"].width = 30; ws.column_dimensions["K"].width = 8
 
 for row in FEES_WS.iter_rows():
     for c in row:
