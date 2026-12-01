@@ -326,6 +326,79 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
   .lineup-head,.rail{padding-inline:16px}
 }
 
+
+/* ---------- hz hero ---------- */
+.hz-inner{max-width:var(--max);margin:0 auto;padding:60px 24px 28px}
+.hz-title{text-align:center;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(42px,6.2vw,92px);line-height:1;letter-spacing:-.025em;font-variation-settings:"opsz" 144,"SOFT" 30}
+.hz-rot{display:inline-block;position:relative;font-style:italic;color:var(--copper-deep);min-width:4.2ch;text-align:left;vertical-align:bottom;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hz-rot span{display:inline-block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+.hz-rot span.out{transform:translateY(-70%);opacity:0}
+.hz-rot span.in{transform:translateY(70%);opacity:0}
+.hz-sub{text-align:center;max-width:540px;margin:16px auto 0;color:var(--slate);font-size:17px;line-height:1.55}
+.hz-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:40px}
+.hz-card{position:relative;height:330px;border-radius:26px;overflow:hidden;padding:26px 28px;display:flex;flex-direction:column;color:#fff;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.hz-card:hover{transform:translateY(-3px)}
+.hz-copy{position:relative;z-index:2}
+.hz-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.hz-card h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,2.6vw,38px);line-height:1.02;letter-spacing:-.03em;margin-top:10px}
+.hz-foot{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.hz-foot i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);transition:transform .25s,background .25s}
+.hz-card:hover .hz-foot i{transform:translateX(4px);background:rgba(255,255,255,.26)}
+.hz-a{background:radial-gradient(90% 120% at 80% 40%,#3d7c76 0%,#1f4c48 45%,#0f2a28 100%)}
+.hz-a h2 span{color:var(--copper-soft)}
+.hz-pill{position:absolute;z-index:1;width:560px;right:-120px;top:-40px;transform:rotate(-28deg);filter:drop-shadow(0 50px 40px rgba(0,0,0,.45));transition:transform 1.2s cubic-bezier(.2,.8,.2,1);animation:hzBob 7s ease-in-out infinite}
+.hz-a:hover .hz-pill{transform:rotate(-22deg) scale(1.04)}
+@keyframes hzBob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hz-b{background:radial-gradient(80% 100% at 90% 0%,#2b2522 0%,#151a1c 55%,#0e1416 100%)}
+.hz-b h2 span{color:#9fd1c6}
+.hz-chart{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%;z-index:1}
+.hz-line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.6s .3s cubic-bezier(.4,0,.2,1) forwards}
+.hz-line.e{stroke-dasharray:2 9;stroke-dashoffset:0;opacity:0;animation:fadeIn 1.4s 1.4s forwards}
+.hz-area{opacity:0;animation:fadeIn 1.2s 1.6s forwards}
+.hz-dot{opacity:0;animation:fadeIn .4s 2.7s forwards,pulse 2s 3s ease-in-out infinite;transform-origin:560px 204px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.hz-stat{position:absolute;z-index:3;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);display:grid;gap:2px;opacity:0;animation:statIn .7s cubic-bezier(.2,.8,.2,1) forwards,hzBob 6s ease-in-out infinite}
+.hz-stat b{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.hz-stat small{font-size:11px;opacity:.7}
+.hz-stat.s1{right:26px;top:26px;animation-delay:2s,2.7s}
+.hz-stat.s1 b{color:#f6c29f}
+.hz-stat.s2{right:170px;top:96px;animation-delay:2.3s,3s}
+.hz-stat.s2 b{color:#9fd1c6}
+.hz-stat.s3{right:40px;top:150px;animation-delay:2.6s,3.3s}
+@keyframes statIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.hz-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.hz-tile{position:relative}
+.hz-tile summary{list-style:none;cursor:pointer;height:96px;display:flex;align-items:center;gap:12px;padding:0 18px 0 22px;border-radius:22px;background:var(--card);border:1px solid #efece6;font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.02em;transition:background .2s,box-shadow .2s}
+.hz-tile summary::-webkit-details-marker{display:none}
+.hz-tile summary span{flex:1}
+.hz-tile summary:hover,.hz-tile[open] summary{background:#fff;box-shadow:0 14px 30px -18px rgba(14,20,22,.35)}
+.mv{width:26px;height:48px;filter:drop-shadow(0 8px 6px rgba(14,20,22,.18));transition:transform .3s}
+.hz-tile summary:hover .mv{transform:translateY(-3px) rotate(-6deg)}
+.hz-chev{width:20px;height:20px;color:var(--slate);transition:transform .25s}
+.hz-tile[open] .hz-chev{transform:rotate(180deg)}
+.hz-drop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;background:#fff;border:1px solid #ece8e1;border-radius:18px;padding:6px;box-shadow:0 24px 50px -20px rgba(14,20,22,.35);animation:dropIn .22s ease-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}}
+.hz-drop a{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 14px;border-radius:12px;transition:background .15s}
+.hz-drop a:hover{background:var(--paper)}
+.hz-drop b{font-size:15px;font-weight:600}
+.hz-drop small{grid-column:1;font-size:12.5px;color:var(--slate)}
+.hz-drop i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--copper-deep)}
+
+@media (max-width:1000px){.hz-cards{grid-template-columns:1fr}.hz-tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .hz-inner{padding:36px 16px 20px}
+  .hz-card{height:300px;padding:22px}
+  .hz-pill{width:420px;right:-130px;top:-10px}
+  .hz-stat.s2{display:none}
+  .hz-stat.s3{right:18px;top:110px}
+  .hz-stat.s1{right:18px;top:22px}
+  .hz-tiles{grid-template-columns:1fr}
+  .hz-tile summary{height:80px}
+}
+@media (prefers-reduced-motion:reduce){.hz-line,.hz-area,.hz-dot,.hz-stat{animation:none;opacity:1;stroke-dashoffset:0}}
 /* ---------- bento hero ---------- */
 .bento-inner{max-width:var(--max);margin:0 auto;padding:52px 24px 8px}
 .bento-head h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 30}
@@ -665,37 +738,35 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 
 <main>
 <!-- ===== hero ===== -->
-<section class="bento-wrap" aria-label="ForeverHim treatments">
-<div class="bento-inner">
-<div class="bento-head">
-<h1 class="rv">Same you. <em>Different man.</em></h1>
-<p class="rv">Prescription men's health from US-licensed providers. A plan built around you, delivered to your door.</p>
-</div>
+<section class="hz" aria-label="ForeverHim">
+<div class="hz-inner">
+<h1 class="hz-title rv">Same you. Different <span class="hz-rot" id="hzRot"><span class="on">man.</span></span></h1>
+<p class="hz-sub rv">Prescription men's health from US-licensed providers. Built around you, delivered to your door.</p>
 
-<div class="bento">
-<a href="#weight-loss" class="bx bx-wl rv" data-float>
-<div class="bx-copy"><span class="bx-tag">Weight Loss</span><h2>Lose the weight.<br><span>Keep the edge.</span></h2><p>GLP-1 pills and weekly injections, dosed by a provider who checks in.</p></div>
-<div class="bx-art" aria-hidden="true"><div class="bx-glow"></div><div class="p-shadow"></div><svg class="prod pill" viewBox="0 0 260 240">
+<div class="hz-cards">
+<a href="#weight-loss" class="hz-card hz-a rv">
+<div class="hz-copy"><span class="hz-k">GLP-1 programs</span><h2>Lose it.<br><span>Keep it off.</span></h2></div>
+<svg class="hz-pill" viewBox="0 0 260 240" aria-hidden="true">
             <defs>
-              <radialGradient id="pfFace" cx=".36" cy=".3" r=".85">
+              <radialGradient id="hzpfFace" cx=".36" cy=".3" r=".85">
                 <stop offset="0" stop-color="#ffffff"/>
                 <stop offset=".45" stop-color="#f6f4ef"/>
                 <stop offset=".8" stop-color="#e4e0d8"/>
                 <stop offset="1" stop-color="#cfcac0"/>
               </radialGradient>
-              <linearGradient id="pfSide" x1="0" x2="1">
+              <linearGradient id="hzpfSide" x1="0" x2="1">
                 <stop offset="0" stop-color="#b9b3a8"/>
                 <stop offset=".18" stop-color="#e9e6df"/>
                 <stop offset=".45" stop-color="#fbfaf7"/>
                 <stop offset=".75" stop-color="#ddd8cf"/>
                 <stop offset="1" stop-color="#a8a196"/>
               </linearGradient>
-              <radialGradient id="pfRim" cx=".8" cy=".15" r=".6">
+              <radialGradient id="hzpfRim" cx=".8" cy=".15" r=".6">
                 <stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/>
                 <stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
               </radialGradient>
-              <filter id="pfSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
-              <filter id="pfEmboss" x="-10%" y="-10%" width="120%" height="120%">
+              <filter id="hzpfSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+              <filter id="hzpfEmboss" x="-10%" y="-10%" width="120%" height="120%">
                 <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
                 <feSpecularLighting in="b" surfaceScale="3" specularConstant=".9" specularExponent="22" lighting-color="#ffffff" result="s"><fePointLight x="40" y="-60" z="120"/></feSpecularLighting>
                 <feComposite in="s" in2="SourceAlpha" operator="in" result="sl"/>
@@ -705,94 +776,46 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
               </filter>
             </defs>
             <!-- edge / thickness -->
-            <path d="M14 112v26c0 52 52 92 116 92s116-40 116-92v-26z" fill="url(#pfSide)"/>
+            <path d="M14 112v26c0 52 52 92 116 92s116-40 116-92v-26z" fill="url(#hzpfSide)"/>
             <ellipse cx="130" cy="138" rx="116" ry="92" fill="none" stroke="#9e978b" stroke-opacity=".25"/>
             <!-- face -->
-            <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#pfFace)"/>
+            <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#hzpfFace)"/>
             <ellipse cx="130" cy="112" rx="100" ry="78" fill="none" stroke="#d7d2c8" stroke-width="2.5"/>
             <ellipse cx="130" cy="112" rx="100" ry="78" fill="none" stroke="#fff" stroke-width="1.2" transform="translate(-1 -1.5)"/>
             <!-- embossed mark -->
-            <g filter="url(#pfEmboss)" transform="translate(130 120) scale(1 .8)">
+            <g filter="url(#hzpfEmboss)" transform="translate(130 120) scale(1 .8)">
               <text x="0" y="0" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="74" font-style="italic" fill="#ece9e2">fh</text>
             </g>
             <!-- specular + warm backlight rim -->
-            <ellipse cx="92" cy="66" rx="52" ry="20" fill="#fff" opacity=".75" filter="url(#pfSoft)" transform="rotate(-18 92 66)"/>
-            <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#pfRim)"/>
+            <ellipse cx="92" cy="66" rx="52" ry="20" fill="#fff" opacity=".75" filter="url(#hzpfSoft)" transform="rotate(-18 92 66)"/>
+            <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#hzpfRim)"/>
             <path d="M200 40c26 16 42 40 44 70" stroke="#fff6df" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
-          </svg></div>
-<div class="bx-foot"><span class="bx-price">From <b>$49</b> first month*</span><span class="bx-cta">See if you qualify <svg class="bx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </svg>
+<div class="hz-foot"><span>Find your treatment</span><i>→</i></div>
 </a>
 
-<a href="#programs" class="bx bx-pep rv" data-float>
-<div class="bx-copy"><span class="bx-tag">Peptides</span><h2>Recover like<br><span>you're 25 again.</span></h2></div>
-<div class="bx-art" aria-hidden="true"><div class="bx-glow"></div><div class="p-shadow"></div><svg class="prod vial" viewBox="0 0 150 300">
-<defs>
-<linearGradient id="vpcap" x1="0" x2="1"><stop offset="0" stop-color="#c9a8d6"/><stop offset=".35" stop-color="#f1def7"/><stop offset=".6" stop-color="#d8bde3"/><stop offset="1" stop-color="#a585b3"/></linearGradient>
-<linearGradient id="vpglass" x1="0" x2="1"><stop offset="0" stop-color="#3a2140"/><stop offset=".28" stop-color="#7d5687"/><stop offset=".55" stop-color="#b28fbd"/><stop offset=".82" stop-color="#7d5687"/><stop offset="1" stop-color="#3a2140"/></linearGradient>
-<linearGradient id="vpneck" x1="0" x2="1"><stop offset="0" stop-color="#9c978e"/><stop offset=".4" stop-color="#e6e2da"/><stop offset="1" stop-color="#8f8a81"/></linearGradient>
-<linearGradient id="vplab" x1="0" x2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".8" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8d3ca"/></linearGradient>
-<filter id="vpblur"><feGaussianBlur stdDeviation="3"/></filter>
-</defs>
-<rect x="37" y="6" width="76" height="46" rx="9" fill="url(#vpcap)"/>
-<rect x="37" y="14" width="76" height="4" fill="#fff" opacity=".25"/>
-<rect x="37" y="40" width="76" height="3" fill="#000" opacity=".12"/>
-<rect x="45" y="50" width="60" height="22" fill="url(#vpneck)"/>
-<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v170c0 16-13 30-30 30H56c-17 0-30-14-30-30z" fill="url(#vpglass)"/>
-<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v8H26z" fill="#fff" opacity=".18"/>
-<rect x="26" y="140" width="98" height="96" fill="url(#vplab)"/>
-<text x="75" y="178" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="17" fill="#0e1416">PEPTIDE</text>
-<text x="75" y="198" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" letter-spacing="1" fill="#6d4a73">PROTOCOL</text>
-<rect x="52" y="210" width="46" height="3" rx="1.5" fill="#0e1416" opacity=".2"/>
-<rect x="33" y="96" width="9" height="186" rx="4.5" fill="#fff" opacity=".42" filter="url(#vpblur)"/>
-<rect x="110" y="104" width="5" height="160" rx="2.5" fill="#fff" opacity=".22"/>
-</svg></div>
-<div class="bx-foot"><span class="bx-cta">Build my protocol <svg class="bx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-</a>
-
-<a href="#programs" class="bx bx-t rv" data-float>
-<div class="bx-copy"><span class="bx-tag">Testosterone</span><h2>Drive, energy,<br><span>strength.</span></h2></div>
-<div class="bx-art" aria-hidden="true"><div class="p-shadow"></div><svg class="prod vial" viewBox="0 0 150 300">
-<defs>
-<linearGradient id="vtcap" x1="0" x2="1"><stop offset="0" stop-color="#2b2f31"/><stop offset=".35" stop-color="#7c8487"/><stop offset=".6" stop-color="#4a5154"/><stop offset="1" stop-color="#1c1f20"/></linearGradient>
-<linearGradient id="vtglass" x1="0" x2="1"><stop offset="0" stop-color="#4a210b"/><stop offset=".28" stop-color="#b55822"/><stop offset=".55" stop-color="#f0a36d"/><stop offset=".82" stop-color="#b55822"/><stop offset="1" stop-color="#4a210b"/></linearGradient>
-<linearGradient id="vtneck" x1="0" x2="1"><stop offset="0" stop-color="#9c978e"/><stop offset=".4" stop-color="#e6e2da"/><stop offset="1" stop-color="#8f8a81"/></linearGradient>
-<linearGradient id="vtlab" x1="0" x2="1"><stop offset="0" stop-color="#e9e5dd"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".8" stop-color="#f3f0ea"/><stop offset="1" stop-color="#d8d3ca"/></linearGradient>
-<filter id="vtblur"><feGaussianBlur stdDeviation="3"/></filter>
-</defs>
-<rect x="37" y="6" width="76" height="46" rx="9" fill="url(#vtcap)"/>
-<rect x="37" y="14" width="76" height="4" fill="#fff" opacity=".25"/>
-<rect x="37" y="40" width="76" height="3" fill="#000" opacity=".12"/>
-<rect x="45" y="50" width="60" height="22" fill="url(#vtneck)"/>
-<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v170c0 16-13 30-30 30H56c-17 0-30-14-30-30z" fill="url(#vtglass)"/>
-<path d="M26 92c0-12 10-20 22-20h54c12 0 22 8 22 20v8H26z" fill="#fff" opacity=".18"/>
-<rect x="26" y="140" width="98" height="96" fill="url(#vtlab)"/>
-<text x="75" y="178" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="17" fill="#0e1416">FOREVER</text>
-<text x="75" y="198" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" letter-spacing="1" fill="#c4622c">TESTOSTERONE</text>
-<rect x="52" y="210" width="46" height="3" rx="1.5" fill="#0e1416" opacity=".2"/>
-<rect x="33" y="96" width="9" height="186" rx="4.5" fill="#fff" opacity=".42" filter="url(#vtblur)"/>
-<rect x="110" y="104" width="5" height="160" rx="2.5" fill="#fff" opacity=".22"/>
-</svg></div>
-<div class="bx-foot"><span class="bx-cta">Check my levels <svg class="bx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-</a>
-
-<a href="#programs" class="bx bx-lab rv">
-<div class="bx-copy"><span class="bx-tag">At-home labs</span><h2>Know your<br><span>numbers.</span></h2></div>
-<div class="bx-art" aria-hidden="true">
-<svg class="lab-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#e4ece9" stroke-width="10"/><circle class="lab-arc" cx="60" cy="60" r="46" fill="none" stroke="#2f6f6a" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="70" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="26" fill="#0e1416">742</text><text x="60" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="9" letter-spacing="1" fill="#5b676b">NG/DL</text></svg>
-</div>
-<div class="bx-foot"><span class="bx-cta">Order a kit <svg class="bx-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<a href="#how" class="hz-card hz-b rv">
+<div class="hz-copy"><span class="hz-k">Your progress</span><h2>Watch the<br><span>numbers move.</span></h2></div>
+<svg class="hz-chart" viewBox="0 0 560 260" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="hzFillW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9874f" stop-opacity=".35"/><stop offset="1" stop-color="#e9874f" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#fff" stroke-opacity=".07"><path d="M0 40H560"/><path d="M0 84H560"/><path d="M0 128H560"/><path d="M0 172H560"/><path d="M0 216H560"/></g>
+<path class="hz-area" d="M0 60C80 64 120 92 190 110S320 170 400 182 520 200 560 204V260H0z" fill="url(#hzFillW)"/>
+<path class="hz-line w" d="M0 60C80 64 120 92 190 110S320 170 400 182 520 200 560 204" fill="none" stroke="#e9874f" stroke-width="4" stroke-linecap="round"/>
+<path class="hz-line e" d="M0 214C90 206 150 186 220 160S360 96 440 80 530 66 560 62" fill="none" stroke="#9fd1c6" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle class="hz-dot" cx="560" cy="204" r="7" fill="#e9874f" stroke="#0e1416" stroke-width="3"/>
+</svg>
+<div class="hz-stat s1"><b>−23 lbs</b><small>Weight · 16 wks</small></div>
+<div class="hz-stat s2"><b>+38%</b><small>Energy score</small></div>
+<div class="hz-stat s3"><b>742</b><small>Testosterone ng/dL</small></div>
+<div class="hz-foot"><span>Your goals. Your plan.</span><i>→</i></div>
 </a>
 </div>
 
-<nav class="chips" aria-label="More treatments">
-<a href="#programs" class="chip"><i style="--c:#c4622c"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>Sexual health</a>
-<a href="#programs" class="chip"><i style="--c:#7e9a6b"><svg viewBox="0 0 24 24"><path d="M6 14c0-5 3-9 6-10 3 1 6 5 6 10M8 20c0-3 1.5-6 4-7 2.5 1 4 4 4 7"/></svg></i>Hair</a>
-<a href="#programs" class="chip"><i style="--c:#d49a5a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M9.5 10h.01M14.5 10h.01M9 14.5c1.6 1.4 4.4 1.4 6 0"/></svg></i>Skin</a>
-<a href="#programs" class="chip"><i style="--c:#2f6f6a"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M7 12h10"/></svg></i>Daily health</a>
-<a href="#programs" class="chip"><i style="--c:#6d4a73"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M7 21h10"/></svg></i>Fertility</a>
-<a href="#lineup" class="chip"><i style="--c:#0e1416"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></i>Top products</a>
-</nav>
-<p class="bento-fine">*Placeholder pricing. Prescription required; a licensed provider decides if treatment is right for you.</p>
+<div class="hz-tiles"><details class="hz-tile rv"><summary><span>Weight Loss</span><svg class="mv" viewBox="0 0 40 72" aria-hidden="true"><rect x="11" y="2" width="18" height="11" rx="3" fill="#e9874f"/><rect x="13" y="12" width="14" height="6" fill="#c9c4ba"/><path d="M8 24c0-4 3-6 7-6h10c4 0 7 2 7 6v38c0 4-3 7-7 7H15c-4 0-7-3-7-7z" fill="#2f6f6a"/><rect x="8" y="34" width="24" height="22" fill="#fbfaf7"/><rect x="12" y="42" width="16" height="2.5" rx="1" fill="#2f6f6a"/><rect x="12" y="47" width="10" height="2" rx="1" fill="#c9c4ba"/><rect x="11" y="24" width="3" height="40" rx="1.5" fill="#fff" opacity=".45"/></svg><svg class="hz-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="hz-drop"><a href="#weight-loss"><b>GLP-1 pill</b><small>Daily oral option</small><i>→</i></a><a href="#weight-loss"><b>Weekly injections</b><small>Semaglutide or tirzepatide</small><i>→</i></a><a href="#weight-loss"><b>Keep-it-off plan</b><small>Taper + maintenance</small><i>→</i></a></div></details><details class="hz-tile rv"><summary><span>Peptides</span><svg class="mv" viewBox="0 0 40 72" aria-hidden="true"><rect x="11" y="2" width="18" height="11" rx="3" fill="#e8c9ef"/><rect x="13" y="12" width="14" height="6" fill="#c9c4ba"/><path d="M8 24c0-4 3-6 7-6h10c4 0 7 2 7 6v38c0 4-3 7-7 7H15c-4 0-7-3-7-7z" fill="#6d4a73"/><rect x="8" y="34" width="24" height="22" fill="#fbfaf7"/><rect x="12" y="42" width="16" height="2.5" rx="1" fill="#6d4a73"/><rect x="12" y="47" width="10" height="2" rx="1" fill="#c9c4ba"/><rect x="11" y="24" width="3" height="40" rx="1.5" fill="#fff" opacity=".45"/></svg><svg class="hz-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="hz-drop"><a href="#programs"><b>Recovery</b><small>Train harder, heal faster</small><i>→</i></a><a href="#programs"><b>Sleep</b><small>Deeper, longer rest</small><i>→</i></a><a href="#programs"><b>Longevity</b><small>Age on your terms</small><i>→</i></a></div></details><details class="hz-tile rv"><summary><span>Testosterone</span><svg class="mv" viewBox="0 0 40 72" aria-hidden="true"><rect x="11" y="2" width="18" height="11" rx="3" fill="#3a3f42"/><rect x="13" y="12" width="14" height="6" fill="#c9c4ba"/><path d="M8 24c0-4 3-6 7-6h10c4 0 7 2 7 6v38c0 4-3 7-7 7H15c-4 0-7-3-7-7z" fill="#b55822"/><rect x="8" y="34" width="24" height="22" fill="#fbfaf7"/><rect x="12" y="42" width="16" height="2.5" rx="1" fill="#c4622c"/><rect x="12" y="47" width="10" height="2" rx="1" fill="#c9c4ba"/><rect x="11" y="24" width="3" height="40" rx="1.5" fill="#fff" opacity=".45"/></svg><svg class="hz-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="hz-drop"><a href="#programs"><b>At-home lab panel</b><small>Know your baseline</small><i>→</i></a><a href="#programs"><b>TRT</b><small>Provider-managed therapy</small><i>→</i></a><a href="#programs"><b>Natural support</b><small>Non-TRT options</small><i>→</i></a></div></details><details class="hz-tile rv"><summary><span>Hair</span><svg class="mv" viewBox="0 0 40 72" aria-hidden="true"><rect x="11" y="2" width="18" height="11" rx="3" fill="#cfe0c3"/><rect x="13" y="12" width="14" height="6" fill="#c9c4ba"/><path d="M8 24c0-4 3-6 7-6h10c4 0 7 2 7 6v38c0 4-3 7-7 7H15c-4 0-7-3-7-7z" fill="#7e9a6b"/><rect x="8" y="34" width="24" height="22" fill="#fbfaf7"/><rect x="12" y="42" width="16" height="2.5" rx="1" fill="#4f6b40"/><rect x="12" y="47" width="10" height="2" rx="1" fill="#c9c4ba"/><rect x="11" y="24" width="3" height="40" rx="1.5" fill="#fff" opacity=".45"/></svg><svg class="hz-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="hz-drop"><a href="#programs"><b>Oral</b><small>Daily tablet</small><i>→</i></a><a href="#programs"><b>Topical</b><small>Foam or spray</small><i>→</i></a><a href="#programs"><b>Combo</b><small>Oral + topical</small><i>→</i></a></div></details></div>
 </div>
 </section>
 <section class="hero-below">
@@ -1071,6 +1094,25 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
       if(o.sh){o.sh.style.transform=`scale(${1-k*.25})`;o.sh.style.opacity=.9-k*.4}
     }
   })(t0);
+})();
+
+/* ---- hz hero: rotating word + single-open dropdowns ---- */
+(()=>{
+  const rot=document.getElementById('hzRot');
+  if(rot&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const words=['man.','body.','drive.','energy.'];let i=0;
+    setInterval(()=>{
+      const cur=rot.querySelector('span');i=(i+1)%words.length;
+      const nx=document.createElement('span');nx.textContent=words[i];nx.className='in';
+      cur.classList.add('out');rot.appendChild(nx);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>nx.className=''));
+      setTimeout(()=>cur.remove(),560);
+      nx.style.position='absolute';nx.style.left='0';setTimeout(()=>nx.style.position='',560);
+    },2600);
+  }
+  const tiles=[...document.querySelectorAll('.hz-tile')];
+  tiles.forEach(t=>t.addEventListener('toggle',()=>{if(t.open)tiles.forEach(o=>o!==t&&(o.open=false))}));
+  document.addEventListener('click',e=>{if(!e.target.closest('.hz-tile'))tiles.forEach(t=>t.open=false)});
 })();
 </script>
 </body>
