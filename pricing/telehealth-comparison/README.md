@@ -1,24 +1,137 @@
 # Telehealth Pricing Comparison
 
-Vendor price sheets normalized into one format so telehealth suppliers can be compared line by line. Each vendor gets a CSV and JSON file here; this README summarizes the comparison.
+Vendor price sheets normalized into one format so telehealth suppliers can be compared line by line. Orbit is the current vendor. Rimo Health is the candidate. Regenerate everything with `python3 build.py`.
 
-| Vendor | Source | Items | Tiers | Shipping | Added |
-|---|---|---|---|---|---|
-| Rimo Health | `rimo-health.csv` / `rimo-health.json` | 86 | Growth, Enterprise, Enterprise T1 | 2 Day Air, included | 2026-12-01 |
+| Vendor | Role | Files | Items | Pricing model | Shipping/fees | Added |
+|---|---|---|---|---|---|---|
+| Orbit | Current | `orbit.csv` / `orbit.json` | 526 | One price per item, 5 pharmacy codes | Not stated in export | 2026-12-01 |
+| Rimo Health | Candidate | `rimo-health.csv` / `rimo-health.json` | 86 | 3 tiers by monthly commitment | 2 Day Air, kit and fees included | 2026-12-01 |
+
+## Rimo vs Orbit: head to head
+
+Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. Positive delta means Rimo costs more than Orbit at that tier.
+
+| | Rimo Growth | Rimo Enterprise | Rimo Enterprise T1 |
+|---|---:|---:|---:|
+| Matched items where Rimo beats Orbit (of 37) | 14 | 16 | 24 |
+
+### GLP-1 injectables (4-week vial at step dose)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Semaglutide 0.25 mg/wk | $34.80 | $55.00 | $53.00 | **$39.00** | +12% | Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL [S] |
+| Semaglutide 0.5 mg/wk | $38.40 | $60.00 | $58.00 | **$52.00** | +35% | Semaglutide/Pyridoxine 0.5mg/0.5mg/0.5mL [S] |
+| Semaglutide 1 mg/wk | $40.80 | $64.00 | $61.00 | **$57.00** | +40% | Semaglutide/Pyridoxine 1mg/1mg/0.5mL [S] |
+| Semaglutide 1.7 mg/wk | $45.60 | $76.00 | $72.00 | **$62.00** | +36% | Semaglutide/Pyridoxine 1.7mg/1mg/0.5mL [S] |
+| Semaglutide 2.4 mg/wk | $62.40 | $84.00 | $80.00 | **$67.00** | +7% | Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (2ml) [S] |
+| Tirzepatide 2.5 mg/wk | $54.00 | $92.00 | $72.00 | **$52.00** | -4% | Tirzepatide/Pyridoxine 2.5mg/1mg/0.5ml [S] |
+| Tirzepatide 5 mg/wk | $72.00 | $119.00 | $77.00 | **$57.00** | -21% | Tirzepatide/Pyridoxine 5mg/1mg/0.5ml [S] |
+| Tirzepatide 7.5 mg/wk | $90.00 | $158.00 | $97.00 | **$67.00** | -26% | Tirzepatide/Pyridoxine 7.5mg/1mg/0.5ml [S] |
+| Tirzepatide 10 mg/wk | $108.00 | $186.00 | $117.00 | **$72.00** | -33% | Tirzepatide/Pyridoxine 10mg/1mg/0.5ml [S] |
+| Tirzepatide 12.5 mg/wk | $126.00 | $208.00 | $157.00 | **$92.00** | -27% | Tirzepatide/Pyridoxine 12.5mg/1mg/0.5ml [S] |
+| Tirzepatide 15 mg/wk | $150.00 | $226.00 | $157.00 | **$92.00** | -39% | Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (2ml) [S] |
+
+- Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+- Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+
+### GLP-1 orals (per pack)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Semaglutide RDT 6 mg | $179.40 | $97.40 | $84.00 | **$78.00** | -57% | Semaglutide 6mg ODT Tablet [P] |
+| Semaglutide RDT 12 mg vs Orbit 10 mg | $223.56 | $136.23 | $110.00 | **$98.00** | -56% | Semaglutide 10mg ODT Tablet [P] |
+| Tirzepatide RDT 4 mg | $135.24 | $142.20 | $95.00 | **$78.00** | -42% | Tirzepatide 4mg ODT Tablet [P] |
+| Tirzepatide RDT 6 mg vs Orbit 8 mg | $223.56 | $165.00 | $120.00 | **$85.00** | -62% | Tirzepatide 8mg ODT Tablet [P] |
+| Tirzepatide RDT 10 mg | $313.26 | $200.00 | $150.00 | **$102.00** | -67% | Tirzepatide 10mg ODT Tablet [P] |
+| Tirzepatide RDT 20 mg | $313.26 | $215.00 | $170.00 | **$152.00** | -51% | Tirzepatide 20mg ODT Tablet [P] |
+
+- Nearest strength.
+- Nearest strength; Orbit has no 12 mg.
+
+### Peptides and anti-aging (per vial / unit)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| BPC-157 3 mg/mL | $84.00 | $75.00 | $73.00 | **$69.00** | -18% | BPC-157 3mg/1ml 5ml [S] |
+| MOTS-C 2 mg/mL | $82.80 | $75.00 | $73.00 | **$69.00** | -17% | DMP- MOTS-C 2mg/mL [R] |
+| TB-500 10 mg/3 mL | $78.00 | $75.00 | $73.00 | **$69.00** | -12% | TB-500 10mg/3ml [S] |
+| Sermorelin 9 mg | $88.80 | $90.00 | $75.00 | **$65.00** | -27% | Sermorelin(503B) - 9mg vial (0.9mg/ml x 10ml vial) - (IM or SQ) [P] |
+| Glutathione 2,000 mg | $46.80 | $80.00 | $75.00 | **$65.00** | +39% | GLUTATHIONE 200MG/ML 10ml Vial [V] |
+| NAD+ 1,000 mg injectable | $72.00 | $95.00 | $85.00 | **$65.00** | -10% | NAD+ Solution 200mg/1.0ml (5ml) [G] |
+| MIC B12 10 mL | $54.60 | $60.00 | $60.00 | **$50.00** | -8% | MICC (METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN) 25MG/50MG/50MG/330MCG/ML 10ML VIAL [V] |
+| GHK-Cu face cream 30 g | $55.20 | $120.00 | $100.00 | **$70.00** | +27% | GHK-Cu - 2mg/gm Cream 30gm [P] |
+
+- Orbit is 200 mg/mL x 5 mL = 1,000 mg; S-pharmacy 100 mg/mL x 10 mL is $84.
+- Rimo vial volume not stated.
+- Rimo vial volume not stated; Orbit is 5 mL.
+
+### Men's sexual health (per tablet)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Sildenafil 50 mg | $0.90 | $0.84 | $0.84 | **$0.84** | -7% | Sildenafil - 50mg - Tablet [P] |
+| Sildenafil 100 mg | $0.90 | $0.87 | $0.87 | **$0.87** | -3% | Sildenafil - 100mg - Tablet [P] |
+| Tadalafil 20 mg | $0.90 | $0.82 | $0.82 | **$0.82** | -9% | Tadalafil - 20mg - Tablet [P] |
+| Tadalafil 20 + Sildenafil 70 (Mach 1) | $2.41 | $5.16 | $5.16 | **$5.16** | +114% | Sildenafil 110mg/Tadalafil 20mg Oral Dissolvable Troche [P] |
+| Tad 20 + Sil 70 + Apomorphine 4 (Ignite4) | $2.76 | $7.11 | $7.11 | **$7.11** | +158% | Sildenafil 110mg/Tadalafil 20mg/Apomorphine 2mg Oral Dissolvable Tablet [P] |
+| Tadalafil 5 mg daily (Cruise Control) | $0.90 | $1.83 | $1.83 | **$1.83** | +103% | Tadalafil - 5mg - Tablet [P] |
+
+- Orbit is plain tadalafil, no NMN.
+- Orbit is sil 110 / apo 2 mg.
+- Orbit tadalafil 20 mg troche is $1.80.
+- Orbit troche is sildenafil 110 mg.
+
+### Women's sexual health (per tablet)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Oxytocin 40 IU / Bremelanotide 2 mg (Desira) | $5.46 | $4.25 | $4.25 | **$4.15** | -24% | Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V] |
+
+### Hair care (per unit)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Men's finasteride/minoxidil capsules 30-pack | $35.28 | $46.00 | $46.00 | **$45.00** | +28% | CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg [V] |
+| Men's dutasteride/minoxidil capsules 30-pack | $35.28 | $42.00 | $42.00 | **$41.00** | +16% | IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg [V] |
+| Women's minoxidil/spironolactone capsules 30-pack | $42.12 | $42.00 | $42.00 | **$41.00** | -3% | Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG [V] |
+| Men's 4-ingredient topical (Rimo 30 mL vs Orbit RAVEN 50 mL) | $62.40 | $54.00 | $54.00 | **$53.00** | -15% | RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml [V] |
+
+- Different actives (Orbit swaps latanoprost for fluocinolone) and bottle size.
+- Orbit unit says 'each'; assumed 30-count.
+
+### HRT (per unit)
+
+| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+|---|---:|---:|---:|---:|---:|---|
+| Estradiol/Progesterone cream (Rimo 45 g combined vs Orbit 30 g estradiol cream only) | $44.16 | $72.00 | $72.00 | **$68.00** | +54% | Estradiol 1mg/mL HRT Cream [P] |
+
+- Orbit sells estradiol and progesterone creams separately at $44.16 each (30 g).
+
+### Takeaways
+
+- **Semaglutide injectables:** Orbit is cheaper than every Rimo tier at every step. Rimo T1 is closest at the top step.
+- **Tirzepatide injectables:** Rimo T1 is cheaper than Orbit from step 2 up and the gap widens with dose (about 39% less at 15 mg/wk). Rimo Growth is more expensive than Orbit at every step.
+- **GLP-1 orals:** Rimo is far cheaper at every tier, but Orbit's ODT pack size is not stated in the export, so confirm before relying on this.
+- **Peptides:** Rimo T1 beats Orbit on BPC-157, MOTS-C, TB-500, sermorelin and NAD+. Orbit is cheaper on glutathione and MIC B12.
+- **Men's ED:** generics are a wash. On combination troches Orbit is roughly half the per-tablet price, though Rimo's are ODTs with different strengths.
+- **Hair, HRT, women's sexual health:** mostly within a few dollars; formulations differ enough that these are approximate.
+
+### Assumptions to confirm
+
+- Rimo's weight-loss "1 vial" is treated as a 4-week supply at the step's maximum weekly dose. The sheet's vial concentrations imply this but do not state vial volume.
+- Rimo prices include 2 Day Air shipping, syringe kit and pharmacy fees. The Orbit export does not say what its prices include, so Orbit's landed cost may be higher than shown.
+- Orbit "per pack" ODT prices have no stated pack size. Orbit capsule products marked "each" are assumed to be 30-count.
+- Where Orbit sells the same molecule from several pharmacies, the cheapest matching option was used.
 
 ## Rimo Health
 
 Source: Tiered Rimo Enterprise Pricing (Rimo T1 Enterprise) — Tiered Client Price Sheet, 2 Day Air.
-
-### Tiers
 
 | Tier | Commitment |
 |---|---|
 | Growth | $2,500/mo |
 | Enterprise | $5,000/mo |
 | Enterprise T1 | Upfront deposit |
-
-### Where the tiers differ
 
 Tier discounts are concentrated in weight loss and peptides. Sexual health ODTs, hair care and most specialty oral solutions are flat or within a couple of dollars across tiers.
 
@@ -134,7 +247,7 @@ Tier discounts are concentrated in weight loss and peptides. Sexual health ODTs,
 | Women's Sexual Health | Desira | Oxytocin / Bremelanotide | 20 tablets | $84.95 | $84.95 | $82.95 |
 | Hormone Therapy · HRT | Daily Application · High Dose | Estradiol / Progesterone | 45 g | $72.00 | $72.00 | $68.00 |
 
-### Notes from the sheet
+### Notes from the Rimo sheet
 
 - All prices are per unit and include shipping (2 Day Air), syringe kit, and pharmacy fees.
 - Pricing is Rimo standard rate.
@@ -142,6 +255,30 @@ Tier discounts are concentrated in weight loss and peptides. Sexual health ODTs,
 - Availability by state follows the dispensing pharmacy's active licensure.
 - Forte/TriShotMAX 20-pack shows $78 at Enterprise T1 on the source sheet, which breaks the $2 T1 discount pattern of the other packs. Kept as printed; confirm with Rimo.
 
+## Orbit (current)
+
+Source: `sources/orbit-pharmacy-pricing.csv`, the myorbit catalog export. One price per item, no tiers. The pharmacy code is Orbit's fulfilling pharmacy.
+
+| Category | Items | Of which bundles |
+|---|---:|---:|
+| Weight Loss | 185 | 61 |
+| Hormone Therapy | 122 | 0 |
+| Wellness & Longevity | 107 | 4 |
+| Sexual Health | 34 | 0 |
+| Skin & Hair | 22 | 0 |
+| Peptides | 22 | 0 |
+| Recovery & Performance | 18 | 0 |
+| Mental Health | 14 | 0 |
+| Addiction | 2 | 0 |
+
+| Pharmacy code | Items | What it carries |
+|---|---:|---|
+| P | 254 | Broad compounding catalog: HRT capsules/creams, ED tablets and troches, ODT GLP-1s, 503B vials |
+| R | 73 | DMP-branded vials: semaglutide/tirzepatide + B12, NAD+, peptides |
+| S | 72 | Step-dosed GLP-1 vials (+pyridoxine or +B12), peptides, NAD+ |
+| G | 64 | Plain semaglutide/tirzepatide by mL, high-concentration peptides |
+| V | 63 | Branded combos: glycine/B12 GLP-1s, Olympus, hair and skin lines |
+
 ## Adding a vendor
 
-Drop a `<vendor>.csv` using the same columns (`vendor, section, category, protocol, medication, form, strength, dosing, supply, <tier columns>`), add a row to the vendor table at the top, and add a section below it. Keep prices as the all-in per-unit number so vendors compare on the same basis as Rimo (shipping and fees included).
+Add the raw sheet under `sources/`, normalize it in `build.py` (one CSV and JSON per vendor), add matched rows to the head-to-head, and rerun `python3 build.py`. Keep prices as the all-in per-unit number so vendors compare on the same basis.

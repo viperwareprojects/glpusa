@@ -1,0 +1,4747 @@
+{
+  "vendor": "Orbit",
+  "source": "myorbit pharmacy pricing export (sources/orbit-pharmacy-pricing.csv)",
+  "currency": "USD",
+  "tiers": null,
+  "notes": [
+    "Single price per item, no volume tiers.",
+    "Pharmacy column is Orbit's fulfilling-pharmacy code (P, R, S, G, V).",
+    "Export does not state whether shipping, syringe kits or pharmacy fees are included."
+  ],
+  "items": [
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Semaglutide 2.5mg/mL (.5ml) + 1\u00d7 Semaglutide 2.5mg/mL (1ml) + 1\u00d7 Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle",
+      "price": 117.6,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Semaglutide 2.5mg/mL (1ml) + 1\u00d7 Semaglutide 2.5mg/mL (2ml) + 1\u00d7 Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle",
+      "price": 132.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Semaglutide 2.5mg/mL (1ml) + 2\u00d7 Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle",
+      "price": 124.8,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Semaglutide 2.5mg/mL (2ml) + 1\u00d7 Semaglutide 2.5mg/mL (3ml) + 1\u00d7 Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle",
+      "price": 156.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Semaglutide 2.5mg/mL (2ml) + 2\u00d7 Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle",
+      "price": 144.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 117.6,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 132.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 2\u00d7 Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 163.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 156.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 2\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 144.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 10mg/mL (1ml) + 1\u00d7 Tirzepatide 15mg/mL (1ml) + 1\u00d7 Tirzepatide 20mg/mL (1ml) - 3 Month Bundle",
+      "price": 186.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 10mg/mL (1ml) + 2\u00d7 Tirzepatide 15mg/mL (1ml) - 3 Month Bundle",
+      "price": 174.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 10mg/mL (2ml) + 2\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle \u00b7 plan Tirzepatide 20mg, 25mg, 30mg",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 10mg/mL (2ml) + 2\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle \u00b7 plan Tirzepatide Maintenance: 25mg, 25mg, 25mg",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 15mg/mL (1ml) + 1\u00d7 Tirzepatide 20mg/mL (1ml) + 1\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle",
+      "price": 222.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 15mg/mL (1ml) + 2\u00d7 Tirzepatide 20mg/mL (1ml) - 3 Month Bundle",
+      "price": 204.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "1\u00d7 Tirzepatide 20mg/mL (1ml) + 1\u00d7 Tirzepatide 10mg/mL (3ml) + 1\u00d7 Tirzepatide 20mg/mL (1ml) - 3 Month Bundle",
+      "price": 234.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) + 2\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 10mg 15mg 20mg",
+      "price": 186.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) + 2\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 15mg 15mg 15mg",
+      "price": 180.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 2\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "1\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) + 1\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Semaglutide 2.5mg/mL (.5ml) + 1\u00d7 Semaglutide 2.5mg/mL (1ml) - 3 Month Bundle",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Semaglutide 2.5mg/mL (2ml) + 1\u00d7 Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle",
+      "price": 136.8,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Semaglutide 2.5mg/mL (3ml) + 1\u00d7 Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle \u00b7 plan Semaglutide 6mg 10mg 10mg",
+      "price": 163.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Semaglutide 2.5mg/mL (3ml) + 1\u00d7 Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle \u00b7 plan Semaglutide 6mg 6mg 10mg",
+      "price": 163.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 163.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 136.8,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Tirzepatide 10mg/mL (1ml) + 1\u00d7 Tirzepatide 15mg/mL (1ml) - 3 Month Bundle",
+      "price": 168.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Tirzepatide 10mg/mL (3ml) + 1\u00d7 Tirzepatide 20mg/mL (1ml) - 3 Month Bundle",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Tirzepatide 15mg/mL (1ml) + 1\u00d7 Tirzepatide 20mg/mL (1ml) - 3 Month Bundle",
+      "price": 192.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "2\u00d7 Tirzepatide 20mg/mL (1ml) + 1\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle",
+      "price": 234.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 192.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 20mg 20mg 25mg",
+      "price": 234.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "2\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 20mg 25mg 25mg",
+      "price": 234.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "S",
+      "product": "3\u00d7 NAD+ Solution 100mg/ml (10ml) - 3 Month Bundle",
+      "price": 226.8,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "S",
+      "product": "3\u00d7 NAD+ Solution 100mg/ml (5ml) - 3 Month Bundle",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "G",
+      "product": "3\u00d7 NAD+ Solution 200mg/1.0ml (5ml) - 3 Month Bundle \u00b7 plan NAD+ 1000 mg",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "G",
+      "product": "3\u00d7 NAD+ Solution 200mg/1.0ml (5ml) - 3 Month Bundle \u00b7 plan NAD+ 500MG",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Semaglutide 2.5mg/mL (.5ml) - 3 Month Bundle",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Semaglutide 2.5mg/mL (1ml) - 3 Month Bundle",
+      "price": 115.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle",
+      "price": 129.6,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle",
+      "price": 151.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle",
+      "price": 187.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 115.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 151.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 129.6,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle",
+      "price": 187.2,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (1ml) - 3 Month Bundle \u00b7 plan Tirzepatide 10mg 10mg 10mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (1ml) - 3 Month Bundle \u00b7 plan Tirzepatide 5mg 10mg 10mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (1ml) - 3 Month Bundle \u00b7 plan Tirzepatide 5mg 5mg 5mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (2ml) - 3 Month Bundle",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle \u00b7 plan Tirzepatide 25mg 30mg 30mg",
+      "price": 270.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 10mg/mL (3ml) - 3 Month Bundle \u00b7 plan Tirzepatide Maintenance: 30mg, 30mg, 30mg",
+      "price": 270.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "3\u00d7 Tirzepatide 15mg/mL (1ml) - 3 Month Bundle",
+      "price": 180.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 10mg 10mg 10mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 5mg 10mg 10mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 5mg 5mg 5mg",
+      "price": 162.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 15mg 20mg 20mg",
+      "price": 204.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 15mg 20mg 25mg",
+      "price": 222.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide Maintenance: 20mg, 20mg, 20mg",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide 25mg 30mg 30mg",
+      "price": 270.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide Maintenance: 25mg, 25mg, 25mg",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "3\u00d7 Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle \u00b7 plan Tirzepatide Maintenance: 30mg, 30mg, 30mg",
+      "price": 270.0,
+      "unit": "each",
+      "bundle": true
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 25mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 25mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 25mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 50mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 50mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "7-Keto DHEA 50mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Amplified Facial Cream: Estriol 0.3%/ GHK-Cu 0.5% / Hydroquinone 3%",
+      "price": 55.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Anastrozole - 0.25mg - capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Anastrozole - 0.5mg - capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Anastrozole - 1mg - capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Anastrozole - 1mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Apomorphine 4mg Lozenge",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "AQUABIOME+ (GHK-Cu) 0.03 30 grams",
+      "price": 140.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 120mg",
+      "price": 2.41,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 15mg",
+      "price": 1.18,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 180mg",
+      "price": 2.0,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 240mg",
+      "price": 2.41,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 300mg",
+      "price": 2.63,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 30mg",
+      "price": 1.38,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 60mg",
+      "price": 1.38,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Armour Thyroid 90mg",
+      "price": 2.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Ascorbic Acid (503B) - 500 mg/mL - 30 mL vial",
+      "price": 75.9,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "BENZO20% LIDO10% TETRA10% CREAM - 60gm",
+      "price": 58.31,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Bi-est 1mg 80/20 Cream 30gm",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Biest 0.25/Testosterone2.5 mg/gm Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Biest2.5/Progesterone 100/Testosterone 2.5mg/gm Cream (per 30gm)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Biest2.5/Progesterone 100/Testosterone 2.5mg/gm Cream (per 60gm)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "G",
+      "product": "BPC 157 10mg/mL (5ml)",
+      "price": 144.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "G",
+      "product": "BPC 157 5mg/mL (5ml)",
+      "price": 102.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "S",
+      "product": "BPC-157 3mg/1ml 5ml",
+      "price": 84.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "BRILLIANCE STL (AZELAIC ACID/TRANEXAMIC w/NIACINAMIDE) 10/5% 30 grams",
+      "price": 43.68,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Cabergoline 0.5mg Tablet",
+      "price": 10.36,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "CALMING STL (AZELAIC ACID/IVERMECTIN/METRONIDAZOLE w/NIACINAMIDE) 5/1/1% 30 grams",
+      "price": 43.68,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg",
+      "price": 35.28,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "S",
+      "product": "CJC-1295/Ipamorelin 1.5mg/2.5mg/1ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "CLARITY STL (AZELAIC ACID/CLINDAMYCIN PHOSPHATE/TRANEXAMIC ACID w/NIACINAMIDE) 5/1/5% 30 grams",
+      "price": 39.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Clomiphene - 25mg - capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Clomiphene - 50mg - capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Danazol - 50mg - capsule",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB ESTRIOL CREAM: 0.3% Estriol / 0.45% ALA / 0.5% Vitamin C w/ HA 0.5%",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB EYE CREAM: 1% Caffeine / 0.025% Tretinoin / 2.5% Glycolic Acid",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB HAIR RESTORE/GROWTH: Follicle Fix -> 10% Minoxidil / 0.1% Finasteride",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB NIGHT CREAM High: 0.3% Estriol / 0.1% Tret / 0.45% ALA / 0.5% Vit C / HA 0.5%",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB NIGHT CREAM Lite: 0.3% Estriol / 0.025% Tretin / 0.45% ALA / 0.5% Vit C w/ HA 0.5%",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB NIGHT CREAM: 0.3% Estriol / 0.05% Tret / 0.45% ALA / 0.5% Vit C / HA 0.5%",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB PEPTIDE DAY CREAM: 0.5% GHK-Cu/4% Niacinamide w/ 0.5% HA",
+      "price": 69.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "DB PEPTIDE HAIR SERUM: 0.5% GHK-Cu",
+      "price": 66.24,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 10mg/Pregnenolone 25mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 10mg/Pregnenolone 25mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 10mg/Pregnenolone 25mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 150mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 150mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 150mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg/Pregnenolone 25mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg/Pregnenolone 25mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 25mg/Pregnenolone 25mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 50mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 50mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 50mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 75mg Capsules (per 30 capsule)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 75mg Capsules (per 60 capsule)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "DHEA 75mg Capsules (per 90 capsule)",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- BPC 157 3mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- BPC-157/GHK-U/KPV/TB500 3mg/10mg/3mg/3mg/ml",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- BPC-157/KPV/TB500 3mg/3mg/3mg/ml",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- BPC-157/TB500 3mg/3mg/ml",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- CJC/Ipamorelin 1.2mg/2mg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "R",
+      "product": "DMP- DSIP 1mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "R",
+      "product": "DMP- DSIP/BPC/CJC 1mg/2mg/2mg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP- Epithalon 2mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP- GHK-Cu 10mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP- GHK-Cu/Epithalon 10mg/2mg/ml",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP- Glutathione 200mcg/ml",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- Gonadorelin 1mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- IGF-LR3 200mcg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "R",
+      "product": "DMP- Kisspeptin 1mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- LIPO-B 50mg/50mg/25mg/1mg/mL",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- LL-37 2mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- MOTS-C 2mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP- Pinealon/PE22-28/Selank 2mg/2mg/2mg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "R",
+      "product": "DMP- PT-141 2mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (1mg,1mg,1mg)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (1mg,1mg,2mg)",
+      "price": 93.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (2mg,2mg,2mg)",
+      "price": 100.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (2mg,4mg,4mg)",
+      "price": 124.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (4mg,4mg,4mg)",
+      "price": 129.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (4mg,4mg,6mg)",
+      "price": 136.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (4mg,6mg,6mg)",
+      "price": 148.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (6mg,10mg,10mg)",
+      "price": 172.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Sema 3 Month Injection (6mg,6mg,10mg)",
+      "price": 172.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "R",
+      "product": "DMP- Semax/Selank 1mg/1mg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- Sermorelin 3mg/mL",
+      "price": 76.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tesamorelin 3mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tesamorelin/Ipamorelin 3mg/2mg/mL",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "R",
+      "product": "DMP- Thymosin A-1 5mg/mL",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (10mg,10mg,10mg)",
+      "price": 388.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (10mg,10mg,15mg)",
+      "price": 424.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (10mg,15mg,15mg)",
+      "price": 448.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (10mg,15mg,20mg)",
+      "price": 472.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (15mg,15mg,15mg)",
+      "price": 484.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (15mg,15mg,20mg)",
+      "price": 508.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (15mg,20mg,20mg)",
+      "price": 532.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (15mg,20mg,25mg)",
+      "price": 556.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (20mg,20mg,25mg)",
+      "price": 580.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (20mg,25mg,25mg)",
+      "price": 604.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (25mg,25mg,30mg)",
+      "price": 652.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (25mg,30mg,30mg)",
+      "price": 676.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (5mg,10mg,10mg)",
+      "price": 340.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (5mg,5mg,10mg)",
+      "price": 292.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP- Tirz 3 Month Injection (5mg,5mg,5mg)",
+      "price": 244.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP-NAD+ - 1000mg Total - 28 Days Supply",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP-NAD+ - 1500mg total - 3 month supply",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP-NAD+ - 3000mg total - 3 Month Supply",
+      "price": 196.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "R",
+      "product": "DMP-NAD+ - 500mg Total - 28 Days Supply",
+      "price": 40.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Sema 2mg,4mg,6mg",
+      "price": 172.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Sema 4mg,6mg,10mg",
+      "price": 214.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Sema 6mg x 3 vials",
+      "price": 220.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Sema maintenance 10mg x 3 vials",
+      "price": 256.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 1 mg/ B12 0.5mg /mL #1ml (1mg Vial)",
+      "price": 40.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 10 mg/ B12 0.5mg /mL #1ml (10mg Vial)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 2 mg/ B12 0.5mg /mL #1ml (2mg Vial)",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 3 mth starter kit (1mg/2mg/4mg vials)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 4 mg/ B12 0.5mg /mL #1ml (4mg Vial)",
+      "price": 58.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Semaglutide 6 mg/ B12 0.5mg /mL #1ml (6mg Vial)",
+      "price": 76.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirz 20mg,25mg,30mg",
+      "price": 508.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirz maintenance 20mg x 3 vials",
+      "price": 436.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirz maintenance 25mg x 3 vials",
+      "price": 508.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirz maintenance 30mg x 3 vials",
+      "price": 580.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirz Starter 3 mth 5mg,10mg,15mg/ml",
+      "price": 196.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 10 mg/ B12 0.5mg /ml #2ml (20mg Vial)",
+      "price": 112.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 15 mg/ B12 0.5mg /ml #2ml (30mg Vial)",
+      "price": 124.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 20 mg/ B12 0.5mg /ml #2ml (40mg Vial)",
+      "price": 148.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 25 mg/ B12 0.5mg /ml #2ml (50mg Vial)",
+      "price": 172.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 30 mg/ B12 0.5mg /ml #2ml (60mg Vial)",
+      "price": 196.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "R",
+      "product": "DMP-Tirzepatide 5 mg/ B12 0.5mg /ml #2ml (10mg Vial)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Dr. Williams Hair Capsule (Minoxidil 5mg/Dutasteride 2.5mg) - 90 Count",
+      "price": 136.62,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Enclomiphene - 12.5mg - Capsule",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Enclomiphene - 25mg - tablet",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Enclomiphene - 50mg - Capsule",
+      "price": 3.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Enclomiphene - 6.25mg - Capsule",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Enclomiphene 12.5mg /Tadalafil 2.5mg Capsule",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "ENCLOMIPHENE CITRATE FLEX-DOSE 25MG",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "ENCLOMIPHENE CITRATE FLEX-DOSE 50MG",
+      "price": 54.72,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "ENLIGHTEN AM STL (CAFFEINE/GLUTATHIONE w/GREEN TEA EGCG/VITAMIN E ACETATE) 1/2% 15 grams",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "ENLIGHTEN PM STL (CAFFEINE/DEXPANTHENOL/TRETINOIN w/GREEN TEA EGCG) 1/1/0.01% 15 grams",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 0.5mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 1-4mg Capsule (Please specify in Note the Strength)",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 1mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 1mg/mL HRT Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 1mg/mL HRT Vaginal Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 2mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 4mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estradiol 6mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estriol 1mg/mL HRT Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Estriol 1mg/mL HRT Vaginal Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Exemestine 25mg",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Finasteride 1mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "FLAWLESS STL (AZELAIC ACID/METFORMIN/PROGESTERONE/SPIRONOLACTONE) 1/5/1/5% 30 grams",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "G",
+      "product": "GHK CU 50mg/mL (5ml)",
+      "price": 144.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "GHK-Cu - 2mg/gm Cream 30gm",
+      "price": 55.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "GHK-Cu - 5 mg/mL Solution - 30 mL",
+      "price": 53.82,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "S",
+      "product": "GHK-Cu 10mg/mL 10 mg/mL Inj Sol",
+      "price": 84.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "GHK-Cu 2mg Capsules",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "GHK-Cu 5mg Capsules",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "S",
+      "product": "Glow - GHK-Cu / BPC-157 / TB-500 9mg/1.66mg/3.33mg/1ml",
+      "price": 84.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "GLP1 Face Cream: Estriol 0.3% Retinoic Acid 0.025% Ascorbic Acid 5% Hyaluronic Acid 0.2%",
+      "price": 66.24,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Glutathione (503B) - 200 mg/mL - 30 mL vial (IM or IV)",
+      "price": 109.02,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "GLUTATHIONE 200MG/ML 10ml Vial",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "GLUTATHIONE 200MG/ML 6 ml",
+      "price": 28.08,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Glutathione 200mg/ml Nasal Spray",
+      "price": 103.5,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "GLUTATHIONE 250MG",
+      "price": 70.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Glutathione(503B) 200 mg/mL - 5mL (1000mg) (IM)",
+      "price": 109.02,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Gonadorelin Trituate 250mcg",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Gonadorelin Trituate 500mcg",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "HAIR FORCE ONE F (Zinc Sulfate/Ferrous Fumarate/Methylcobalamin w/Ascorbic Acid/Biotin/Niacinamide) 12.5mg/10mg/500mcg 60 each",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Hair Revive (FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/BIOTIN/VITAMIN E) 0.01/5/0.01% 50 mL",
+      "price": 117.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "HCG 10,000 units/10mL vial",
+      "price": 303.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "HGH (Zomacton) - 5 mg/5 mL - 5 mL vial",
+      "price": 483.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "HQ 8% Cream- 30gm",
+      "price": 40.37,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "HRT Cream 30gm",
+      "price": 40.37,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "HRT Cream 60gm",
+      "price": 67.27,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "HRT Cream 90gm",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Hydroxchloroquine 200mg Tablet",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Injection Kit - Injection/1 syringe/ container -",
+      "price": 4.49,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Ivermectin 18mg Capsule",
+      "price": 3.46,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Ivermectin 60mg Capsule",
+      "price": 5.52,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg",
+      "price": 35.28,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 100mg Lozenges",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 150mg /Oxytocin 50iu Nasal Spray - 30ml",
+      "price": 80.74,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 150mg Lozenges",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 150mg/Oxytocin 50iu Nasal Spray - 60ml",
+      "price": 134.56,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 150mg/Oxytocin 50iu Nasal Spray - 90ml",
+      "price": 161.46,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 200mg Lozenges",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 200mg/mL Nasal Spray - 30mL",
+      "price": 80.74,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 200mg/mL Nasal Spray - 60mL",
+      "price": 134.56,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 200mg/mL Nasal Spray - 90mL",
+      "price": 161.46,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Ketamine 200mg/NAD 50mg/Oxytocin 50iu Nasal Spray - 30mL",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Ketamine 50mg Lozenges",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "L-Carnitine (503B) 500mg x 30mL Vial (IM or IV)",
+      "price": 75.9,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Levothyroxine 25mg",
+      "price": 0.9,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Levothyroxine 50mg",
+      "price": 0.9,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "LIDO23% TETRA7% PHENYL2% CREAM - 60gm",
+      "price": 0.9,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "LIDO23% TETRA7% PRILO2.5% CREAM - 60gm",
+      "price": 58.31,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Liothyronine 25mcg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "LIPO-MINO (PYRIDOXINE HCL/METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN/L-CARNITINE/THIAMINE HCL/RIBOFLAVIN) 2/12.4/25/25/1/125/50/5 MG/ML 10ML VIAL",
+      "price": 54.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Lock Lux (AZELAIC ACID/MINOXIDIL/TRIAMCINOLONE ACETONIDE) 1.5/10/0.1% 50 ml",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "LUMINANCE STL(AZELAIC ACID/HYDROCORTISONE/HYDROQUINONE/KOJIC ACID w/GREEN TEA EGCG/RESVERATROL) 5/2.5/4/4% 30 grams",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "MENS SCALP SOL S (AZELAIC ACID/LIOTHYRONINE/PROGESTERONE/TESTOSTERONE) 1MG/3MCG/2.5 MG/2.5MCG/ML 50 mL",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Metformin 100mg/gm Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Metformin 200mg/gm Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Metformin 500mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Metformin ER 1000mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Metformin ER 500mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Methylcobalamin(503B) 5mg/mL - 10mL vial (IM or IV)",
+      "price": 57.96,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Methylcobalamin(503B) 5mg/mL - 30mL vial (IM or IV)",
+      "price": 89.7,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Methylene Blue Capsule 10mg",
+      "price": 1.52,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Methylene Blue Capsule 15mg",
+      "price": 1.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Methylene Blue Capsule 25mg",
+      "price": 1.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Methylene Blue Capsule 4mg",
+      "price": 1.52,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Methylene Blue Capsule 50mg",
+      "price": 2.76,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "MH Testosterone 200mg/gm Cream (per 30gm)",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "MH Testosterone 200mg/gm Cream (per 60gm)",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "MICC (METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN) 25MG/50MG/50MG/330MCG/ML 10ML VIAL",
+      "price": 54.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Min/Fin/R.A./Betameth Solution - 5%/0.2%/0.01%/0.05% - 30 mL",
+      "price": 53.82,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Minocycline 100mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Minocycline 50mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "MINOXIDIL(5%)/FINASTERIDE(0.3%)/RETINOIC ACID(0.0125%) TOPICAL SOLUTION",
+      "price": 103.5,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Minoxidil/Reinoic Acid - 7%/0.025% - 30 mL",
+      "price": 53.82,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Modafinil 100mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Modafinil 200mg Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "G",
+      "product": "Mots C 20mg/mL (5ml)",
+      "price": 132.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "S",
+      "product": "Mots-C 2mg/mL",
+      "price": 102.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD - Nasal Spray 300 mg/mL - 30ml",
+      "price": 57.96,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD 400 mg - Patch",
+      "price": 23.46,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD(503B) 1000 mg/10 mL (100mg/mL) - (IM or SQ or IV)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD(503B) 1000 mg/10 mL (100mg/mL) - (IM or SQ)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "NAD(503B) 100mg/mL - 10 mL Vial (1000mg) - (IM or SQ or IV)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD(503B) 200mg/mL - (2x5ml) 10 mL Vial (2000mg) - (IM or SQ or IV)",
+      "price": 178.5,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "NAD(503B) 200mg/mL - 5 mL Vial (1000mg) - (IM or SQ or IV)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ (Annovex) 200MG/ML (10ml) 10 ml",
+      "price": 109.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 100MG/ML 6 ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 150MG/ML 6 ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 200 MG/ML (6ml) 6 ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 200mg",
+      "price": 98.28,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 200MG/ML 6 ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "NAD+ 300MG/ML 6 ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "NAD+ Oral Troche 250mg/troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "S",
+      "product": "NAD+ Solution 100mg/ml (10ml)",
+      "price": 84.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "S",
+      "product": "NAD+ Solution 100mg/ml (5ml)",
+      "price": 66.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "G",
+      "product": "NAD+ Solution 200mg/1.0ml (5ml)",
+      "price": 72.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Addiction",
+      "pharmacy": "P",
+      "product": "Naltrexone 3mg + Bupropion 75mg Capsule",
+      "price": 0.97,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Addiction",
+      "pharmacy": "P",
+      "product": "Naltrexone Capsules",
+      "price": 1.18,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Next Health HRT Cream 45gm",
+      "price": 53.82,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "NP Thyroid 120mg",
+      "price": 2.28,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "NP Thyroid 15mg",
+      "price": 1.1,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "NP Thyroid 30mg",
+      "price": 1.1,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "NP Thyroid 60mg",
+      "price": 1.1,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "NP Thyroid 90mg",
+      "price": 2.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Olympus (Bremelanotide/Oxytocin) 1MG/20IU 30 each",
+      "price": 117.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Olympus + (Bremelanotide/Oxytocin/Tadalafil) 1MG/20IU/5MG",
+      "price": 117.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each",
+      "price": 163.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Olympus Peak (Bremelanotide/Oxytocin/Tadalafil) 1MG/20IU/20MG",
+      "price": 117.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Olympus Peak Max (Bremelanotide/Oxytocin/Tadalafil) 2MG/40IU/20MG",
+      "price": 117.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Omnitrope HGH 5.8mg vial (5.8mg/1.14ml)",
+      "price": 483.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Ondansetron 4mg Tablet",
+      "price": 9.66,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 12.5mg - capsule",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 12.5mg - Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 25mg - capsule",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 25mg - Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 50mg - capsule",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 50mg - Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone - 5mg - capsule",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone 10mg Capsule",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone 10mg Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Oxandrolone 5mg Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Oxytocin - 250 unit - Triturate",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Oxytocin - 500 unit - Triturate",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "OXYTOCIN 100 IU/ nasal spray - 6mL",
+      "price": 89.7,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "OXYTOCIN 250 IU/ nasal spray - 6mL",
+      "price": 89.7,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "OXYTOCIN 500 IU/ nasal spray - 6mL",
+      "price": 89.7,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Mental Health",
+      "pharmacy": "P",
+      "product": "Oxytocin 50iu Nasal Spray - 30ml",
+      "price": 80.74,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Oxytocin Nasal Spray 100IU/0.1mL - 10mL",
+      "price": 107.64,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Phentermine - 37.5 mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone 1-90mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "PROGESTERONE 100MG capsule e4m",
+      "price": 35.28,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "PROGESTERONE 100MG IR 30 each",
+      "price": 35.28,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone 150mg Cap",
+      "price": 1.52,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "PROGESTERONE 200 MG IR 30 each",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "PROGESTERONE 200MG",
+      "price": 39.96,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone 200mg Troche",
+      "price": 69.0,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone 50mg Capsule",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone Cream 30gm",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone Cream 60gm",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Progesterone Cream 90gm",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "S",
+      "product": "PT-141 10mg/1ml",
+      "price": 96.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "RADIANCE STL (AZELAIC ACID/CLINDAMYIN PHOSPHATE/DEXPANTHENOL/TRANEXAMIC ACID/TRETINOIN w/NIACINAMIDE) 5/1/1/5/0.01% 30 grams",
+      "price": 39.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Scream Cream - Arg60mg Pento50mg Sild10mg Test1mg/gm - 30 gm",
+      "price": 47.09,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 10mg ODT Tablet",
+      "price": 223.56,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 10mg/mL (5ml)",
+      "price": 216.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 1mg ODT Tablet",
+      "price": 89.7,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 1mg/mL Suspension - 15mL",
+      "price": 54.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 1mg/mL Suspension - 30mL",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 1mg/mL Suspension - 60mL",
+      "price": 144.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 2.5mg/mL (.5ml)",
+      "price": 36.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 2.5mg/mL (1ml)",
+      "price": 38.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 2.5mg/mL (2ml)",
+      "price": 43.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 2.5mg/mL (3ml)",
+      "price": 50.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 2.5mg/mL (4ml)",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 2mg ODT Tablet",
+      "price": 113.16,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Semaglutide 5mg/mL (5ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide 6mg ODT Tablet",
+      "price": 179.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide Lozenge - 1 mg - 30 Lozenge",
+      "price": 179.4,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide Lozenge - 250 mcg - 30 Lozenge",
+      "price": 134.56,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Semaglutide Lozenge - 500mcg - 30 Lozenge",
+      "price": 156.97,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml",
+      "price": 37.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/cyanocobalamin 0.5mg/0.5mg/0.5ml",
+      "price": 38.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/cyanocobalamin 1.7mg/1mg/0.5ml",
+      "price": 45.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml",
+      "price": 40.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Cyanocobalamin 2mg/1mg/0.5ml 2ml",
+      "price": 50.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/cyanocobalamin 5mg/1mg/ml (3ml)",
+      "price": 92.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Cyanocobalamin 5mg/1mg/ml (5ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 0.5ml Vial (4 units weekly)",
+      "price": 85.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 0.5ml Vial (8 units weekly)",
+      "price": 85.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SEMAGLUTIDE/GLYCINE/B12 5/5/1 MG/ML 1ML VIAL",
+      "price": 109.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 2ml Vial (30 units weekly)",
+      "price": 140.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 2ml Vial (44 units weekly)",
+      "price": 140.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL",
+      "price": 34.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 0.5mg/0.5mg/0.5mL",
+      "price": 38.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 1.7mg/1mg/0.5mL",
+      "price": 45.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 1mg/1mg/0.5mL",
+      "price": 40.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (2ml)",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (5ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Semaglutide/Pyridoxine 2mg/1mg/0.5mL",
+      "price": 50.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Sermorelin - 1 mg Troches #30",
+      "price": 115.72,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Sermorelin - 300mcg Troches #30",
+      "price": 1.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Sermorelin - 500mcg Troches #30",
+      "price": 1.86,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Sermorelin - 700mcg Troches #30",
+      "price": 2.76,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Sermorelin - 800mcg Troches #30",
+      "price": 2.76,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SERMORELIN 1 MG/ML 9ML VIAL",
+      "price": 109.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SERMORELIN 1000 MCG/ML 30 mL",
+      "price": 140.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "SERMORELIN 1MG/ML 3ML VIAL",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "G",
+      "product": "Sermorelin 4mg/mL (5ml)",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "S",
+      "product": "Sermorelin Acetate 1mg/ml",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Sermorelin Troches 600 mcg 30 each",
+      "price": 88.92,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Sermorelin(503B) - 0.9mg/mL x 10mL vial - (IM or SQ)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Sermorelin(503B) - 9mg vial (0.9mg/ml x 10ml vial) - (IM or SQ)",
+      "price": 88.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil - 100mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil - 175mg - Troche",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil - 25mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil - 50mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil 110mg/Tadalafil 20mg Oral Dissolvable Troche",
+      "price": 2.41,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil 110mg/Tadalafil 20mg/Apomorphine 2mg Oral Dissolvable Tablet",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil 50mg/Tadalafil 10mg Oral Dissolvable Troche",
+      "price": 2.41,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Sildenafil/Oxytocin/Apomorphine - 175 mg/40 iu/2 mg - Troche",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Sirolimus (Rapamycin) 6mg Capsules",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Spironolactone 100mg Tablet",
+      "price": 0.83,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Spironolactone 50mg Tablet",
+      "price": 0.83,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Skin & Hair",
+      "pharmacy": "P",
+      "product": "Sprionolactone 5% Cream - 60gm",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Stanozolol 10.0mg capsules",
+      "price": 2.0,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Stanozolol 12.5mg capsules",
+      "price": 2.0,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Stanozolol 25mg capsules",
+      "price": 2.0,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Stanozolol 50mg capsules",
+      "price": 2.0,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "STELLA+ (GHK-Cu/ESTRIOL/TRETINOIN w/NIACINAMIDE) 3/0.3/0.01% 30 grams",
+      "price": 151.32,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "T4/T3 38mcg/9mcg",
+      "price": 0.83,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "T4/T3 57mcg/13.5mcg Capsule",
+      "price": 0.83,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "T4/T3 76mcg/18mcg Capsule",
+      "price": 0.83,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil - 10mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil - 2.5mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil - 20mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil - 5mg - Tablet",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil - 75 mg - Troche",
+      "price": 3.11,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "TADALAFIL 10mg/Sildenafil 20mg/ Oxytocin 250 unit tab triturate",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "TADALAFIL 20 mg/Sildenafil 50mg/ Oxytocin 500 unit tab triturate",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TADALAFIL 20MG",
+      "price": 58.68,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil 20mg Troche",
+      "price": 1.8,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TADALAFIL 5MG",
+      "price": 39.96,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin - 5 mg/ 40 iu/ - Tablet",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin - 5 mg/40 iu/ - Troche",
+      "price": 2.76,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin - 75 mg/ 40 iu/ - Tablet",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin - 75 mg/40 iu/ - Troche",
+      "price": 4.14,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin/Apomorphine - 5 mg/40 iu/2 mg - Troche",
+      "price": 4.49,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/Oxytocin/Apomorphine - 75 mg/40 iu/2 mg - Troche",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/PT-141/Oxytocin - 10 mg/2 mg/ 250 unit - Triturate",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Sexual Health",
+      "pharmacy": "P",
+      "product": "Tadalafil/PT-141/Oxytocin - 20 mg/2 mg/500 unit - Triturate",
+      "price": 5.17,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Tamoxifen 10mg Tabs",
+      "price": 0.83,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Tamoxifen 20mg Tabs",
+      "price": 1.03,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "S",
+      "product": "TB-500 10mg/3ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "G",
+      "product": "TB500 10mg/mL (5ml)",
+      "price": 210.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "G",
+      "product": "TB500 5mg/mL (5ml)",
+      "price": 180.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Telmisartan 40mg Tab",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Telmisartan 80mg Tab",
+      "price": 0.9,
+      "unit": "per tablet",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "P",
+      "product": "Tesamorelin 2.5mg/10mL Nasal Spray",
+      "price": 69.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "S",
+      "product": "Tesamorelin 2mg/ml",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Peptides",
+      "pharmacy": "G",
+      "product": "Tesamorelin 5mg/ml (5ml)",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone 2.5MG/GM CREAM",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone 200mg/gm Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Capsules 30",
+      "price": 1.52,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Capsules 90",
+      "price": 1.52,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cream 30gm",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cream 60gm",
+      "price": 82.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cream 90gm",
+      "price": 110.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cypionate - 200 mg/mL - 1 mL vial",
+      "price": 17.94,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cypionate - 200 mg/mL - 10 mL vial",
+      "price": 48.3,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Cypionate - 200 mg/mL - 5 mL vial",
+      "price": 27.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Hormone Therapy",
+      "pharmacy": "P",
+      "product": "Testosterone Vaginal Cream",
+      "price": 44.16,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 10mg ODT Tablet",
+      "price": 313.26,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 10mg/mL (1ml)",
+      "price": 54.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 10mg/mL (2ml)",
+      "price": 72.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 10mg/mL (3ml)",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 10mg/mL (5ml)",
+      "price": 126.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 12mg ODT Tablet",
+      "price": 313.26,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 15mg/mL (1ml)",
+      "price": 60.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 15mg/mL (2ml)",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 15mg/mL (3ml)",
+      "price": 114.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 15mg/mL (4ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 15mg/mL (5ml)",
+      "price": 156.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 20mg ODT Tablet",
+      "price": 313.26,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 20mg/mL (1ml)",
+      "price": 72.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 20mg/mL (3ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide 20mg/mL (5ml)",
+      "price": 240.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 2mg/mL Suspension - 15mL",
+      "price": 86.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 2mg/mL Suspension - 30mL",
+      "price": 138.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 3mg/mL Suspension - 30mL",
+      "price": 210.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 4mg ODT Tablet",
+      "price": 135.24,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Tirzepatide 8mg ODT Tablet",
+      "price": 223.56,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 10mg/1mg/0.5ml",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 12.5mg/1mg/0.5ml",
+      "price": 126.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 15mg/1mg/0.5ml (2ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 15mg/1mg/0.5ml (5ml)",
+      "price": 372.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml",
+      "price": 54.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml",
+      "price": 72.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide/Glycine 20mg/5mg/mL (5ml)",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 1ml Vial",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 2ml Vial",
+      "price": 109.2,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (120 units weekly)",
+      "price": 210.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (140 units weekly)",
+      "price": 210.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (70 units weekly)",
+      "price": 140.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 4ml Vial",
+      "price": 171.6,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "G",
+      "product": "Tirzepatide/NAD+ 20mg/200mg/mL (5ml)",
+      "price": 252.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 10mg/1mg/0.5ml",
+      "price": 108.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 12.5mg/1mg/0.5ml",
+      "price": 126.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (2ml)",
+      "price": 150.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (5ml)",
+      "price": 372.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 2.5mg/1mg/0.5ml",
+      "price": 54.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 5mg/1mg/0.5ml",
+      "price": 72.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "S",
+      "product": "Tirzepatide/Pyridoxine 7.5mg/1mg/0.5ml",
+      "price": 90.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Weight Loss",
+      "pharmacy": "P",
+      "product": "Topiramate - 50 mg - Tablet",
+      "price": 0.48,
+      "unit": "per pack",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "UNBLEMISHED STL(AZELAIC ACID/CLINDAMYCIN PHOSPHATE/SPIRONOLACTONE) 4/1/5% 30 grams",
+      "price": 46.8,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "VAST (Apomorphine HCl/Tadalafil/Vardenafil) 3/20/15MG",
+      "price": 128.88,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "VITALITY PLUS STL (ESTRIOL/FINASTERIDE/TRETINOIN w/NIACINAMIDE) 0.3/0.25/0.01% 30 grams",
+      "price": 39.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "VITALITY STL (ESTRIOL/TRETINOIN w/NIACINAMIDE) 0.3/0.01% 30 grams",
+      "price": 39.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG",
+      "price": 42.12,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Recovery & Performance",
+      "pharmacy": "S",
+      "product": "Wolverine (BPC-157/TB-500) 1.66mg/3.33mg/1ml",
+      "price": 78.0,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "V",
+      "product": "WOMENS SCALP SOL S (AZELAIC ACID/ESTRADIOL/LIOTHYRONINE/PROGESTERONE) mL 50 mL",
+      "price": 62.4,
+      "unit": "each",
+      "bundle": false
+    },
+    {
+      "vendor": "Orbit",
+      "section": "Wellness & Longevity",
+      "pharmacy": "P",
+      "product": "Zinc Sulfate (503B) - 10 mg/mL - 10 mL vial (IV)",
+      "price": 67.62,
+      "unit": "each",
+      "bundle": false
+    }
+  ]
+}

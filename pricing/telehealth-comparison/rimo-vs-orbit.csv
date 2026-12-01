@@ -1,0 +1,38 @@
+group,item,basis,rimo_growth,rimo_enterprise,rimo_t1,orbit,orbit_item,t1_vs_orbit_pct,note
+GLP-1 injectables (4-week vial at step dose),Semaglutide 0.25 mg/wk,per 4-wk vial,55.0,53.0,39.0,34.8,Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL [S],12.1,Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+GLP-1 injectables (4-week vial at step dose),Semaglutide 0.5 mg/wk,per 4-wk vial,60.0,58.0,52.0,38.4,Semaglutide/Pyridoxine 0.5mg/0.5mg/0.5mL [S],35.4,Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+GLP-1 injectables (4-week vial at step dose),Semaglutide 1 mg/wk,per 4-wk vial,64.0,61.0,57.0,40.8,Semaglutide/Pyridoxine 1mg/1mg/0.5mL [S],39.7,Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+GLP-1 injectables (4-week vial at step dose),Semaglutide 1.7 mg/wk,per 4-wk vial,76.0,72.0,62.0,45.6,Semaglutide/Pyridoxine 1.7mg/1mg/0.5mL [S],36.0,Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+GLP-1 injectables (4-week vial at step dose),Semaglutide 2.4 mg/wk,per 4-wk vial,84.0,80.0,67.0,62.4,Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (2ml) [S],7.4,Rimo = sema+glycine; Orbit = sema+pyridoxine (B6). Orbit step 5 vial is 2.5 mg/wk.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 2.5 mg/wk,per 4-wk vial,92.0,72.0,52.0,54.0,Tirzepatide/Pyridoxine 2.5mg/1mg/0.5ml [S],-3.7,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 5 mg/wk,per 4-wk vial,119.0,77.0,57.0,72.0,Tirzepatide/Pyridoxine 5mg/1mg/0.5ml [S],-20.8,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 7.5 mg/wk,per 4-wk vial,158.0,97.0,67.0,90.0,Tirzepatide/Pyridoxine 7.5mg/1mg/0.5ml [S],-25.6,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 10 mg/wk,per 4-wk vial,186.0,117.0,72.0,108.0,Tirzepatide/Pyridoxine 10mg/1mg/0.5ml [S],-33.3,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 12.5 mg/wk,per 4-wk vial,208.0,157.0,92.0,126.0,Tirzepatide/Pyridoxine 12.5mg/1mg/0.5ml [S],-27.0,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 injectables (4-week vial at step dose),Tirzepatide 15 mg/wk,per 4-wk vial,226.0,157.0,92.0,150.0,Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (2ml) [S],-38.7,Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.
+GLP-1 orals (per pack),Semaglutide RDT 6 mg,per pack (Rimo 28 tabs; Orbit pack size not stated),97.4,84.0,78.0,179.4,Semaglutide 6mg ODT Tablet [P],-56.5,
+GLP-1 orals (per pack),Semaglutide RDT 12 mg vs Orbit 10 mg,per pack,136.23,110.0,98.0,223.56,Semaglutide 10mg ODT Tablet [P],-56.2,Nearest strength; Orbit has no 12 mg.
+GLP-1 orals (per pack),Tirzepatide RDT 4 mg,per pack,142.2,95.0,78.0,135.24,Tirzepatide 4mg ODT Tablet [P],-42.3,
+GLP-1 orals (per pack),Tirzepatide RDT 6 mg vs Orbit 8 mg,per pack,165.0,120.0,85.0,223.56,Tirzepatide 8mg ODT Tablet [P],-62.0,Nearest strength.
+GLP-1 orals (per pack),Tirzepatide RDT 10 mg,per pack,200.0,150.0,102.0,313.26,Tirzepatide 10mg ODT Tablet [P],-67.4,
+GLP-1 orals (per pack),Tirzepatide RDT 20 mg,per pack,215.0,170.0,152.0,313.26,Tirzepatide 20mg ODT Tablet [P],-51.5,
+Peptides and anti-aging (per vial / unit),BPC-157 3 mg/mL,per vial,75.0,73.0,69.0,84.0,BPC-157 3mg/1ml 5ml [S],-17.9,Rimo vial volume not stated; Orbit is 5 mL.
+Peptides and anti-aging (per vial / unit),MOTS-C 2 mg/mL,per vial,75.0,73.0,69.0,82.8,DMP- MOTS-C 2mg/mL [R],-16.7,Rimo vial volume not stated.
+Peptides and anti-aging (per vial / unit),TB-500 10 mg/3 mL,per vial,75.0,73.0,69.0,78.0,TB-500 10mg/3ml [S],-11.5,
+Peptides and anti-aging (per vial / unit),Sermorelin 9 mg,per vial,90.0,75.0,65.0,88.8,Sermorelin(503B) - 9mg vial (0.9mg/ml x 10ml vial) - (IM or SQ) [P],-26.8,
+Peptides and anti-aging (per vial / unit),"Glutathione 2,000 mg",per vial,80.0,75.0,65.0,46.8,GLUTATHIONE 200MG/ML 10ml Vial [V],38.9,
+Peptides and anti-aging (per vial / unit),"NAD+ 1,000 mg injectable",per vial,95.0,85.0,65.0,72.0,NAD+ Solution 200mg/1.0ml (5ml) [G],-9.7,"Orbit is 200 mg/mL x 5 mL = 1,000 mg; S-pharmacy 100 mg/mL x 10 mL is $84."
+Peptides and anti-aging (per vial / unit),MIC B12 10 mL,per vial,60.0,60.0,50.0,54.6,MICC (METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN) 25MG/50MG/50MG/330MCG/ML 10ML VIAL [V],-8.4,
+Peptides and anti-aging (per vial / unit),GHK-Cu face cream 30 g,per jar,120.0,100.0,70.0,55.2,GHK-Cu - 2mg/gm Cream 30gm [P],26.8,
+Men's sexual health (per tablet),Sildenafil 50 mg,per tab (Rimo 18-pack ODT; Orbit plain tablet),0.84,0.84,0.84,0.9,Sildenafil - 50mg - Tablet [P],-6.7,
+Men's sexual health (per tablet),Sildenafil 100 mg,per tab (Rimo 18-pack ODT; Orbit plain tablet),0.87,0.87,0.87,0.9,Sildenafil - 100mg - Tablet [P],-3.3,
+Men's sexual health (per tablet),Tadalafil 20 mg,per tab (Rimo 18-pack ODT; Orbit plain tablet),0.82,0.82,0.82,0.9,Tadalafil - 20mg - Tablet [P],-8.9,Orbit tadalafil 20 mg troche is $1.80.
+Men's sexual health (per tablet),Tadalafil 20 + Sildenafil 70 (Mach 1),per tab (Rimo 18-pack),5.16,5.16,5.16,2.41,Sildenafil 110mg/Tadalafil 20mg Oral Dissolvable Troche [P],114.1,Orbit troche is sildenafil 110 mg.
+Men's sexual health (per tablet),Tad 20 + Sil 70 + Apomorphine 4 (Ignite4),per tab (Rimo 18-pack),7.11,7.11,7.11,2.76,Sildenafil 110mg/Tadalafil 20mg/Apomorphine 2mg Oral Dissolvable Tablet [P],157.6,Orbit is sil 110 / apo 2 mg.
+Men's sexual health (per tablet),Tadalafil 5 mg daily (Cruise Control),per tab (Rimo 30-pack incl. NMN),1.83,1.83,1.83,0.9,Tadalafil - 5mg - Tablet [P],103.3,"Orbit is plain tadalafil, no NMN."
+Women's sexual health (per tablet),Oxytocin 40 IU / Bremelanotide 2 mg (Desira),per tab (Rimo 20-pack; Orbit 30-pack),4.25,4.25,4.15,5.46,Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V],-24.0,
+Hair care (per unit),Men's finasteride/minoxidil capsules 30-pack,per 30-pack,46.0,46.0,45.0,35.28,CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg [V],27.6,Orbit unit says 'each'; assumed 30-count.
+Hair care (per unit),Men's dutasteride/minoxidil capsules 30-pack,per 30-pack,42.0,42.0,41.0,35.28,IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg [V],16.2,Orbit unit says 'each'; assumed 30-count.
+Hair care (per unit),Women's minoxidil/spironolactone capsules 30-pack,per 30-pack,42.0,42.0,41.0,42.12,Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG [V],-2.7,Orbit unit says 'each'; assumed 30-count.
+Hair care (per unit),Men's 4-ingredient topical (Rimo 30 mL vs Orbit RAVEN 50 mL),per bottle,54.0,54.0,53.0,62.4,RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml [V],-15.1,Different actives (Orbit swaps latanoprost for fluocinolone) and bottle size.
+HRT (per unit),Estradiol/Progesterone cream (Rimo 45 g combined vs Orbit 30 g estradiol cream only),per tube,72.0,72.0,68.0,44.16,Estradiol 1mg/mL HRT Cream [P],54.0,Orbit sells estradiol and progesterone creams separately at $44.16 each (30 g).

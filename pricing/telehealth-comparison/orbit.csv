@@ -1,0 +1,527 @@
+vendor,section,pharmacy,product,price,unit,bundle
+Orbit,Weight Loss,G,1× Semaglutide 2.5mg/mL (.5ml) + 1× Semaglutide 2.5mg/mL (1ml) + 1× Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle,117.6,each,True
+Orbit,Weight Loss,G,1× Semaglutide 2.5mg/mL (1ml) + 1× Semaglutide 2.5mg/mL (2ml) + 1× Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle,132.0,each,True
+Orbit,Weight Loss,G,1× Semaglutide 2.5mg/mL (1ml) + 2× Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle,124.8,each,True
+Orbit,Weight Loss,G,1× Semaglutide 2.5mg/mL (2ml) + 1× Semaglutide 2.5mg/mL (3ml) + 1× Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle,156.0,each,True
+Orbit,Weight Loss,G,1× Semaglutide 2.5mg/mL (2ml) + 2× Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle,144.0,each,True
+Orbit,Weight Loss,S,1× Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) - 3 Month Bundle,117.6,each,True
+Orbit,Weight Loss,S,1× Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle,132.0,each,True
+Orbit,Weight Loss,S,1× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 2× Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,163.2,each,True
+Orbit,Weight Loss,S,1× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,156.0,each,True
+Orbit,Weight Loss,S,1× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 2× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle,144.0,each,True
+Orbit,Weight Loss,G,1× Tirzepatide 10mg/mL (1ml) + 1× Tirzepatide 15mg/mL (1ml) + 1× Tirzepatide 20mg/mL (1ml) - 3 Month Bundle,186.0,each,True
+Orbit,Weight Loss,G,1× Tirzepatide 10mg/mL (1ml) + 2× Tirzepatide 15mg/mL (1ml) - 3 Month Bundle,174.0,each,True
+Orbit,Weight Loss,G,"1× Tirzepatide 10mg/mL (2ml) + 2× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle · plan Tirzepatide 20mg, 25mg, 30mg",252.0,each,True
+Orbit,Weight Loss,G,"1× Tirzepatide 10mg/mL (2ml) + 2× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle · plan Tirzepatide Maintenance: 25mg, 25mg, 25mg",252.0,each,True
+Orbit,Weight Loss,G,1× Tirzepatide 15mg/mL (1ml) + 1× Tirzepatide 20mg/mL (1ml) + 1× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle,222.0,each,True
+Orbit,Weight Loss,G,1× Tirzepatide 15mg/mL (1ml) + 2× Tirzepatide 20mg/mL (1ml) - 3 Month Bundle,204.0,each,True
+Orbit,Weight Loss,G,1× Tirzepatide 20mg/mL (1ml) + 1× Tirzepatide 10mg/mL (3ml) + 1× Tirzepatide 20mg/mL (1ml) - 3 Month Bundle,234.0,each,True
+Orbit,Weight Loss,S,1× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) + 2× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 10mg 15mg 20mg,186.0,each,True
+Orbit,Weight Loss,S,1× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) + 2× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 15mg 15mg 15mg,180.0,each,True
+Orbit,Weight Loss,S,1× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 2× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,252.0,each,True
+Orbit,Weight Loss,S,1× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) + 1× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,252.0,each,True
+Orbit,Weight Loss,G,2× Semaglutide 2.5mg/mL (.5ml) + 1× Semaglutide 2.5mg/mL (1ml) - 3 Month Bundle,110.4,each,True
+Orbit,Weight Loss,G,2× Semaglutide 2.5mg/mL (2ml) + 1× Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle,136.8,each,True
+Orbit,Weight Loss,G,2× Semaglutide 2.5mg/mL (3ml) + 1× Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle · plan Semaglutide 6mg 10mg 10mg,163.2,each,True
+Orbit,Weight Loss,G,2× Semaglutide 2.5mg/mL (3ml) + 1× Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle · plan Semaglutide 6mg 6mg 10mg,163.2,each,True
+Orbit,Weight Loss,S,2× Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) - 3 Month Bundle,110.4,each,True
+Orbit,Weight Loss,S,2× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,163.2,each,True
+Orbit,Weight Loss,S,2× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) + 1× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle,136.8,each,True
+Orbit,Weight Loss,G,2× Tirzepatide 10mg/mL (1ml) + 1× Tirzepatide 15mg/mL (1ml) - 3 Month Bundle,168.0,each,True
+Orbit,Weight Loss,G,2× Tirzepatide 10mg/mL (3ml) + 1× Tirzepatide 20mg/mL (1ml) - 3 Month Bundle,252.0,each,True
+Orbit,Weight Loss,G,2× Tirzepatide 15mg/mL (1ml) + 1× Tirzepatide 20mg/mL (1ml) - 3 Month Bundle,192.0,each,True
+Orbit,Weight Loss,G,2× Tirzepatide 20mg/mL (1ml) + 1× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle,234.0,each,True
+Orbit,Weight Loss,S,2× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,192.0,each,True
+Orbit,Weight Loss,S,2× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 20mg 20mg 25mg,234.0,each,True
+Orbit,Weight Loss,S,2× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) + 1× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 20mg 25mg 25mg,234.0,each,True
+Orbit,Wellness & Longevity,S,3× NAD+ Solution 100mg/ml (10ml) - 3 Month Bundle,226.8,each,True
+Orbit,Wellness & Longevity,S,3× NAD+ Solution 100mg/ml (5ml) - 3 Month Bundle,216.0,each,True
+Orbit,Wellness & Longevity,G,3× NAD+ Solution 200mg/1.0ml (5ml) - 3 Month Bundle · plan NAD+ 1000 mg,216.0,each,True
+Orbit,Wellness & Longevity,G,3× NAD+ Solution 200mg/1.0ml (5ml) - 3 Month Bundle · plan NAD+ 500MG,216.0,each,True
+Orbit,Weight Loss,G,3× Semaglutide 2.5mg/mL (.5ml) - 3 Month Bundle,108.0,each,True
+Orbit,Weight Loss,G,3× Semaglutide 2.5mg/mL (1ml) - 3 Month Bundle,115.2,each,True
+Orbit,Weight Loss,G,3× Semaglutide 2.5mg/mL (2ml) - 3 Month Bundle,129.6,each,True
+Orbit,Weight Loss,G,3× Semaglutide 2.5mg/mL (3ml) - 3 Month Bundle,151.2,each,True
+Orbit,Weight Loss,G,3× Semaglutide 2.5mg/mL (4ml) - 3 Month Bundle,187.2,each,True
+Orbit,Weight Loss,S,3× Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml (2ml) - 3 Month Bundle,108.0,each,True
+Orbit,Weight Loss,S,3× Semaglutide/Cyanocobalamin 0.5mg/0.5mg/0.5ml (2ml) - 3 Month Bundle,115.2,each,True
+Orbit,Weight Loss,S,3× Semaglutide/Cyanocobalamin 1.7mg/1mg/0.5ml (2ml) - 3 Month Bundle,151.2,each,True
+Orbit,Weight Loss,S,3× Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml (2ml) - 3 Month Bundle,129.6,each,True
+Orbit,Weight Loss,S,3× Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle,187.2,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 10mg/mL (1ml) - 3 Month Bundle · plan Tirzepatide 10mg 10mg 10mg,162.0,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 10mg/mL (1ml) - 3 Month Bundle · plan Tirzepatide 5mg 10mg 10mg,162.0,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 10mg/mL (1ml) - 3 Month Bundle · plan Tirzepatide 5mg 5mg 5mg,162.0,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 10mg/mL (2ml) - 3 Month Bundle,216.0,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle · plan Tirzepatide 25mg 30mg 30mg,270.0,each,True
+Orbit,Weight Loss,G,"3× Tirzepatide 10mg/mL (3ml) - 3 Month Bundle · plan Tirzepatide Maintenance: 30mg, 30mg, 30mg",270.0,each,True
+Orbit,Weight Loss,G,3× Tirzepatide 15mg/mL (1ml) - 3 Month Bundle,180.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 10mg 10mg 10mg,162.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 5mg 10mg 10mg,162.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 5mg 5mg 5mg,162.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 15mg 20mg 20mg,204.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 15mg 20mg 25mg,222.0,each,True
+Orbit,Weight Loss,S,"3× Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide Maintenance: 20mg, 20mg, 20mg",216.0,each,True
+Orbit,Weight Loss,S,3× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide 25mg 30mg 30mg,270.0,each,True
+Orbit,Weight Loss,S,"3× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide Maintenance: 25mg, 25mg, 25mg",252.0,each,True
+Orbit,Weight Loss,S,"3× Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml (2ml) - 3 Month Bundle · plan Tirzepatide Maintenance: 30mg, 30mg, 30mg",270.0,each,True
+Orbit,Hormone Therapy,P,7-Keto DHEA 25mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,7-Keto DHEA 25mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,7-Keto DHEA 25mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,7-Keto DHEA 50mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,7-Keto DHEA 50mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,7-Keto DHEA 50mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Skin & Hair,P,Amplified Facial Cream: Estriol 0.3%/ GHK-Cu 0.5% / Hydroquinone 3%,55.2,each,False
+Orbit,Hormone Therapy,P,Anastrozole - 0.25mg - capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Anastrozole - 0.5mg - capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Anastrozole - 1mg - capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Anastrozole - 1mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Apomorphine 4mg Lozenge,4.14,per tablet,False
+Orbit,Wellness & Longevity,V,AQUABIOME+ (GHK-Cu) 0.03 30 grams,140.4,each,False
+Orbit,Hormone Therapy,P,Armour Thyroid 120mg,2.41,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 15mg,1.18,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 180mg,2.0,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 240mg,2.41,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 300mg,2.63,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 30mg,1.38,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 60mg,1.38,per tablet,False
+Orbit,Hormone Therapy,P,Armour Thyroid 90mg,2.14,per tablet,False
+Orbit,Wellness & Longevity,P,Ascorbic Acid (503B) - 500 mg/mL - 30 mL vial,75.9,each,False
+Orbit,Skin & Hair,P,BENZO20% LIDO10% TETRA10% CREAM - 60gm,58.31,each,False
+Orbit,Hormone Therapy,P,Bi-est 1mg 80/20 Cream 30gm,44.16,each,False
+Orbit,Hormone Therapy,P,Biest 0.25/Testosterone2.5 mg/gm Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Biest2.5/Progesterone 100/Testosterone 2.5mg/gm Cream (per 30gm),44.16,each,False
+Orbit,Hormone Therapy,P,Biest2.5/Progesterone 100/Testosterone 2.5mg/gm Cream (per 60gm),82.8,each,False
+Orbit,Recovery & Performance,G,BPC 157 10mg/mL (5ml),144.0,each,False
+Orbit,Recovery & Performance,G,BPC 157 5mg/mL (5ml),102.0,each,False
+Orbit,Recovery & Performance,S,BPC-157 3mg/1ml 5ml,84.0,each,False
+Orbit,Wellness & Longevity,V,BRILLIANCE STL (AZELAIC ACID/TRANEXAMIC w/NIACINAMIDE) 10/5% 30 grams,43.68,each,False
+Orbit,Wellness & Longevity,P,Cabergoline 0.5mg Tablet,10.36,per tablet,False
+Orbit,Wellness & Longevity,V,CALMING STL (AZELAIC ACID/IVERMECTIN/METRONIDAZOLE w/NIACINAMIDE) 5/1/1% 30 grams,43.68,each,False
+Orbit,Wellness & Longevity,V,CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg,35.28,each,False
+Orbit,Peptides,S,CJC-1295/Ipamorelin 1.5mg/2.5mg/1ml,78.0,each,False
+Orbit,Wellness & Longevity,V,CLARITY STL (AZELAIC ACID/CLINDAMYCIN PHOSPHATE/TRANEXAMIC ACID w/NIACINAMIDE) 5/1/5% 30 grams,39.0,each,False
+Orbit,Hormone Therapy,P,Clomiphene - 25mg - capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Clomiphene - 50mg - capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Danazol - 50mg - capsule,1.8,per tablet,False
+Orbit,Skin & Hair,P,DB ESTRIOL CREAM: 0.3% Estriol / 0.45% ALA / 0.5% Vitamin C w/ HA 0.5%,44.16,each,False
+Orbit,Skin & Hair,P,DB EYE CREAM: 1% Caffeine / 0.025% Tretinoin / 2.5% Glycolic Acid,44.16,each,False
+Orbit,Skin & Hair,P,DB HAIR RESTORE/GROWTH: Follicle Fix -> 10% Minoxidil / 0.1% Finasteride,44.16,each,False
+Orbit,Skin & Hair,P,DB NIGHT CREAM High: 0.3% Estriol / 0.1% Tret / 0.45% ALA / 0.5% Vit C / HA 0.5%,44.16,each,False
+Orbit,Skin & Hair,P,DB NIGHT CREAM Lite: 0.3% Estriol / 0.025% Tretin / 0.45% ALA / 0.5% Vit C w/ HA 0.5%,44.16,each,False
+Orbit,Skin & Hair,P,DB NIGHT CREAM: 0.3% Estriol / 0.05% Tret / 0.45% ALA / 0.5% Vit C / HA 0.5%,44.16,each,False
+Orbit,Skin & Hair,P,DB PEPTIDE DAY CREAM: 0.5% GHK-Cu/4% Niacinamide w/ 0.5% HA,69.0,each,False
+Orbit,Skin & Hair,P,DB PEPTIDE HAIR SERUM: 0.5% GHK-Cu,66.24,each,False
+Orbit,Hormone Therapy,P,DHEA 10mg/Pregnenolone 25mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 10mg/Pregnenolone 25mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 10mg/Pregnenolone 25mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,DHEA 150mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 150mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 150mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg/Pregnenolone 25mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg/Pregnenolone 25mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 25mg/Pregnenolone 25mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,DHEA 50mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 50mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 50mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Hormone Therapy,P,DHEA 75mg Capsules (per 30 capsule),44.16,each,False
+Orbit,Hormone Therapy,P,DHEA 75mg Capsules (per 60 capsule),82.8,each,False
+Orbit,Hormone Therapy,P,DHEA 75mg Capsules (per 90 capsule),110.4,each,False
+Orbit,Recovery & Performance,R,DMP- BPC 157 3mg/mL,82.8,each,False
+Orbit,Recovery & Performance,R,DMP- BPC-157/GHK-U/KPV/TB500 3mg/10mg/3mg/3mg/ml,112.8,each,False
+Orbit,Recovery & Performance,R,DMP- BPC-157/KPV/TB500 3mg/3mg/3mg/ml,112.8,each,False
+Orbit,Recovery & Performance,R,DMP- BPC-157/TB500 3mg/3mg/ml,112.8,each,False
+Orbit,Recovery & Performance,R,DMP- CJC/Ipamorelin 1.2mg/2mg/mL,112.8,each,False
+Orbit,Mental Health,R,DMP- DSIP 1mg/mL,82.8,each,False
+Orbit,Mental Health,R,DMP- DSIP/BPC/CJC 1mg/2mg/2mg/mL,112.8,each,False
+Orbit,Wellness & Longevity,R,DMP- Epithalon 2mg/mL,82.8,each,False
+Orbit,Wellness & Longevity,R,DMP- GHK-Cu 10mg/mL,82.8,each,False
+Orbit,Wellness & Longevity,R,DMP- GHK-Cu/Epithalon 10mg/2mg/ml,112.8,each,False
+Orbit,Wellness & Longevity,R,DMP- Glutathione 200mcg/ml,46.8,each,False
+Orbit,Recovery & Performance,R,DMP- Gonadorelin 1mg/mL,82.8,each,False
+Orbit,Recovery & Performance,R,DMP- IGF-LR3 200mcg/mL,112.8,each,False
+Orbit,Sexual Health,R,DMP- Kisspeptin 1mg/mL,82.8,each,False
+Orbit,Weight Loss,R,DMP- LIPO-B 50mg/50mg/25mg/1mg/mL,46.8,each,False
+Orbit,Recovery & Performance,R,DMP- LL-37 2mg/mL,82.8,each,False
+Orbit,Weight Loss,R,DMP- MOTS-C 2mg/mL,82.8,each,False
+Orbit,Wellness & Longevity,R,DMP- Pinealon/PE22-28/Selank 2mg/2mg/2mg/mL,112.8,each,False
+Orbit,Sexual Health,R,DMP- PT-141 2mg/mL,82.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (1mg,1mg,1mg)",88.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (1mg,1mg,2mg)",93.6,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (2mg,2mg,2mg)",100.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (2mg,4mg,4mg)",124.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (4mg,4mg,4mg)",129.6,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (4mg,4mg,6mg)",136.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (4mg,6mg,6mg)",148.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (6mg,10mg,10mg)",172.8,each,False
+Orbit,Weight Loss,R,"DMP- Sema 3 Month Injection (6mg,6mg,10mg)",172.8,each,False
+Orbit,Mental Health,R,DMP- Semax/Selank 1mg/1mg/mL,112.8,each,False
+Orbit,Recovery & Performance,R,DMP- Sermorelin 3mg/mL,76.8,each,False
+Orbit,Weight Loss,R,DMP- Tesamorelin 3mg/mL,82.8,each,False
+Orbit,Weight Loss,R,DMP- Tesamorelin/Ipamorelin 3mg/2mg/mL,112.8,each,False
+Orbit,Recovery & Performance,R,DMP- Thymosin A-1 5mg/mL,82.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (10mg,10mg,10mg)",388.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (10mg,10mg,15mg)",424.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (10mg,15mg,15mg)",448.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (10mg,15mg,20mg)",472.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (15mg,15mg,15mg)",484.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (15mg,15mg,20mg)",508.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (15mg,20mg,20mg)",532.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (15mg,20mg,25mg)",556.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (20mg,20mg,25mg)",580.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (20mg,25mg,25mg)",604.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (25mg,25mg,30mg)",652.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (25mg,30mg,30mg)",676.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (5mg,10mg,10mg)",340.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (5mg,5mg,10mg)",292.8,each,False
+Orbit,Weight Loss,R,"DMP- Tirz 3 Month Injection (5mg,5mg,5mg)",244.8,each,False
+Orbit,Wellness & Longevity,R,DMP-NAD+ - 1000mg Total - 28 Days Supply,88.8,each,False
+Orbit,Wellness & Longevity,R,DMP-NAD+ - 1500mg total - 3 month supply,112.8,each,False
+Orbit,Wellness & Longevity,R,DMP-NAD+ - 3000mg total - 3 Month Supply,196.8,each,False
+Orbit,Wellness & Longevity,R,DMP-NAD+ - 500mg Total - 28 Days Supply,40.8,each,False
+Orbit,Weight Loss,R,"DMP-Sema 2mg,4mg,6mg",172.8,each,False
+Orbit,Weight Loss,R,"DMP-Sema 4mg,6mg,10mg",214.8,each,False
+Orbit,Weight Loss,R,DMP-Sema 6mg x 3 vials,220.8,each,False
+Orbit,Weight Loss,R,DMP-Sema maintenance 10mg x 3 vials,256.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 1 mg/ B12 0.5mg /mL #1ml (1mg Vial),40.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 10 mg/ B12 0.5mg /mL #1ml (10mg Vial),88.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 2 mg/ B12 0.5mg /mL #1ml (2mg Vial),46.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 3 mth starter kit (1mg/2mg/4mg vials),88.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 4 mg/ B12 0.5mg /mL #1ml (4mg Vial),58.8,each,False
+Orbit,Weight Loss,R,DMP-Semaglutide 6 mg/ B12 0.5mg /mL #1ml (6mg Vial),76.8,each,False
+Orbit,Weight Loss,R,"DMP-Tirz 20mg,25mg,30mg",508.8,each,False
+Orbit,Weight Loss,R,DMP-Tirz maintenance 20mg x 3 vials,436.8,each,False
+Orbit,Weight Loss,R,DMP-Tirz maintenance 25mg x 3 vials,508.8,each,False
+Orbit,Weight Loss,R,DMP-Tirz maintenance 30mg x 3 vials,580.8,each,False
+Orbit,Weight Loss,R,"DMP-Tirz Starter 3 mth 5mg,10mg,15mg/ml",196.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 10 mg/ B12 0.5mg /ml #2ml (20mg Vial),112.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 15 mg/ B12 0.5mg /ml #2ml (30mg Vial),124.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 20 mg/ B12 0.5mg /ml #2ml (40mg Vial),148.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 25 mg/ B12 0.5mg /ml #2ml (50mg Vial),172.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 30 mg/ B12 0.5mg /ml #2ml (60mg Vial),196.8,each,False
+Orbit,Weight Loss,R,DMP-Tirzepatide 5 mg/ B12 0.5mg /ml #2ml (10mg Vial),88.8,each,False
+Orbit,Skin & Hair,P,Dr. Williams Hair Capsule (Minoxidil 5mg/Dutasteride 2.5mg) - 90 Count,136.62,each,False
+Orbit,Hormone Therapy,P,Enclomiphene - 12.5mg - Capsule,1.8,per tablet,False
+Orbit,Hormone Therapy,P,Enclomiphene - 25mg - tablet,1.8,per tablet,False
+Orbit,Hormone Therapy,P,Enclomiphene - 50mg - Capsule,3.14,per tablet,False
+Orbit,Hormone Therapy,P,Enclomiphene - 6.25mg - Capsule,1.8,per tablet,False
+Orbit,Hormone Therapy,P,Enclomiphene 12.5mg /Tadalafil 2.5mg Capsule,1.8,per tablet,False
+Orbit,Wellness & Longevity,V,ENCLOMIPHENE CITRATE FLEX-DOSE 25MG,46.8,each,False
+Orbit,Wellness & Longevity,V,ENCLOMIPHENE CITRATE FLEX-DOSE 50MG,54.72,each,False
+Orbit,Wellness & Longevity,V,ENLIGHTEN AM STL (CAFFEINE/GLUTATHIONE w/GREEN TEA EGCG/VITAMIN E ACETATE) 1/2% 15 grams,46.8,each,False
+Orbit,Wellness & Longevity,V,ENLIGHTEN PM STL (CAFFEINE/DEXPANTHENOL/TRETINOIN w/GREEN TEA EGCG) 1/1/0.01% 15 grams,46.8,each,False
+Orbit,Hormone Therapy,P,Estradiol 0.5mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estradiol 1-4mg Capsule (Please specify in Note the Strength),0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estradiol 1mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estradiol 1mg/mL HRT Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Estradiol 1mg/mL HRT Vaginal Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Estradiol 2mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estradiol 4mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estradiol 6mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Estriol 1mg/mL HRT Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Estriol 1mg/mL HRT Vaginal Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Exemestine 25mg,2.76,per tablet,False
+Orbit,Skin & Hair,P,Finasteride 1mg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,V,FLAWLESS STL (AZELAIC ACID/METFORMIN/PROGESTERONE/SPIRONOLACTONE) 1/5/1/5% 30 grams,46.8,each,False
+Orbit,Skin & Hair,G,GHK CU 50mg/mL (5ml),144.0,each,False
+Orbit,Peptides,P,GHK-Cu - 2mg/gm Cream 30gm,55.2,each,False
+Orbit,Skin & Hair,P,GHK-Cu - 5 mg/mL Solution - 30 mL,53.82,each,False
+Orbit,Skin & Hair,S,GHK-Cu 10mg/mL 10 mg/mL Inj Sol,84.0,each,False
+Orbit,Peptides,P,GHK-Cu 2mg Capsules,2.76,per tablet,False
+Orbit,Peptides,P,GHK-Cu 5mg Capsules,4.14,per tablet,False
+Orbit,Recovery & Performance,S,Glow - GHK-Cu / BPC-157 / TB-500 9mg/1.66mg/3.33mg/1ml,84.0,each,False
+Orbit,Weight Loss,P,GLP1 Face Cream: Estriol 0.3% Retinoic Acid 0.025% Ascorbic Acid 5% Hyaluronic Acid 0.2%,66.24,each,False
+Orbit,Wellness & Longevity,P,Glutathione (503B) - 200 mg/mL - 30 mL vial (IM or IV),109.02,each,False
+Orbit,Wellness & Longevity,V,GLUTATHIONE 200MG/ML 10ml Vial,46.8,each,False
+Orbit,Wellness & Longevity,V,GLUTATHIONE 200MG/ML 6 ml,28.08,each,False
+Orbit,Wellness & Longevity,P,Glutathione 200mg/ml Nasal Spray,103.5,each,False
+Orbit,Wellness & Longevity,V,GLUTATHIONE 250MG,70.2,each,False
+Orbit,Wellness & Longevity,P,Glutathione(503B) 200 mg/mL - 5mL (1000mg) (IM),109.02,each,False
+Orbit,Hormone Therapy,P,Gonadorelin Trituate 250mcg,1.8,per tablet,False
+Orbit,Hormone Therapy,P,Gonadorelin Trituate 500mcg,2.76,per tablet,False
+Orbit,Wellness & Longevity,V,HAIR FORCE ONE F (Zinc Sulfate/Ferrous Fumarate/Methylcobalamin w/Ascorbic Acid/Biotin/Niacinamide) 12.5mg/10mg/500mcg 60 each,46.8,each,False
+Orbit,Wellness & Longevity,V,Hair Revive (FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/BIOTIN/VITAMIN E) 0.01/5/0.01% 50 mL,117.0,each,False
+Orbit,Hormone Therapy,P,"HCG 10,000 units/10mL vial",303.6,each,False
+Orbit,Hormone Therapy,P,HGH (Zomacton) - 5 mg/5 mL - 5 mL vial,483.0,each,False
+Orbit,Skin & Hair,P,HQ 8% Cream- 30gm,40.37,each,False
+Orbit,Hormone Therapy,P,HRT Cream 30gm,40.37,each,False
+Orbit,Hormone Therapy,P,HRT Cream 60gm,67.27,each,False
+Orbit,Hormone Therapy,P,HRT Cream 90gm,88.8,each,False
+Orbit,Wellness & Longevity,P,Hydroxchloroquine 200mg Tablet,2.76,per tablet,False
+Orbit,Wellness & Longevity,P,Injection Kit - Injection/1 syringe/ container -,4.49,each,False
+Orbit,Wellness & Longevity,P,Ivermectin 18mg Capsule,3.46,per tablet,False
+Orbit,Wellness & Longevity,P,Ivermectin 60mg Capsule,5.52,per tablet,False
+Orbit,Wellness & Longevity,V,IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg,35.28,each,False
+Orbit,Mental Health,P,Ketamine 100mg Lozenges,2.76,per tablet,False
+Orbit,Mental Health,P,Ketamine 150mg /Oxytocin 50iu Nasal Spray - 30ml,80.74,each,False
+Orbit,Mental Health,P,Ketamine 150mg Lozenges,2.76,per tablet,False
+Orbit,Mental Health,P,Ketamine 150mg/Oxytocin 50iu Nasal Spray - 60ml,134.56,each,False
+Orbit,Mental Health,P,Ketamine 150mg/Oxytocin 50iu Nasal Spray - 90ml,161.46,each,False
+Orbit,Mental Health,P,Ketamine 200mg Lozenges,2.76,per tablet,False
+Orbit,Mental Health,P,Ketamine 200mg/mL Nasal Spray - 30mL,80.74,each,False
+Orbit,Mental Health,P,Ketamine 200mg/mL Nasal Spray - 60mL,134.56,each,False
+Orbit,Mental Health,P,Ketamine 200mg/mL Nasal Spray - 90mL,161.46,each,False
+Orbit,Wellness & Longevity,P,Ketamine 200mg/NAD 50mg/Oxytocin 50iu Nasal Spray - 30mL,110.4,each,False
+Orbit,Mental Health,P,Ketamine 50mg Lozenges,2.76,per tablet,False
+Orbit,Wellness & Longevity,P,L-Carnitine (503B) 500mg x 30mL Vial (IM or IV),75.9,each,False
+Orbit,Hormone Therapy,P,Levothyroxine 25mg,0.9,each,False
+Orbit,Hormone Therapy,P,Levothyroxine 50mg,0.9,each,False
+Orbit,Skin & Hair,P,LIDO23% TETRA7% PHENYL2% CREAM - 60gm,0.9,each,False
+Orbit,Skin & Hair,P,LIDO23% TETRA7% PRILO2.5% CREAM - 60gm,58.31,each,False
+Orbit,Hormone Therapy,P,Liothyronine 25mcg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,V,LIPO-MINO (PYRIDOXINE HCL/METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN/L-CARNITINE/THIAMINE HCL/RIBOFLAVIN) 2/12.4/25/25/1/125/50/5 MG/ML 10ML VIAL,54.6,each,False
+Orbit,Wellness & Longevity,V,Lock Lux (AZELAIC ACID/MINOXIDIL/TRIAMCINOLONE ACETONIDE) 1.5/10/0.1% 50 ml,62.4,each,False
+Orbit,Wellness & Longevity,V,LUMINANCE STL(AZELAIC ACID/HYDROCORTISONE/HYDROQUINONE/KOJIC ACID w/GREEN TEA EGCG/RESVERATROL) 5/2.5/4/4% 30 grams,46.8,each,False
+Orbit,Wellness & Longevity,V,MENS SCALP SOL S (AZELAIC ACID/LIOTHYRONINE/PROGESTERONE/TESTOSTERONE) 1MG/3MCG/2.5 MG/2.5MCG/ML 50 mL,62.4,each,False
+Orbit,Hormone Therapy,P,Metformin 100mg/gm Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Metformin 200mg/gm Cream,44.16,each,False
+Orbit,Weight Loss,P,Metformin 500mg Tablet,0.9,per tablet,False
+Orbit,Weight Loss,P,Metformin ER 1000mg Tablet,0.9,per tablet,False
+Orbit,Weight Loss,P,Metformin ER 500mg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,P,Methylcobalamin(503B) 5mg/mL - 10mL vial (IM or IV),57.96,each,False
+Orbit,Wellness & Longevity,P,Methylcobalamin(503B) 5mg/mL - 30mL vial (IM or IV),89.7,each,False
+Orbit,Peptides,P,Methylene Blue Capsule 10mg,1.52,each,False
+Orbit,Peptides,P,Methylene Blue Capsule 15mg,1.8,each,False
+Orbit,Peptides,P,Methylene Blue Capsule 25mg,1.8,each,False
+Orbit,Peptides,P,Methylene Blue Capsule 4mg,1.52,each,False
+Orbit,Peptides,P,Methylene Blue Capsule 50mg,2.76,each,False
+Orbit,Hormone Therapy,P,MH Testosterone 200mg/gm Cream (per 30gm),44.16,each,False
+Orbit,Hormone Therapy,P,MH Testosterone 200mg/gm Cream (per 60gm),82.8,each,False
+Orbit,Wellness & Longevity,V,MICC (METHIONINE/INOSITOL/CHOLINE CHLORIDE/CYANOCOBALAMIN) 25MG/50MG/50MG/330MCG/ML 10ML VIAL,54.6,each,False
+Orbit,Skin & Hair,P,Min/Fin/R.A./Betameth Solution - 5%/0.2%/0.01%/0.05% - 30 mL,53.82,each,False
+Orbit,Wellness & Longevity,P,Minocycline 100mg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,P,Minocycline 50mg Tablet,0.9,per tablet,False
+Orbit,Skin & Hair,P,MINOXIDIL(5%)/FINASTERIDE(0.3%)/RETINOIC ACID(0.0125%) TOPICAL SOLUTION,103.5,each,False
+Orbit,Skin & Hair,P,Minoxidil/Reinoic Acid - 7%/0.025% - 30 mL,53.82,each,False
+Orbit,Wellness & Longevity,P,Modafinil 100mg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,P,Modafinil 200mg Tablet,0.9,per tablet,False
+Orbit,Wellness & Longevity,G,Mots C 20mg/mL (5ml),132.0,each,False
+Orbit,Wellness & Longevity,S,Mots-C 2mg/mL,102.0,each,False
+Orbit,Peptides,P,NAD - Nasal Spray 300 mg/mL - 30ml,57.96,each,False
+Orbit,Peptides,P,NAD 400 mg - Patch,23.46,each,False
+Orbit,Peptides,P,NAD(503B) 1000 mg/10 mL (100mg/mL) - (IM or SQ or IV),88.8,each,False
+Orbit,Peptides,P,NAD(503B) 1000 mg/10 mL (100mg/mL) - (IM or SQ),88.8,each,False
+Orbit,Wellness & Longevity,P,NAD(503B) 100mg/mL - 10 mL Vial (1000mg) - (IM or SQ or IV),88.8,each,False
+Orbit,Peptides,P,NAD(503B) 200mg/mL - (2x5ml) 10 mL Vial (2000mg) - (IM or SQ or IV),178.5,each,False
+Orbit,Peptides,P,NAD(503B) 200mg/mL - 5 mL Vial (1000mg) - (IM or SQ or IV),88.8,each,False
+Orbit,Wellness & Longevity,V,NAD+ (Annovex) 200MG/ML (10ml) 10 ml,109.2,each,False
+Orbit,Wellness & Longevity,V,NAD+ 100MG/ML 6 ml,78.0,each,False
+Orbit,Wellness & Longevity,V,NAD+ 150MG/ML 6 ml,78.0,each,False
+Orbit,Wellness & Longevity,V,NAD+ 200 MG/ML (6ml) 6 ml,78.0,each,False
+Orbit,Wellness & Longevity,V,NAD+ 200mg,98.28,each,False
+Orbit,Wellness & Longevity,V,NAD+ 200MG/ML 6 ml,78.0,each,False
+Orbit,Wellness & Longevity,V,NAD+ 300MG/ML 6 ml,78.0,each,False
+Orbit,Wellness & Longevity,P,NAD+ Oral Troche 250mg/troche,2.76,per tablet,False
+Orbit,Wellness & Longevity,S,NAD+ Solution 100mg/ml (10ml),84.0,each,False
+Orbit,Wellness & Longevity,S,NAD+ Solution 100mg/ml (5ml),66.0,each,False
+Orbit,Wellness & Longevity,G,NAD+ Solution 200mg/1.0ml (5ml),72.0,each,False
+Orbit,Addiction,P,Naltrexone 3mg + Bupropion 75mg Capsule,0.97,per tablet,False
+Orbit,Addiction,P,Naltrexone Capsules,1.18,per tablet,False
+Orbit,Hormone Therapy,P,Next Health HRT Cream 45gm,53.82,each,False
+Orbit,Hormone Therapy,P,NP Thyroid 120mg,2.28,per tablet,False
+Orbit,Hormone Therapy,P,NP Thyroid 15mg,1.1,per tablet,False
+Orbit,Hormone Therapy,P,NP Thyroid 30mg,1.1,per tablet,False
+Orbit,Hormone Therapy,P,NP Thyroid 60mg,1.1,per tablet,False
+Orbit,Hormone Therapy,P,NP Thyroid 90mg,2.14,per tablet,False
+Orbit,Wellness & Longevity,V,Olympus (Bremelanotide/Oxytocin) 1MG/20IU 30 each,117.0,each,False
+Orbit,Wellness & Longevity,V,Olympus + (Bremelanotide/Oxytocin/Tadalafil) 1MG/20IU/5MG,117.0,each,False
+Orbit,Wellness & Longevity,V,Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each,163.8,each,False
+Orbit,Wellness & Longevity,V,Olympus Peak (Bremelanotide/Oxytocin/Tadalafil) 1MG/20IU/20MG,117.0,each,False
+Orbit,Wellness & Longevity,V,Olympus Peak Max (Bremelanotide/Oxytocin/Tadalafil) 2MG/40IU/20MG,117.0,each,False
+Orbit,Hormone Therapy,P,Omnitrope HGH 5.8mg vial (5.8mg/1.14ml),483.0,each,False
+Orbit,Weight Loss,P,Ondansetron 4mg Tablet,9.66,per pack,False
+Orbit,Hormone Therapy,P,Oxandrolone - 12.5mg - capsule,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 12.5mg - Troche,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 25mg - capsule,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 25mg - Troche,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 50mg - capsule,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 50mg - Troche,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone - 5mg - capsule,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone 10mg Capsule,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone 10mg Troche,2.76,per tablet,False
+Orbit,Hormone Therapy,P,Oxandrolone 5mg Troche,2.76,per tablet,False
+Orbit,Sexual Health,P,Oxytocin - 250 unit - Triturate,2.76,per tablet,False
+Orbit,Sexual Health,P,Oxytocin - 500 unit - Triturate,2.76,per tablet,False
+Orbit,Sexual Health,P,OXYTOCIN 100 IU/ nasal spray - 6mL,89.7,each,False
+Orbit,Sexual Health,P,OXYTOCIN 250 IU/ nasal spray - 6mL,89.7,each,False
+Orbit,Sexual Health,P,OXYTOCIN 500 IU/ nasal spray - 6mL,89.7,each,False
+Orbit,Mental Health,P,Oxytocin 50iu Nasal Spray - 30ml,80.74,each,False
+Orbit,Sexual Health,P,Oxytocin Nasal Spray 100IU/0.1mL - 10mL,107.64,each,False
+Orbit,Weight Loss,P,Phentermine - 37.5 mg - Tablet,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Progesterone 1-90mg Capsule,0.9,per tablet,False
+Orbit,Wellness & Longevity,V,PROGESTERONE 100MG capsule e4m,35.28,each,False
+Orbit,Wellness & Longevity,V,PROGESTERONE 100MG IR 30 each,35.28,each,False
+Orbit,Hormone Therapy,P,Progesterone 150mg Cap,1.52,per tablet,False
+Orbit,Wellness & Longevity,V,PROGESTERONE 200 MG IR 30 each,46.8,each,False
+Orbit,Wellness & Longevity,V,PROGESTERONE 200MG,39.96,each,False
+Orbit,Hormone Therapy,P,Progesterone 200mg Troche,69.0,per pack,False
+Orbit,Hormone Therapy,P,Progesterone 50mg Capsule,0.9,per tablet,False
+Orbit,Hormone Therapy,P,Progesterone Cream 30gm,44.16,each,False
+Orbit,Hormone Therapy,P,Progesterone Cream 60gm,82.8,each,False
+Orbit,Hormone Therapy,P,Progesterone Cream 90gm,110.4,each,False
+Orbit,Peptides,S,PT-141 10mg/1ml,96.0,each,False
+Orbit,Wellness & Longevity,V,RADIANCE STL (AZELAIC ACID/CLINDAMYIN PHOSPHATE/DEXPANTHENOL/TRANEXAMIC ACID/TRETINOIN w/NIACINAMIDE) 5/1/1/5/0.01% 30 grams,39.0,each,False
+Orbit,Wellness & Longevity,V,RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml,62.4,each,False
+Orbit,Sexual Health,P,Scream Cream - Arg60mg Pento50mg Sild10mg Test1mg/gm - 30 gm,47.09,each,False
+Orbit,Weight Loss,P,Semaglutide 10mg ODT Tablet,223.56,per pack,False
+Orbit,Weight Loss,G,Semaglutide 10mg/mL (5ml),216.0,each,False
+Orbit,Weight Loss,P,Semaglutide 1mg ODT Tablet,89.7,per pack,False
+Orbit,Weight Loss,P,Semaglutide 1mg/mL Suspension - 15mL,54.0,each,False
+Orbit,Weight Loss,P,Semaglutide 1mg/mL Suspension - 30mL,90.0,each,False
+Orbit,Weight Loss,P,Semaglutide 1mg/mL Suspension - 60mL,144.0,each,False
+Orbit,Weight Loss,G,Semaglutide 2.5mg/mL (.5ml),36.0,each,False
+Orbit,Weight Loss,G,Semaglutide 2.5mg/mL (1ml),38.4,each,False
+Orbit,Weight Loss,G,Semaglutide 2.5mg/mL (2ml),43.2,each,False
+Orbit,Weight Loss,G,Semaglutide 2.5mg/mL (3ml),50.4,each,False
+Orbit,Weight Loss,G,Semaglutide 2.5mg/mL (4ml),62.4,each,False
+Orbit,Weight Loss,P,Semaglutide 2mg ODT Tablet,113.16,per pack,False
+Orbit,Weight Loss,G,Semaglutide 5mg/mL (5ml),150.0,each,False
+Orbit,Weight Loss,P,Semaglutide 6mg ODT Tablet,179.4,each,False
+Orbit,Weight Loss,P,Semaglutide Lozenge - 1 mg - 30 Lozenge,179.4,per pack,False
+Orbit,Weight Loss,P,Semaglutide Lozenge - 250 mcg - 30 Lozenge,134.56,per pack,False
+Orbit,Weight Loss,P,Semaglutide Lozenge - 500mcg - 30 Lozenge,156.97,per pack,False
+Orbit,Weight Loss,S,Semaglutide/Cyanocobalamin 0.25mg/0.5mg/0.5ml,37.2,each,False
+Orbit,Weight Loss,S,Semaglutide/cyanocobalamin 0.5mg/0.5mg/0.5ml,38.4,each,False
+Orbit,Weight Loss,S,Semaglutide/cyanocobalamin 1.7mg/1mg/0.5ml,45.6,each,False
+Orbit,Weight Loss,S,Semaglutide/Cyanocobalamin 1mg/1mg/0.5ml,40.8,each,False
+Orbit,Weight Loss,S,Semaglutide/Cyanocobalamin 2.5mg/1mg/0.5ml,62.4,each,False
+Orbit,Weight Loss,S,Semaglutide/Cyanocobalamin 2mg/1mg/0.5ml 2ml,50.4,each,False
+Orbit,Weight Loss,S,Semaglutide/cyanocobalamin 5mg/1mg/ml (3ml),92.4,each,False
+Orbit,Weight Loss,S,Semaglutide/Cyanocobalamin 5mg/1mg/ml (5ml),150.0,each,False
+Orbit,Wellness & Longevity,V,SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 0.5ml Vial (4 units weekly),85.8,each,False
+Orbit,Wellness & Longevity,V,SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 0.5ml Vial (8 units weekly),85.8,each,False
+Orbit,Wellness & Longevity,V,SEMAGLUTIDE/GLYCINE/B12 5/5/1 MG/ML 1ML VIAL,109.2,each,False
+Orbit,Wellness & Longevity,V,SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 2ml Vial (30 units weekly),140.4,each,False
+Orbit,Wellness & Longevity,V,SEMAGLUTIDE/GLYCINE/B12 5/5/1 mg/ml 2ml Vial (44 units weekly),140.4,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL,34.8,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 0.5mg/0.5mg/0.5mL,38.4,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 1.7mg/1mg/0.5mL,45.6,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 1mg/1mg/0.5mL,40.8,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (2ml),62.4,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 2.5mg/1mg/0.5ml (5ml),150.0,each,False
+Orbit,Weight Loss,S,Semaglutide/Pyridoxine 2mg/1mg/0.5mL,50.4,each,False
+Orbit,Hormone Therapy,P,Sermorelin - 1 mg Troches #30,115.72,each,False
+Orbit,Hormone Therapy,P,Sermorelin - 300mcg Troches #30,1.8,each,False
+Orbit,Hormone Therapy,P,Sermorelin - 500mcg Troches #30,1.86,each,False
+Orbit,Hormone Therapy,P,Sermorelin - 700mcg Troches #30,2.76,each,False
+Orbit,Hormone Therapy,P,Sermorelin - 800mcg Troches #30,2.76,each,False
+Orbit,Wellness & Longevity,V,SERMORELIN 1 MG/ML 9ML VIAL,109.2,each,False
+Orbit,Wellness & Longevity,V,SERMORELIN 1000 MCG/ML 30 mL,140.4,each,False
+Orbit,Wellness & Longevity,V,SERMORELIN 1MG/ML 3ML VIAL,46.8,each,False
+Orbit,Peptides,G,Sermorelin 4mg/mL (5ml),90.0,each,False
+Orbit,Peptides,S,Sermorelin Acetate 1mg/ml,90.0,each,False
+Orbit,Wellness & Longevity,V,Sermorelin Troches 600 mcg 30 each,88.92,each,False
+Orbit,Wellness & Longevity,P,Sermorelin(503B) - 0.9mg/mL x 10mL vial - (IM or SQ),88.8,each,False
+Orbit,Peptides,P,Sermorelin(503B) - 9mg vial (0.9mg/ml x 10ml vial) - (IM or SQ),88.8,each,False
+Orbit,Sexual Health,P,Sildenafil - 100mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Sildenafil - 175mg - Troche,4.14,per tablet,False
+Orbit,Sexual Health,P,Sildenafil - 25mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Sildenafil - 50mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Sildenafil 110mg/Tadalafil 20mg Oral Dissolvable Troche,2.41,per tablet,False
+Orbit,Sexual Health,P,Sildenafil 110mg/Tadalafil 20mg/Apomorphine 2mg Oral Dissolvable Tablet,2.76,per tablet,False
+Orbit,Sexual Health,P,Sildenafil 50mg/Tadalafil 10mg Oral Dissolvable Troche,2.41,per tablet,False
+Orbit,Sexual Health,P,Sildenafil/Oxytocin/Apomorphine - 175 mg/40 iu/2 mg - Troche,5.17,per tablet,False
+Orbit,Wellness & Longevity,P,Sirolimus (Rapamycin) 6mg Capsules,4.14,per tablet,False
+Orbit,Hormone Therapy,P,Spironolactone 100mg Tablet,0.83,per tablet,False
+Orbit,Hormone Therapy,P,Spironolactone 50mg Tablet,0.83,per tablet,False
+Orbit,Skin & Hair,P,Sprionolactone 5% Cream - 60gm,82.8,each,False
+Orbit,Hormone Therapy,P,Stanozolol 10.0mg capsules,2.0,per tablet,False
+Orbit,Hormone Therapy,P,Stanozolol 12.5mg capsules,2.0,per tablet,False
+Orbit,Hormone Therapy,P,Stanozolol 25mg capsules,2.0,per tablet,False
+Orbit,Hormone Therapy,P,Stanozolol 50mg capsules,2.0,per tablet,False
+Orbit,Wellness & Longevity,V,STELLA+ (GHK-Cu/ESTRIOL/TRETINOIN w/NIACINAMIDE) 3/0.3/0.01% 30 grams,151.32,each,False
+Orbit,Hormone Therapy,P,T4/T3 38mcg/9mcg,0.83,each,False
+Orbit,Hormone Therapy,P,T4/T3 57mcg/13.5mcg Capsule,0.83,per tablet,False
+Orbit,Hormone Therapy,P,T4/T3 76mcg/18mcg Capsule,0.83,per tablet,False
+Orbit,Sexual Health,P,Tadalafil - 10mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Tadalafil - 2.5mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Tadalafil - 20mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Tadalafil - 5mg - Tablet,0.9,per tablet,False
+Orbit,Sexual Health,P,Tadalafil - 75 mg - Troche,3.11,per tablet,False
+Orbit,Sexual Health,P,TADALAFIL 10mg/Sildenafil 20mg/ Oxytocin 250 unit tab triturate,5.17,per tablet,False
+Orbit,Sexual Health,P,TADALAFIL 20 mg/Sildenafil 50mg/ Oxytocin 500 unit tab triturate,5.17,per tablet,False
+Orbit,Wellness & Longevity,V,TADALAFIL 20MG,58.68,each,False
+Orbit,Sexual Health,P,Tadalafil 20mg Troche,1.8,per tablet,False
+Orbit,Wellness & Longevity,V,TADALAFIL 5MG,39.96,each,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin - 5 mg/ 40 iu/ - Tablet,2.76,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin - 5 mg/40 iu/ - Troche,2.76,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin - 75 mg/ 40 iu/ - Tablet,4.14,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin - 75 mg/40 iu/ - Troche,4.14,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin/Apomorphine - 5 mg/40 iu/2 mg - Troche,4.49,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/Oxytocin/Apomorphine - 75 mg/40 iu/2 mg - Troche,5.17,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/PT-141/Oxytocin - 10 mg/2 mg/ 250 unit - Triturate,5.17,per tablet,False
+Orbit,Sexual Health,P,Tadalafil/PT-141/Oxytocin - 20 mg/2 mg/500 unit - Triturate,5.17,per tablet,False
+Orbit,Wellness & Longevity,P,Tamoxifen 10mg Tabs,0.83,per tablet,False
+Orbit,Wellness & Longevity,P,Tamoxifen 20mg Tabs,1.03,per tablet,False
+Orbit,Recovery & Performance,S,TB-500 10mg/3ml,78.0,each,False
+Orbit,Recovery & Performance,G,TB500 10mg/mL (5ml),210.0,each,False
+Orbit,Recovery & Performance,G,TB500 5mg/mL (5ml),180.0,each,False
+Orbit,Wellness & Longevity,P,Telmisartan 40mg Tab,0.9,per tablet,False
+Orbit,Wellness & Longevity,P,Telmisartan 80mg Tab,0.9,per tablet,False
+Orbit,Peptides,P,Tesamorelin 2.5mg/10mL Nasal Spray,69.0,each,False
+Orbit,Peptides,S,Tesamorelin 2mg/ml,108.0,each,False
+Orbit,Peptides,G,Tesamorelin 5mg/ml (5ml),108.0,each,False
+Orbit,Hormone Therapy,P,Testosterone 2.5MG/GM CREAM,44.16,each,False
+Orbit,Hormone Therapy,P,Testosterone 200mg/gm Cream,44.16,each,False
+Orbit,Hormone Therapy,P,Testosterone Capsules 30,1.52,each,False
+Orbit,Hormone Therapy,P,Testosterone Capsules 90,1.52,each,False
+Orbit,Hormone Therapy,P,Testosterone Cream 30gm,44.16,each,False
+Orbit,Hormone Therapy,P,Testosterone Cream 60gm,82.8,each,False
+Orbit,Hormone Therapy,P,Testosterone Cream 90gm,110.4,each,False
+Orbit,Hormone Therapy,P,Testosterone Cypionate - 200 mg/mL - 1 mL vial,17.94,each,False
+Orbit,Hormone Therapy,P,Testosterone Cypionate - 200 mg/mL - 10 mL vial,48.3,each,False
+Orbit,Hormone Therapy,P,Testosterone Cypionate - 200 mg/mL - 5 mL vial,27.6,each,False
+Orbit,Hormone Therapy,P,Testosterone Vaginal Cream,44.16,each,False
+Orbit,Weight Loss,P,Tirzepatide 10mg ODT Tablet,313.26,per pack,False
+Orbit,Weight Loss,G,Tirzepatide 10mg/mL (1ml),54.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 10mg/mL (2ml),72.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 10mg/mL (3ml),90.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 10mg/mL (5ml),126.0,each,False
+Orbit,Weight Loss,P,Tirzepatide 12mg ODT Tablet,313.26,per pack,False
+Orbit,Weight Loss,G,Tirzepatide 15mg/mL (1ml),60.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 15mg/mL (2ml),90.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 15mg/mL (3ml),114.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 15mg/mL (4ml),150.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 15mg/mL (5ml),156.0,each,False
+Orbit,Weight Loss,P,Tirzepatide 20mg ODT Tablet,313.26,per pack,False
+Orbit,Weight Loss,G,Tirzepatide 20mg/mL (1ml),72.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 20mg/mL (3ml),150.0,each,False
+Orbit,Weight Loss,G,Tirzepatide 20mg/mL (5ml),240.0,each,False
+Orbit,Weight Loss,P,Tirzepatide 2mg/mL Suspension - 15mL,86.4,each,False
+Orbit,Weight Loss,P,Tirzepatide 2mg/mL Suspension - 30mL,138.0,each,False
+Orbit,Weight Loss,P,Tirzepatide 3mg/mL Suspension - 30mL,210.0,each,False
+Orbit,Weight Loss,P,Tirzepatide 4mg ODT Tablet,135.24,per pack,False
+Orbit,Weight Loss,P,Tirzepatide 8mg ODT Tablet,223.56,per pack,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 10mg/1mg/0.5ml,108.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 12.5mg/1mg/0.5ml,126.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 15mg/1mg/0.5ml (2ml),150.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 15mg/1mg/0.5ml (5ml),372.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 2.5mg/1mg/0.5ml,54.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 5mg/1mg/0.5ml,72.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Cyanocobalamin 7.5mg/1mg/0.5ml,90.0,each,False
+Orbit,Weight Loss,G,Tirzepatide/Glycine 20mg/5mg/mL (5ml),252.0,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 1ml Vial,78.0,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 2ml Vial,109.2,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (120 units weekly),210.6,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (140 units weekly),210.6,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 3ml Vial (70 units weekly),140.4,each,False
+Orbit,Wellness & Longevity,V,TIRZEPATIDE/GLYCINE/B12 10mg/5mg/500mcg/ml 4ml Vial,171.6,each,False
+Orbit,Weight Loss,G,Tirzepatide/NAD+ 20mg/200mg/mL (5ml),252.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 10mg/1mg/0.5ml,108.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 12.5mg/1mg/0.5ml,126.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (2ml),150.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 15mg/1mg/0.5ml (5ml),372.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 2.5mg/1mg/0.5ml,54.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 5mg/1mg/0.5ml,72.0,each,False
+Orbit,Weight Loss,S,Tirzepatide/Pyridoxine 7.5mg/1mg/0.5ml,90.0,each,False
+Orbit,Weight Loss,P,Topiramate - 50 mg - Tablet,0.48,per pack,False
+Orbit,Wellness & Longevity,V,UNBLEMISHED STL(AZELAIC ACID/CLINDAMYCIN PHOSPHATE/SPIRONOLACTONE) 4/1/5% 30 grams,46.8,each,False
+Orbit,Wellness & Longevity,V,VAST (Apomorphine HCl/Tadalafil/Vardenafil) 3/20/15MG,128.88,each,False
+Orbit,Wellness & Longevity,V,VITALITY PLUS STL (ESTRIOL/FINASTERIDE/TRETINOIN w/NIACINAMIDE) 0.3/0.25/0.01% 30 grams,39.0,each,False
+Orbit,Wellness & Longevity,V,VITALITY STL (ESTRIOL/TRETINOIN w/NIACINAMIDE) 0.3/0.01% 30 grams,39.0,each,False
+Orbit,Wellness & Longevity,V,Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG,42.12,each,False
+Orbit,Recovery & Performance,S,Wolverine (BPC-157/TB-500) 1.66mg/3.33mg/1ml,78.0,each,False
+Orbit,Wellness & Longevity,V,WOMENS SCALP SOL S (AZELAIC ACID/ESTRADIOL/LIOTHYRONINE/PROGESTERONE) mL 50 mL,62.4,each,False
+Orbit,Wellness & Longevity,P,Zinc Sulfate (503B) - 10 mg/mL - 10 mL vial (IV),67.62,each,False
