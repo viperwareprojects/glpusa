@@ -62,7 +62,7 @@ function intake() {
 <section class="section section--tight">
   <div class="wrap">
     <form class="intake" data-intake novalidate>
-      <p class="eyebrow center">Intake · about a minute</p>
+      <p class="eyebrow center">Intake · 60 seconds</p>
       <div class="intake__prog mt-16">${steps.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('')}</div>
       ${steps.map((s, i) => `<div class="intake__step ${i === 0 ? 'is-on' : ''}" data-step="${i}">
         <p class="eyebrow">Step ${i + 1} of ${steps.length}</p>
@@ -75,7 +75,7 @@ function intake() {
     </form>
   </div>
 </section>`;
-  return H.layout({ title: 'Start your intake', description: 'A one-minute intake reviewed by a licensed provider within 24 hours. No charge until approved.', path: '/intake', body, noindex: true });
+  return H.layout({ title: 'Start your intake', description: 'A 60-second intake reviewed by a licensed provider within 24 hours. No charge until approved.', path: '/intake', body, noindex: true });
 }
 
 function thanks() {

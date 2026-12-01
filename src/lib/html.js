@@ -130,7 +130,7 @@ function categoryAccordion() {
 
 function steps() {
   const S = [
-    ['Answer the intake', 'About three minutes on your goals, history and medications. No appointment.', '3 min'],
+    ['Answer the intake', 'Sixty seconds on where you live, your numbers and your history. No appointment.', '60 sec'],
     ['A licensed provider reviews it', 'A provider licensed in your state reads your intake and messages you if they have questions.', 'Within 24 hours'],
     ['Approved? Then you are charged', 'Not before. If treatment is not right for you, you pay nothing.', 'No charge until approved'],
     ['It ships free', 'Manufacturer-sealed, from a licensed US pharmacy, in a plain box. Pens and vials cold-packed.', '3–5 business days'],
@@ -195,7 +195,7 @@ function trustStrip() {
   return `<div class="trust">${T.map(([ic, h, p]) => `<div class="trust__item"><div class="ico">${ic}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
 }
 
-function ctaBand({ headline = 'Start today. Pay only if a provider approves you.', sub = 'Three minutes of questions. A licensed provider reviews within 24 hours. No charge until you are approved.' } = {}) {
+function ctaBand({ headline = 'Start today. Pay only if a provider approves you.', sub = 'Sixty seconds of questions. A licensed provider reviews within 24 hours. No charge until you are approved.' } = {}) {
   return `<div class="cta-band">
   <div><h2 class="h2">${headline}</h2><p class="lead mt-16" style="color:rgba(246,244,238,.75)">${sub}</p></div>
   <div class="cta-band__right">

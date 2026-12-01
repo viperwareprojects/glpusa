@@ -43,7 +43,7 @@ module.exports = function product(p) {
         <a class="btn btn--primary btn--lg" data-intake-link href="/intake?sku=${p.sku}&strength=auto"><span data-out="cta">Start intake, ${money(starter.price)}/mo</span> ${I.arrow}</a>
         <button class="btn btn--secondary btn--lg" data-add-cart>Add to cart</button>
       </div>
-      <p class="buybox__note">${I.checkCircle}<span>Three-minute intake. A licensed provider in your state reviews within 24 hours. You pay nothing if treatment is not right for you.</span></p>
+      <p class="buybox__note">${I.checkCircle}<span>60-second intake. A licensed provider in your state reviews within 24 hours. You pay nothing if treatment is not right for you.</span></p>
       <ul class="buybox__bullets">${p.bullets.map((b) => `<li>${I.check}<span>${b}</span></li>`).join('')}</ul>
       ${sameCompound.length ? `<p class="tiny mt-16">Same molecule, other forms: ${sameCompound.map((x) => `<a class="link" href="/products/${x.sku}">${x.name}</a>`).join(' · ')}.</p>` : ''}
     </div>
