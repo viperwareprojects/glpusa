@@ -1,0 +1,87 @@
+vendor,section,category,protocol,medication,form,strength,dosing,supply,growth,enterprise,enterprise_t1,enterprise_t1_vs_growth_pct
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 1 / Microdose,Semaglutide + Glycine,Injectable,1 / 1 mg/mL,Up to 0.25 mg weekly,1 vial,55,53,39,29.1
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 2,Semaglutide + Glycine,Injectable,2.5 / 5 mg/mL,Up to 0.5 mg weekly,1 vial,60,58,52,13.3
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 3,Semaglutide + Glycine,Injectable,2.5 / 5 mg/mL,Up to 1 mg weekly,1 vial,64,61,57,10.9
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 4,Semaglutide + Glycine,Injectable,2.5 / 5 mg/mL,Up to 1.7 mg weekly,1 vial,76,72,62,18.4
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 5,Semaglutide + Glycine,Injectable,2.5 / 5 mg/mL,Up to 2.4 mg weekly,1 vial,84,80,67,20.2
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 1 / Microdose,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 2.5 mg weekly,1 vial,92,72,52,43.5
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 2,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 5 mg weekly,1 vial,119,77,57,52.1
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 3,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 7.5 mg weekly,1 vial,158,97,67,57.6
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 4,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 10 mg weekly,1 vial,186,117,72,61.3
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 5,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 12.5 mg weekly,1 vial,208,157,92,55.8
+Rimo Health,GLP-1 Injectables,Weight Loss,Step 6,Tirzepatide + Glycine,Injectable,10 / 5 mg/mL,Up to 15 mg weekly,1 vial,226,157,92,59.3
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 1 / Microdose,Semaglutide 4 mg / Pyridoxine 10 mg,Tablet – RDT,4 mg,4 mg daily,28 tablets,84.52,80,70,17.2
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 2,Semaglutide 6 mg / Pyridoxine 10 mg,Tablet – RDT,6 mg,6 mg daily,28 tablets,97.4,84,78,19.9
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 3 (Maintain),Semaglutide 12 mg / Pyridoxine 10 mg,Tablet – RDT,12 mg,12 mg daily,28 tablets,136.23,110,98,28.1
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 4 Extreme,Semaglutide 24 mg / Pyridoxine 10 mg,Tablet – RDT,24 mg,24 mg daily,28 tablets,218,170,150,31.2
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Low Dose · Step 1 / Microdose,Tirzepatide,Tablet – RDT,3 mg,3 mg daily,28 tablets,132.96,89,74,44.3
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 2,Tirzepatide,Tablet – RDT,4 mg,4 mg daily,28 tablets,142.2,95,78,45.1
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 3,Tirzepatide,Tablet – RDT,5 mg,5 mg daily,28 tablets,151.72,111,82,46.0
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,Step 4,Tirzepatide,Tablet – RDT,6 mg,6 mg daily,28 tablets,165,120,85,48.5
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,High Dose · Step 5,Tirzepatide,Tablet – RDT,10 mg,10 mg daily,28 tablets,200,150,102,49.0
+Rimo Health,GLP-1 Orals · Rapid-Dissolve Tablets,Weight Loss,High Dose · Step 6,Tirzepatide,Tablet – RDT,20 mg,20 mg daily,28 tablets,215,170,152,29.3
+Rimo Health,Peptide Therapy (New),Peptide Therapy,BPC-157,BPC-157,Injectable,3mg/1ml,Daily,Vial,75,73,69,8.0
+Rimo Health,Peptide Therapy (New),Peptide Therapy,MOTS-C,MOTS-C,Injectable,2mg/1ml,Daily,Vial,75,73,69,8.0
+Rimo Health,Peptide Therapy (New),Peptide Therapy,TB-500,TB-500,Injectable,10mg/3ml,Daily,Vial,75,73,69,8.0
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Anti-Aging Injection,Sermorelin High Dose,Injectable,9 mg,,9 mL,90,75,65,27.8
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Anti-Aging Injection,Glutathione,Injectable,"2,000 mg",,30,80,75,65,18.8
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Anti-Aging Injection,NAD+ 100 mg/mL,Injectable,"1,000 mg",,30,95,85,65,31.6
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Anti-Aging,NAD+ 200 mg (Nasal Spray),Nasal Spray,200 mg,,30,105,100,95,9.5
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Anti-Aging Injection,MIC B12,Injectable,10ml,,30,60,60,50,16.7
+Rimo Health,Peptide Therapy (New),Peptide Therapy,Clear Skin Cream,GHK-CU Face Cream,Topical Cream,30 g,Topical,1 Jar,120,100,70,41.7
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 50 mg (generic Viagra),ODT,50 mg,PRN,6 tablets,13.4,13.4,13.4,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 50 mg (generic Viagra),ODT,50 mg,PRN,12 tablets,14.3,14.3,14.3,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 50 mg (generic Viagra),ODT,50 mg,PRN,18 tablets,15.2,15.2,15.2,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 100 mg (generic Viagra),ODT,100 mg,PRN,6 tablets,13.58,13.58,13.58,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 100 mg (generic Viagra),ODT,100 mg,PRN,12 tablets,14.66,14.66,14.66,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Sildenafil 100 mg (generic Viagra),ODT,100 mg,PRN,18 tablets,15.74,15.74,15.74,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Tadalafil 20 mg (generic Cialis),ODT,20 mg,PRN,6 tablets,13.28,13.28,13.28,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Tadalafil 20 mg (generic Cialis),ODT,20 mg,PRN,12 tablets,14.06,14.06,14.06,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Generic,Tadalafil 20 mg (generic Cialis),ODT,20 mg,PRN,18 tablets,14.84,14.84,14.84,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive,Tadalafil 20 mg / Pycnogenol 25 mg,ODT,45 mg,PRN,6 tablets,22.02,22.02,22.02,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive,Tadalafil 20 mg / Pycnogenol 25 mg,ODT,45 mg,PRN,12 tablets,29.04,29.04,29.04,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive,Tadalafil 20 mg / Pycnogenol 25 mg,ODT,45 mg,PRN,18 tablets,36.06,36.06,36.06,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive,Sildenafil 80 mg / Pycnogenol 50 mg,ODT,130 mg,PRN,6 tablets,21,21,21,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive,Sildenafil 80 mg / Pycnogenol 50 mg,ODT,130 mg,PRN,12 tablets,27,27,27,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive,Sildenafil 80 mg / Pycnogenol 50 mg,ODT,130 mg,PRN,18 tablets,33,33,33,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive Plus,Tadalafil 20 mg / Bremelanotide 5 mg / Pycnogenol 25 mg,ODT,50 mg,PRN,6 tablets,36,36,36,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive Plus,Tadalafil 20 mg / Bremelanotide 5 mg / Pycnogenol 25 mg,ODT,50 mg,PRN,12 tablets,57,57,57,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Overdrive Plus,Tadalafil 20 mg / Bremelanotide 5 mg / Pycnogenol 25 mg,ODT,50 mg,PRN,18 tablets,78,78,78,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive Plus,Sildenafil 80 mg / Bremelanotide 10 mg / Pycnogenol 50 mg,ODT,140 mg,PRN,6 tablets,54,54,54,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive Plus,Sildenafil 80 mg / Bremelanotide 10 mg / Pycnogenol 50 mg,ODT,140 mg,PRN,12 tablets,93,93,93,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Drive Plus,Sildenafil 80 mg / Bremelanotide 10 mg / Pycnogenol 50 mg,ODT,140 mg,PRN,18 tablets,132,132,132,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Mach 1,Tadalafil 20 mg / Sildenafil 70 mg,ODT,90 mg,PRN,6 tablets,40.98,40.98,40.98,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Mach 1,Tadalafil 20 mg / Sildenafil 70 mg,ODT,90 mg,PRN,12 tablets,66.96,66.96,66.96,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Mach 1,Tadalafil 20 mg / Sildenafil 70 mg,ODT,90 mg,PRN,18 tablets,92.94,92.94,92.94,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Ignite4,Tadalafil 20 mg / Sildenafil 70 mg / Apomorphine 4 mg,ODT,94 mg,PRN,6 tablets,56,56,56,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Ignite4,Tadalafil 20 mg / Sildenafil 70 mg / Apomorphine 4 mg,ODT,94 mg,PRN,12 tablets,92,92,92,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Ignite4,Tadalafil 20 mg / Sildenafil 70 mg / Apomorphine 4 mg,ODT,94 mg,PRN,18 tablets,128,128,128,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Cruise Control,Tadalafil 5 mg / NMN 50 mg,ODT,55 mg,Daily,30 tablets,54.9,54.9,54.9,0.0
+Rimo Health,Men's Sexual Health · ODT,Sexual Health – Male,Epic Chew,Tadalafil 5 mg / Vardenafil 5 mg / Vit D3 200 IU / Vit K2 1 mg,Gum,~11 mg + vitamins,Daily,30 pieces,30,30,30,0.0
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Quatro,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,5-pack,37,37,35,5.4
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Quatro,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,10-pack,48,48,46,4.2
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Quatro,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,15-pack,59,59,57,3.4
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Quatro,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,20-pack,72,72,70,2.8
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,QuatroMAX,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,5-pack,43,43,41,4.7
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,QuatroMAX,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,10-pack,54,54,52,3.7
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,QuatroMAX,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,15-pack,65,65,63,3.1
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,QuatroMAX,Apomorphine / Sildenafil / Tadalafil / Vardenafil,Oral Solution,2 mL,PRN,20-pack,78,78,76,2.6
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShot,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,5-pack,37,37,35,5.4
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShot,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,10-pack,48,48,46,4.2
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShot,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,15-pack,59,59,57,3.4
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShot,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,20-pack,72,72,70,2.8
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShotMAX,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,5-pack,43,43,41,4.7
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShotMAX,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,10-pack,54,54,52,3.7
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShotMAX,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,15-pack,65,65,63,3.1
+Rimo Health,Men's Sexual Health · Specialty Oral Solutions,Sexual Health – Male,Forte/TriShotMAX,Apomorphine / Sildenafil / Tadalafil,Oral Solution,2 mL,PRN,20-pack,78,78,78,0.0
+Rimo Health,Hair Care,Hair Care - Men,Beard Growth Combo,Bimatoprost / Minoxidil / Tretinoin with Argan Oil (Beard),Solution,0.03/7/0.0125%,Daily,30ml,47,47,46,2.1
+Rimo Health,Hair Care,Hair Care - Men,7 In One Super Combo,Ascorbic Acid / Biotin / Dutasteride / Folic Acid / Minoxidil / Vitamin D3 / Zinc,Capsule,"100/2.5/0.5MG/400MCG/1.25MG/2,000IU/15MG",Daily,30-pack,42,42,41,2.4
+Rimo Health,Hair Care,Hair Care - Men,Finasteride Men's Hair Combo,Finasteride / Minoxidil / Vitamin D3 / Zinc,Capsule,"1/1.25MG/2,000IU/15MG",Daily,30-pack,46,46,45,2.2
+Rimo Health,Hair Care,Hair Care - Woman,7 In One Super Combo,Ascorbic Acid / Biotin / Folic Acid / Minoxidil / Spironolactone / Vitamin D3 / Zinc,Capsule,"100/2.5MG/400MCG/1.25/25MG/2,000IU/15MG",Daily,30-pack,42,42,41,2.4
+Rimo Health,Hair Care,Hair Care - Woman,Women's 4-Ingredient Topical,Latanoprost / Minoxidil / Spironolactone / Tretinoin,Solution,0.05/7/0.25/0.0125%,Daily,30ml,54,54,53,1.9
+Rimo Health,Hair Care,Hair Care - Men,Men's 4-Ingredient Topical,Finasteride / Latanoprost / Minoxidil / Tretinoin,Solution,0.1/0.05/6/0.0125%,Daily,30ml,54,54,53,1.9
+Rimo Health,Women's Sexual Health,Sexual Health – Female,Desira,Oxytocin / Bremelanotide,ODT,40 IU / 2 mg,PRN,5 tablets,41.2,41.2,39.2,4.9
+Rimo Health,Women's Sexual Health,Sexual Health – Female,Desira,Oxytocin / Bremelanotide,ODT,40 IU / 2 mg,PRN,10 tablets,57.45,57.45,55.45,3.5
+Rimo Health,Women's Sexual Health,Sexual Health – Female,Desira,Oxytocin / Bremelanotide,ODT,40 IU / 2 mg,PRN,15 tablets,76.2,76.2,74.2,2.6
+Rimo Health,Women's Sexual Health,Sexual Health – Female,Desira,Oxytocin / Bremelanotide,ODT,40 IU / 2 mg,PRN,20 tablets,84.95,84.95,82.95,2.4
+Rimo Health,Hormone Therapy · HRT,HRT,Daily Application · High Dose,Estradiol / Progesterone,Topical Cream,1 / 100 mg per g,Daily,45 g,72,72,68,5.6
