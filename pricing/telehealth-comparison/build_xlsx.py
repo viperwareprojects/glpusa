@@ -420,7 +420,8 @@ def qsec(title):
     ws.cell(row=q, column=1, value=title).font = SEC
     for j in range(1, 9): ws.cell(row=q, column=j).fill = SFILL
     q += 1
-def qrow(name, basis, rimo_ref, orbit_ref, item_ref):
+REDFONT = font(bold=True, color="9C0006"); GREENFONT = font(bold=True, color="006100")
+def qrow(name, basis, rimo_ref, orbit_ref, item_ref, rimo_val, orbit_val):
     global q
     ws.cell(row=q, column=1, value=name); ws.cell(row=q, column=2, value=basis)
     ws[f"C{q}"] = rimo_ref; ws[f"D{q}"] = orbit_ref; ws[f"E{q}"] = f"=C{q}-D{q}"; ws[f"F{q}"] = f'=IF(D{q}=0,0,C{q}/D{q}-1)'
@@ -428,7 +429,13 @@ def qrow(name, basis, rimo_ref, orbit_ref, item_ref):
     ws[f"H{q}"] = item_ref
     for c in "CDE": ws[f"{c}{q}"].number_format = CUR
     ws[f"F{q}"].number_format = PCT
-    for c in "CD": ws[f"{c}{q}"].font = GREEN
+    # static colors from the source numbers: loser red, winner green
+    if rimo_val < orbit_val:
+        ws[f"C{q}"].fill = GREENF; ws[f"C{q}"].font = GREENFONT; ws[f"D{q}"].fill = REDF; ws[f"D{q}"].font = REDFONT
+        ws[f"G{q}"].fill = GREENF; ws[f"G{q}"].font = GREENFONT; ws[f"E{q}"].font = GREENFONT; ws[f"F{q}"].font = GREENFONT
+    elif rimo_val > orbit_val:
+        ws[f"D{q}"].fill = GREENF; ws[f"D{q}"].font = GREENFONT; ws[f"C{q}"].fill = REDF; ws[f"C{q}"].font = REDFONT
+        ws[f"G{q}"].fill = REDF; ws[f"G{q}"].font = REDFONT; ws[f"E{q}"].font = REDFONT; ws[f"F{q}"].font = REDFONT
     ws[f"H{q}"].font = NOTE
     q += 1
 q_first = q
@@ -436,31 +443,22 @@ cur_group = None
 for i, r in enumerate(rows, 6):
     if r["group"] != cur_group:
         cur_group = r["group"]; qsec(cur_group)
-    qrow(r["item"], r["basis"], f"=Comparison!P{i}", f"=Comparison!Q{i}", f"=Comparison!I{i}")
+    qrow(r["item"], r["basis"], f"=Comparison!P{i}", f"=Comparison!Q{i}", f"=Comparison!I{i}", float(r["rimo_t1"]), float(r["orbit"]))
 q_last = q - 1
 q += 1
 qsec("By strength: sizes both vendors carry (total mg per unit)")
 gws = wb["Strength Grid"]
 for gr in range(6, glast + 1):
     if gws[f"B{gr}"].value is not None and gws[f"F{gr}"].value is not None and gws[f"I{gr}"].value is not None:
-        qrow(f'{gws[f"A{gr}"].value} · {gws[f"B{gr}"].value:g} mg', "per unit at this mg", f"='Strength Grid'!F{gr}", f"='Strength Grid'!I{gr}", f"='Strength Grid'!G{gr}")
+        qrow(f'{gws[f"A{gr}"].value} · {gws[f"B{gr}"].value:g} mg', "per unit at this mg", f"='Strength Grid'!F{gr}", f"='Strength Grid'!I{gr}", f"='Strength Grid'!G{gr}", float(gws[f"F{gr}"].value), float(gws[f"I{gr}"].value))
 q_end = q - 1
-rngC = f"C{q_first}:C{q_end}"; rngD = f"D{q_first}:D{q_end}"
-ws.conditional_formatting.add(rngC, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$C{q_first}<$D{q_first})'], fill=GREENF))
-ws.conditional_formatting.add(rngC, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$C{q_first}>$D{q_first})'], fill=REDF))
-ws.conditional_formatting.add(rngD, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$D{q_first}<$C{q_first})'], fill=GREENF))
-ws.conditional_formatting.add(rngD, FormulaRule(formula=[f'AND(ISNUMBER($C{q_first}),ISNUMBER($D{q_first}),$D{q_first}>$C{q_first})'], fill=REDF))
-ws.conditional_formatting.add(f"G{q_first}:G{q_end}", FormulaRule(formula=[f'$G{q_first}="Rimo"'], fill=GREENF))
-ws.conditional_formatting.add(f"G{q_first}:G{q_end}", FormulaRule(formula=[f'$G{q_first}="Orbit"'], fill=REDF))
-ws.conditional_formatting.add(f"E{q_first}:F{q_end}", CellIsRule(operator="lessThan", formula=["0"], font=Font(name=F, color="006100")))
-ws.conditional_formatting.add(f"E{q_first}:F{q_end}", CellIsRule(operator="greaterThan", formula=["0"], font=Font(name=F, color="9C0006")))
 ws.freeze_panes = "C5"
 # tally
 ws["J4"] = "Tally"; ws["J4"].font = HDR; ws["J4"].fill = HFILL; ws["K4"] = ""; ws["K4"].fill = HFILL
 ws["J5"] = "Rows where Rimo T1 is cheaper"; ws["K5"] = f'=COUNTIF(G{q_first}:G{q_end},"Rimo")'
 ws["J6"] = "Rows where Orbit is cheaper"; ws["K6"] = f'=COUNTIF(G{q_first}:G{q_end},"Orbit")'
 ws["J7"] = "Ties"; ws["K7"] = f'=COUNTIF(G{q_first}:G{q_end},"Tie")'
-ws["J8"] = "Colors: green cell = cheaper vendor on that row, red = more expensive. Rimo vs Orbit $ and % are negative (green text) when Rimo is cheaper."; ws["J8"].font = NOTE
+ws["J8"] = "Green = cheaper vendor on that row. Red = loses on price. Colors are set on the cells themselves."; ws["J8"].font = NOTE
 ws["K5"].fill = GREENF; ws["K6"].fill = REDF
 ws.column_dimensions["J"].width = 30; ws.column_dimensions["K"].width = 8
 
