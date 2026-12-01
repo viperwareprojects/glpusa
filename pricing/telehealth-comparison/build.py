@@ -174,7 +174,10 @@ def h(group, item, basis, rr, orbit_name, rdiv=1, odiv=1, note=""):
     o, lab = op(orbit_name)
     H.append(dict(group=group, item=item, basis=basis,
                   rimo_growth=round(rr["growth"]/rdiv, 2), rimo_enterprise=round(rr["enterprise"]/rdiv, 2),
-                  rimo_t1=round(rr["enterprise_t1"]/rdiv, 2), orbit=round(o/odiv, 2), orbit_item=lab, note=note))
+                  rimo_t1=round(rr["enterprise_t1"]/rdiv, 2), orbit=round(o/odiv, 2), orbit_item=lab, note=note,
+                  rimo_item=f"{rr['medication']} · {rr['protocol']} · {rr['supply']}",
+                  rimo_pack_growth=rr["growth"], rimo_pack_enterprise=rr["enterprise"], rimo_pack_t1=rr["enterprise_t1"],
+                  rimo_units=rdiv, orbit_pack=o, orbit_units=odiv, orbit_pharmacy=OP[orbit_name]["pharmacy"], orbit_product=orbit_name))
 
 G = "GLP-1 injectables (4-week vial at step dose)"
 for step, dose, orb in [("Step 1 / Microdose","0.25 mg/wk","Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL"),
@@ -194,6 +197,7 @@ for step, dose, orb in [("Step 1 / Microdose","2.5 mg/wk","Tirzepatide/Pyridoxin
       note="Rimo = tirz+glycine; Orbit = tirz+pyridoxine. Orbit G-pharmacy plain tirzepatide by mg is never cheaper than these.")
 
 G = "GLP-1 orals (per pack)"
+h(G, "Semaglutide RDT 4 mg vs Orbit 2 mg", "per pack", rimo("Semaglutide 4 mg / Pyridoxine 10 mg"), "Semaglutide 2mg ODT Tablet", note="Nearest strength; Orbit has no 4 mg.")
 h(G, "Semaglutide RDT 6 mg", "per pack (Rimo 28 tabs; Orbit pack size not stated)", rimo("Semaglutide 6 mg / Pyridoxine 10 mg"), "Semaglutide 6mg ODT Tablet")
 h(G, "Semaglutide RDT 12 mg vs Orbit 10 mg", "per pack", rimo("Semaglutide 12 mg / Pyridoxine 10 mg"), "Semaglutide 10mg ODT Tablet", note="Nearest strength; Orbit has no 12 mg.")
 h(G, "Tirzepatide RDT 4 mg", "per pack", rimo("Tirzepatide", "Step 2", form="Tablet – RDT"), "Tirzepatide 4mg ODT Tablet")
@@ -222,17 +226,22 @@ h(G, "Tadalafil 5 mg daily (Cruise Control)", "per tab (Rimo 30-pack incl. NMN)"
 G = "Women's sexual health (per tablet)"
 h(G, "Oxytocin 40 IU / Bremelanotide 2 mg (Desira)", "per tab (Rimo 20-pack; Orbit 30-pack)", rimo("Oxytocin / Bremelanotide", supply="20 tablets"), "Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each", rdiv=20, odiv=30)
 
+h(G, "Oxytocin 40 IU / Bremelanotide 2 mg (Desira) 5-pack", "per tab (Rimo 5-pack; Orbit 30-pack)", rimo("Oxytocin / Bremelanotide", supply="5 tablets"), "Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each", rdiv=5, odiv=30, note="Rimo small pack vs Orbit 30-count.")
+h(G, "Apomorphine/Sildenafil/Tadalafil/Vardenafil (Quatro 20-pack vs Orbit VAST)", "per dose (Orbit VAST assumed 30-count, no sildenafil)", rimo("Apomorphine / Sildenafil / Tadalafil / Vardenafil", "Quatro", supply="20-pack"), "VAST (Apomorphine HCl/Tadalafil/Vardenafil) 3/20/15MG", rdiv=20, odiv=30, note="Orbit VAST unit is 'each' with no count; 30 assumed. Formulations differ.")
 G = "Hair care (per unit)"
 h(G, "Men's finasteride/minoxidil capsules 30-pack", "per 30-pack", rimo("Finasteride / Minoxidil / Vitamin D3 / Zinc"), "CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg", note="Orbit unit says 'each'; assumed 30-count.")
 h(G, "Men's dutasteride/minoxidil capsules 30-pack", "per 30-pack", rimo("Ascorbic Acid / Biotin / Dutasteride / Folic Acid / Minoxidil / Vitamin D3 / Zinc"), "IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg", note="Orbit unit says 'each'; assumed 30-count.")
 h(G, "Women's minoxidil/spironolactone capsules 30-pack", "per 30-pack", rimo("Ascorbic Acid / Biotin / Folic Acid / Minoxidil / Spironolactone / Vitamin D3 / Zinc"), "Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG", note="Orbit unit says 'each'; assumed 30-count.")
 h(G, "Men's 4-ingredient topical (Rimo 30 mL vs Orbit RAVEN 50 mL)", "per bottle", rimo("Finasteride / Latanoprost / Minoxidil / Tretinoin"), "RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml", note="Different actives (Orbit swaps latanoprost for fluocinolone) and bottle size.")
 
+h(G, "Women's 4-ingredient topical (Rimo 30 mL vs Orbit scalp solution 50 mL)", "per bottle", rimo("Latanoprost / Minoxidil / Spironolactone / Tretinoin"), "WOMENS SCALP SOL S (AZELAIC ACID/ESTRADIOL/LIOTHYRONINE/PROGESTERONE) mL 50 mL", note="Different actives entirely; closest women's scalp product Orbit carries.")
 G = "HRT (per unit)"
 h(G, "Estradiol/Progesterone cream (Rimo 45 g combined vs Orbit 30 g estradiol cream only)", "per tube", rimo("Estradiol / Progesterone"), "Estradiol 1mg/mL HRT Cream", note="Orbit sells estradiol and progesterone creams separately at $44.16 each (30 g).")
 
 with open(f"{OUT}/rimo-vs-orbit.csv", "w", newline="") as f:
-    cols = ["group","item","basis","rimo_growth","rimo_enterprise","rimo_t1","orbit","orbit_item","t1_vs_orbit_pct","note"]
+    cols = ["group","item","basis","rimo_item","rimo_pack_growth","rimo_pack_enterprise","rimo_pack_t1","rimo_units",
+            "orbit_product","orbit_pharmacy","orbit_pack","orbit_units",
+            "rimo_growth","rimo_enterprise","rimo_t1","orbit","orbit_item","t1_vs_orbit_pct","note"]
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
     for x in H:
         y = dict(x); y["t1_vs_orbit_pct"] = round((x["rimo_t1"] - x["orbit"]) / x["orbit"] * 100, 1); w.writerow(y)

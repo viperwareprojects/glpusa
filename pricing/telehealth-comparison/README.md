@@ -13,7 +13,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 | | Rimo Growth | Rimo Enterprise | Rimo Enterprise T1 |
 |---|---:|---:|---:|
-| Matched items where Rimo beats Orbit (of 37) | 14 | 16 | 24 |
+| Matched items where Rimo beats Orbit (of 41) | 17 | 19 | 27 |
 
 ### GLP-1 injectables (4-week vial at step dose)
 
@@ -38,6 +38,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 | Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
+| Semaglutide RDT 4 mg vs Orbit 2 mg | $113.16 | $84.52 | $80.00 | **$70.00** | -38% | Semaglutide 2mg ODT Tablet [P] |
 | Semaglutide RDT 6 mg | $179.40 | $97.40 | $84.00 | **$78.00** | -57% | Semaglutide 6mg ODT Tablet [P] |
 | Semaglutide RDT 12 mg vs Orbit 10 mg | $223.56 | $136.23 | $110.00 | **$98.00** | -56% | Semaglutide 10mg ODT Tablet [P] |
 | Tirzepatide RDT 4 mg | $135.24 | $142.20 | $95.00 | **$78.00** | -42% | Tirzepatide 4mg ODT Tablet [P] |
@@ -47,6 +48,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 - Nearest strength.
 - Nearest strength; Orbit has no 12 mg.
+- Nearest strength; Orbit has no 4 mg.
 
 ### Peptides and anti-aging (per vial / unit)
 
@@ -86,6 +88,11 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 | Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Oxytocin 40 IU / Bremelanotide 2 mg (Desira) | $5.46 | $4.25 | $4.25 | **$4.15** | -24% | Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V] |
+| Oxytocin 40 IU / Bremelanotide 2 mg (Desira) 5-pack | $5.46 | $8.24 | $8.24 | **$7.84** | +44% | Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V] |
+| Apomorphine/Sildenafil/Tadalafil/Vardenafil (Quatro 20-pack vs Orbit VAST) | $4.30 | $3.60 | $3.60 | **$3.50** | -19% | VAST (Apomorphine HCl/Tadalafil/Vardenafil) 3/20/15MG [V] |
+
+- Orbit VAST unit is 'each' with no count; 30 assumed. Formulations differ.
+- Rimo small pack vs Orbit 30-count.
 
 ### Hair care (per unit)
 
@@ -95,8 +102,10 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 | Men's dutasteride/minoxidil capsules 30-pack | $35.28 | $42.00 | $42.00 | **$41.00** | +16% | IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg [V] |
 | Women's minoxidil/spironolactone capsules 30-pack | $42.12 | $42.00 | $42.00 | **$41.00** | -3% | Willow (Minoxidil/Spironolactone w/Biotin) 1/60MG [V] |
 | Men's 4-ingredient topical (Rimo 30 mL vs Orbit RAVEN 50 mL) | $62.40 | $54.00 | $54.00 | **$53.00** | -15% | RAVEN (FINASTERIDE/FLUOCINOLONE ACETONIDE/MINOXIDIL/TRETINOIN w/VITAMIN E) 0.25/0.01/5/0.01% 50 ml [V] |
+| Women's 4-ingredient topical (Rimo 30 mL vs Orbit scalp solution 50 mL) | $62.40 | $54.00 | $54.00 | **$53.00** | -15% | WOMENS SCALP SOL S (AZELAIC ACID/ESTRADIOL/LIOTHYRONINE/PROGESTERONE) mL 50 mL [V] |
 
 - Different actives (Orbit swaps latanoprost for fluocinolone) and bottle size.
+- Different actives entirely; closest women's scalp product Orbit carries.
 - Orbit unit says 'each'; assumed 30-count.
 
 ### HRT (per unit)
