@@ -366,6 +366,34 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 .hc-foot .btn{height:50px;padding:0 24px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;flex:none}
 .hc-foot small{font-size:10.5px;line-height:1.35;color:rgba(14,20,22,.7);max-width:24ch}
 
+
+/* weight-loss composition */
+.hc-wl .stage{perspective:1100px}
+.prod.stack{width:330px;height:430px;margin:-215px 0 0 -165px;filter:none;transform-style:preserve-3d;scale:.86}
+.hc-wl .prod.stack{top:71%;left:60%}
+.hc-wl .glow{top:70%}
+.hc-wl .p-shadow{top:93%}
+.hc-wl .sub{max-width:21ch}
+.stack > *{position:absolute}
+.wl-pen{filter:drop-shadow(0 26px 22px rgba(30,40,60,.22))}
+.wl-pen.pa{width:78px;left:150px;top:-6px;transform:rotate(16deg);animation:bobA 6s ease-in-out infinite}
+.wl-pen.pb{width:68px;left:60px;top:70px;transform:rotate(-22deg);animation:bobB 7s ease-in-out -2s infinite}
+.wl-cap{width:58px;left:-34px;top:96px;transform:rotate(-38deg);filter:drop-shadow(0 18px 16px rgba(30,40,60,.18));animation:bobB 6.5s ease-in-out -1s infinite}
+.wl-tab1{width:128px;left:198px;top:62px;transform:rotate(14deg);filter:drop-shadow(0 18px 16px rgba(30,40,60,.18));animation:bobA 5.5s ease-in-out -3s infinite}
+.wl-tab2{width:104px;left:-6px;top:262px;transform:rotate(-12deg);filter:drop-shadow(0 18px 16px rgba(120,60,30,.22));animation:bobB 6s ease-in-out -4s infinite}
+@keyframes bobA{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes bobB{0%,100%{translate:0 0}50%{translate:0 8px}}
+.wl-ring-wrap{left:50%;top:70%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateZ(-12deg)}
+.wl-ring{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:ringSpin 12s linear infinite}
+.wl-ring span{position:absolute;left:-11px;top:-16px;width:22px;text-align:center;font-family:var(--display);font-weight:700;font-size:27px;line-height:32px;letter-spacing:0;
+  color:#e2a73a;-webkit-text-stroke:.8px #a8701a;paint-order:stroke fill;
+  transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(124px)}
+@keyframes ringSpin{to{transform:rotateY(-360deg)}}
+.hc-wl .seal{top:auto;bottom:104px}
+@media (max-width:600px){
+  .prod.stack{transform-origin:center;scale:.8}
+}
+@media (prefers-reduced-motion:reduce){.wl-ring{animation:none}}
 .hero-below{padding:20px 0 0}
 
 @media (max-width:1100px){
@@ -532,7 +560,8 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 <h2>The daily weight-loss pill, plus a care team built for men.</h2>
 <p class="sub">Oral and injectable GLP-1 options, prescribed online.</p>
 <div class="stage" aria-hidden="true"><div class="glow"></div><canvas class="dust"></canvas><div class="p-shadow"></div>
-<svg class="prod pill" viewBox="0 0 260 240">
+<div class="prod stack" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute">
             <defs>
               <radialGradient id="pfFace" cx=".36" cy=".3" r=".85">
                 <stop offset="0" stop-color="#ffffff"/>
@@ -560,7 +589,7 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
                 <feFlood flood-color="#9d978b" flood-opacity=".7"/><feComposite in2="ob" operator="in" result="sh"/>
                 <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sl"/></feMerge>
               </filter>
-            </defs>
+            </defs><g id="fhTabWhite">
             <!-- edge / thickness -->
             <path d="M14 112v26c0 52 52 92 116 92s116-40 116-92v-26z" fill="url(#pfSide)"/>
             <ellipse cx="130" cy="138" rx="116" ry="92" fill="none" stroke="#9e978b" stroke-opacity=".25"/>
@@ -576,7 +605,80 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
             <ellipse cx="92" cy="66" rx="52" ry="20" fill="#fff" opacity=".75" filter="url(#pfSoft)" transform="rotate(-18 92 66)"/>
             <ellipse cx="130" cy="112" rx="116" ry="92" fill="url(#pfRim)"/>
             <path d="M200 40c26 16 42 40 44 70" stroke="#fff6df" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>
-          </svg>
+          </g></svg>
+<svg class="wl-cap" viewBox="0 0 90 250" aria-hidden="true">
+<defs><linearGradient id="capb" x1="0" x2="1"><stop offset="0" stop-color="#c9c5bd"/><stop offset=".25" stop-color="#f2f0eb"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".8" stop-color="#e6e2db"/><stop offset="1" stop-color="#b5b0a6"/></linearGradient>
+<filter id="caps"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<path d="M10 30c0-16 14-26 35-26s35 10 35 26v206c0 6-4 10-10 10H20c-6 0-10-4-10-10z" fill="url(#capb)"/>
+<rect x="60" y="40" width="12" height="150" rx="6" fill="#d8d4cc"/>
+<rect x="62" y="44" width="5" height="142" rx="2.5" fill="#fff" opacity=".8"/>
+<rect x="16" y="40" width="7" height="190" rx="3.5" fill="#fff" opacity=".85" filter="url(#caps)"/>
+<rect x="10" y="226" width="70" height="6" fill="#000" opacity=".06"/>
+</svg>
+<svg class="wl-pen pb" viewBox="0 0 90 470" aria-hidden="true">
+<defs>
+<linearGradient id="pbbody" x1="0" x2="1"><stop offset="0" stop-color="#cfcbc3"/><stop offset=".22" stop-color="#f3f1ec"/><stop offset=".45" stop-color="#ffffff"/><stop offset=".75" stop-color="#ebe8e2"/><stop offset="1" stop-color="#b9b4ab"/></linearGradient>
+<linearGradient id="pbband" x1="0" x2="1"><stop offset="0" stop-color="#153634"/><stop offset=".35" stop-color="#4f9a92"/><stop offset=".7" stop-color="#2f6f6a"/><stop offset="1" stop-color="#102a28"/></linearGradient>
+<linearGradient id="pblab" x1="0" x2="1"><stop offset="0" stop-color="#ebe7df"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd7ce"/></linearGradient>
+<filter id="pbsoft"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<rect x="27" y="4" width="36" height="34" rx="8" fill="url(#pbbody)"/><rect x="27" y="12" width="36" height="3" fill="#000" opacity=".08"/><rect x="27" y="20" width="36" height="3" fill="#000" opacity=".08"/><rect x="18" y="34" width="54" height="30" rx="6" fill="url(#pbbody)"/>
+<rect x="12" y="60" width="66" height="370" rx="16" fill="url(#pbbody)"/>
+<rect x="30" y="104" width="30" height="64" rx="8" fill="#26353a" opacity=".9"/>
+<rect x="34" y="110" width="9" height="52" rx="4" fill="#4f9a92" opacity=".95"/>
+<rect x="12" y="196" width="66" height="160" fill="url(#pbband)"/>
+<rect x="20" y="206" width="50" height="140" rx="4" fill="url(#pblab)"/>
+<g transform="rotate(-90 45 276)">
+<text x="45" y="270" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="21" letter-spacing="-.5" fill="#0e1416">forever<tspan fill="#2f6f6a">him</tspan></text>
+<text x="45" y="290" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="10" letter-spacing="1.4" fill="#5b676b">GLP-1 · WEEKLY</text>
+</g>
+<rect x="12" y="356" width="66" height="8" fill="#2f6f6a" opacity=".5"/>
+<path d="M12 410h66v8c0 8-6 14-14 14H26c-8 0-14-6-14-14z" fill="url(#pbbody)"/>
+<rect x="28" y="430" width="34" height="26" rx="5" fill="url(#pbbody)"/>
+<rect x="38" y="454" width="14" height="12" rx="3" fill="#bdb8ae"/>
+<rect x="17" y="72" width="7" height="330" rx="3.5" fill="#fff" opacity=".85" filter="url(#pbsoft)"/>
+<rect x="66" y="80" width="3" height="320" rx="1.5" fill="#000" opacity=".06"/>
+</svg>
+<svg class="wl-pen pa" viewBox="0 0 90 470" aria-hidden="true">
+<defs>
+<linearGradient id="pabody" x1="0" x2="1"><stop offset="0" stop-color="#cfcbc3"/><stop offset=".22" stop-color="#f3f1ec"/><stop offset=".45" stop-color="#ffffff"/><stop offset=".75" stop-color="#ebe8e2"/><stop offset="1" stop-color="#b9b4ab"/></linearGradient>
+<linearGradient id="paband" x1="0" x2="1"><stop offset="0" stop-color="#a94f1f"/><stop offset=".35" stop-color="#f29a63"/><stop offset=".7" stop-color="#c4622c"/><stop offset="1" stop-color="#8c3f17"/></linearGradient>
+<linearGradient id="palab" x1="0" x2="1"><stop offset="0" stop-color="#ebe7df"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd7ce"/></linearGradient>
+<filter id="pasoft"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<rect x="27" y="4" width="36" height="34" rx="8" fill="url(#pabody)"/><rect x="27" y="12" width="36" height="3" fill="#000" opacity=".08"/><rect x="27" y="20" width="36" height="3" fill="#000" opacity=".08"/><rect x="18" y="34" width="54" height="30" rx="6" fill="url(#pabody)"/>
+<rect x="12" y="60" width="66" height="370" rx="16" fill="url(#pabody)"/>
+<rect x="30" y="104" width="30" height="64" rx="8" fill="#26353a" opacity=".9"/>
+<rect x="34" y="110" width="9" height="52" rx="4" fill="#f29a63" opacity=".95"/>
+<rect x="12" y="196" width="66" height="160" fill="url(#paband)"/>
+<rect x="20" y="206" width="50" height="140" rx="4" fill="url(#palab)"/>
+<g transform="rotate(-90 45 276)">
+<text x="45" y="270" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="21" letter-spacing="-.5" fill="#0e1416">forever<tspan fill="#c4622c">him</tspan></text>
+<text x="45" y="290" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="10" letter-spacing="1.4" fill="#5b676b">GLP-1 · HIGH DOSE</text>
+</g>
+<rect x="12" y="356" width="66" height="8" fill="#c4622c" opacity=".5"/>
+<path d="M12 410h66v8c0 8-6 14-14 14H26c-8 0-14-6-14-14z" fill="url(#pabody)"/>
+<rect x="28" y="430" width="34" height="26" rx="5" fill="url(#pabody)"/>
+<rect x="38" y="454" width="14" height="12" rx="3" fill="#bdb8ae"/>
+<rect x="17" y="72" width="7" height="330" rx="3.5" fill="#fff" opacity=".85" filter="url(#pasoft)"/>
+<rect x="66" y="80" width="3" height="320" rx="1.5" fill="#000" opacity=".06"/>
+</svg>
+<svg class="wl-tab1" viewBox="0 0 260 240"><use href="#fhTabWhite"/></svg>
+<svg class="wl-tab2" viewBox="0 0 200 200" aria-hidden="true">
+<defs>
+<radialGradient id="pchF" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe9db"/><stop offset=".5" stop-color="#f6c4a4"/><stop offset=".85" stop-color="#e3a07c"/><stop offset="1" stop-color="#cf8a66"/></radialGradient>
+<linearGradient id="pchS" x1="0" x2="1"><stop offset="0" stop-color="#b9724f"/><stop offset=".4" stop-color="#f0b996"/><stop offset="1" stop-color="#a8613f"/></linearGradient>
+<filter id="pchE" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".8" specularExponent="20" lighting-color="#fff3ea" result="s"><fePointLight x="30" y="-40" z="110"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="sl"/><feOffset in="SourceAlpha" dx="1.5" dy="2" result="o"/><feGaussianBlur in="o" stdDeviation="1.1" result="ob"/><feFlood flood-color="#a8613f" flood-opacity=".7"/><feComposite in2="ob" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sl"/></feMerge></filter>
+<filter id="pchB"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="100" cy="112" rx="90" ry="82" fill="url(#pchS)"/>
+<ellipse cx="100" cy="98" rx="90" ry="82" fill="url(#pchF)"/>
+<ellipse cx="100" cy="98" rx="76" ry="68" fill="none" stroke="#e7a985" stroke-width="2"/>
+<g filter="url(#pchE)"><path d="M72 98h56M100 70v56" stroke="#f5c3a3" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="98" r="13" fill="#f5c3a3"/></g>
+<ellipse cx="72" cy="56" rx="38" ry="14" fill="#fff" opacity=".6" filter="url(#pchB)" transform="rotate(-20 72 56)"/>
+</svg>
+<div class="wl-ring-wrap" aria-hidden="true"><div class="wl-ring" style="--n:32"><span style="--i:0">N</span><span style="--i:1">E</span><span style="--i:2">W</span><span style="--i:3">&nbsp;</span><span style="--i:4">H</span><span style="--i:5">I</span><span style="--i:6">G</span><span style="--i:7">H</span><span style="--i:8">&nbsp;</span><span style="--i:9">D</span><span style="--i:10">O</span><span style="--i:11">S</span><span style="--i:12">E</span><span style="--i:13">&nbsp;</span><span style="--i:14">·</span><span style="--i:15">&nbsp;</span><span style="--i:16">N</span><span style="--i:17">E</span><span style="--i:18">W</span><span style="--i:19">&nbsp;</span><span style="--i:20">H</span><span style="--i:21">I</span><span style="--i:22">G</span><span style="--i:23">H</span><span style="--i:24">&nbsp;</span><span style="--i:25">D</span><span style="--i:26">O</span><span style="--i:27">S</span><span style="--i:28">E</span><span style="--i:29">&nbsp;</span><span style="--i:30">·</span><span style="--i:31">&nbsp;</span></div></div>
+</div>
 </div>
 <div class="seal" aria-label="Get Started for just $49">
 <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -981,8 +1083,9 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
     const pr=s.prod.getBoundingClientRect(),cr=s.cv.getBoundingClientRect();
     const cx=pr.left-cr.left+pr.width/2;
     // pill: emit from the top face; vial: from the cap and shoulders
-    const cy=s.isPill?pr.top-cr.top+pr.height*.46:pr.top-cr.top+pr.height*.3;
-    const rx=s.isPill?pr.width*.44:pr.width*.4,ry=s.isPill?pr.height*.36:pr.height*.28;
+    const isStack=s.prod.classList.contains('stack');
+    const cy=isStack?pr.top-cr.top+pr.height*.42:s.isPill?pr.top-cr.top+pr.height*.46:pr.top-cr.top+pr.height*.3;
+    const rx=isStack?pr.width*.42:s.isPill?pr.width*.44:pr.width*.4,ry=isStack?pr.height*.34:s.isPill?pr.height*.36:pr.height*.28;
     for(let i=0;i<n&&s.P.length<MAX;i++){
       const a=Math.PI+Math.random()*Math.PI,rim=Math.random()<.45,k=rim?1:Math.sqrt(Math.random());
       const big=Math.random()<.07;
