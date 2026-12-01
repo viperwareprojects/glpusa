@@ -429,6 +429,29 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
   .seal{width:100px;height:100px;left:18px}
   .seal b{font-size:25px}
 }
+
+/* announcement bar + account icon */
+.announce{background:#fbe3d2;color:var(--ink);text-align:center;font-size:13.5px;font-weight:500;padding:9px 16px;line-height:1.4}
+.announce b{font-weight:700}
+.announce a{font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:2px}
+.acct{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+.acct svg{width:22px;height:22px}
+.acct:hover{background:var(--paper)}
+.top .nav{gap:26px;font-size:14.5px;color:var(--ink);font-weight:500}
+.top .nav a{position:relative;padding:6px 0}
+.top .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--copper-deep);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.top .nav a:hover::after{transform:scaleX(1)}
+@media (max-width:1240px){.top .nav{gap:18px;font-size:13.5px}}
+@media (max-width:1120px){
+  .nav,.top-actions .btn{display:none}
+  .burger{display:flex}
+  .top .wrap{display:flex;justify-content:space-between}
+  .drawer{display:block;position:fixed;inset:104px 0 0;background:#fff;z-index:49;padding:12px 24px 24px;overflow:auto;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+  .menu-open .drawer{opacity:1;transform:none;pointer-events:auto}
+  .drawer a{display:block;font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid var(--line)}
+  .drawer .btn{margin-top:20px;width:100%;justify-content:center;font-size:16px;border:0}
+}
+@media (max-width:600px){.announce{font-size:12.5px}.hide-sm{display:none}}
 </style>
 </head>
 <body>
@@ -527,6 +550,7 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
 </svg>
 
 <!-- ===== header ===== -->
+<div class="announce"><p>Weight-loss care from <b>$49/mo</b><span class="hide-sm">, no insurance needed</span>. <a href="#weight-loss">See if you qualify</a></p></div>
 <header class="top" id="top">
   <div class="wrap">
     <a href="#" class="logo" aria-label="ForeverHim home">
@@ -534,26 +558,32 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
       <span>forever<b>him</b></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#weight-loss">Weight loss</a>
-      <a href="#programs">Peptides</a>
-      <a href="#programs">Testosterone</a>
-      <a href="#how">How it works</a>
+      <a href="#weight-loss">Weight Loss</a>
+      <a href="#programs">Sexual Health</a>
+      <a href="#programs">Fertility</a>
+      <a href="#programs">Hair</a>
+      <a href="#programs">Skin</a>
+      <a href="#programs">Daily Health</a>
+      <a href="#lineup">Top Products</a>
+      <a href="#programs">What We Treat</a>
     </nav>
     <div class="top-actions">
-      <a href="#" class="login">Log in</a>
+      <a href="#" class="acct" aria-label="Log in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></svg></a>
       <a href="#weight-loss" class="btn btn-dark">Get started</a>
       <button class="burger" aria-label="Menu" aria-expanded="false" id="burger"><span></span></button>
     </div>
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <a href="#weight-loss">Weight loss</a>
-  <a href="#programs">Peptides</a>
-  <a href="#programs">Testosterone</a>
-  <a href="#programs">Sexual health</a>
+  <a href="#weight-loss">Weight Loss</a>
+  <a href="#programs">Sexual Health</a>
+  <a href="#programs">Fertility</a>
   <a href="#programs">Hair</a>
-  <a href="#how">How it works</a>
-  <a href="#faq">FAQ</a>
+  <a href="#programs">Skin</a>
+  <a href="#programs">Daily Health</a>
+  <a href="#lineup">Top Products</a>
+  <a href="#programs">What We Treat</a>
+  <a href="#">Log in</a>
   <a href="#weight-loss" class="btn btn-copper">Get started</a>
 </div>
 
@@ -980,7 +1010,8 @@ footer{padding:96px 0 40px;font-size:14px;color:var(--slate)}
   onScroll();addEventListener('scroll',onScroll,{passive:true});
 
   const burger=document.getElementById('burger');
-  const toggle=(open)=>{document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open)};
+  const drawer=document.getElementById('drawer');
+  const toggle=(open)=>{if(open)drawer.style.top=top.getBoundingClientRect().bottom+'px';document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open)};
   burger.addEventListener('click',()=>toggle(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
 
