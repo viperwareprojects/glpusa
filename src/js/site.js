@@ -311,13 +311,38 @@
         let filled;
         const inputs = $$('input, select, textarea', group);
         if (inputs.some((x) => x.type === 'radio' || x.type === 'checkbox')) filled = inputs.some((x) => x.checked);
-        else filled = inputs.every((x) => x.value.trim() !== '');
+        else filled = inputs.every((x) => x.value.trim() !== '' && !x.validationMessage);
         if (err) err.classList.toggle('is-on', !filled);
         if (!filled) ok = false;
       });
       return ok;
     };
-    $$('[data-next]', form).forEach((b) => b.addEventListener('click', () => { if (validate(steps[i])) show(Math.min(steps.length - 1, i + 1)); }));
+    const next = () => { if (validate(steps[i])) show(Math.min(steps.length - 1, i + 1)); };
+    $$('[data-next]', form).forEach((b) => b.addEventListener('click', next));
+    // one-tap advance
+    $$('[data-auto]', form).forEach((inp) => inp.addEventListener('change', () => { if (inp.checked) setTimeout(next, 180); }));
+    // "none of these" clears the rest; any other clears "none"
+    $$('[data-none]', form).forEach((none) => {
+      const group = $$(`input[name="${none.name}"]`, form);
+      none.addEventListener('change', () => { if (none.checked) group.forEach((x) => { if (x !== none) x.checked = false; }); });
+      group.forEach((x) => { if (x !== none) x.addEventListener('change', () => { if (x.checked) none.checked = false; }); });
+    });
+    // reveal follow-up fields
+    $$('[data-reveal]', form).forEach((inp) => {
+      const group = $$(`input[name="${inp.name}"]`, form);
+      const sync = () => { const el = $('#' + inp.dataset.reveal, form); if (el) el.hidden = !inp.checked; };
+      group.forEach((x) => x.addEventListener('change', sync));
+    });
+    // 18+ check
+    const dob = $('[data-dob]', form);
+    if (dob) dob.addEventListener('change', () => {
+      const d = new Date(dob.value); const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      if (now.getMonth() < d.getMonth() || (now.getMonth() === d.getMonth() && now.getDate() < d.getDate())) age--;
+      const bad = !dob.value || isNaN(d) || age < 18 || age > 110;
+      dob.setCustomValidity(bad ? 'under18' : '');
+      $('[data-dob-err]', form).classList.toggle('is-on', bad);
+    });
     $$('[data-prev]', form).forEach((b) => b.addEventListener('click', () => show(Math.max(0, i - 1))));
     // state check
     const stateSel = $('[name=state]', form);
@@ -327,7 +352,7 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!validate(steps[i])) return;
-      const excl = $$('input[name=exclusions]:checked', form).filter((x) => x.value !== 'none');
+      const excl = $$('input[name=conditions]:checked', form).filter((x) => x.value !== 'none');
       const data = Object.fromEntries(new FormData(form).entries());
       // No PHI is stored client-side. Submission posts to the HIPAA-covered intake vendor once wired (see README).
       const endpoint = form.dataset.endpoint;
