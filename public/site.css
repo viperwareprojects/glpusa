@@ -141,6 +141,9 @@ strong { font-weight: 600; }
 .chip--sema { background: var(--sema-soft); color: var(--sema); }
 .chip--tirz { background: var(--tirz-soft); color: var(--tirz); }
 .chip--ok { background: var(--success-soft); color: var(--success); }
+.chip--orfo { background: var(--warn-soft); color: var(--warn); }
+.chip--novo { background: #e3ecf8; color: #1f4e8c; }
+.chip--lilly { background: #fbe6e2; color: #b3261e; }
 .chip--warn { background: var(--warn-soft); color: var(--warn); }
 .chip--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -157,8 +160,7 @@ strong { font-weight: 600; }
 .header { position: sticky; top: 0; z-index: 50; background: rgba(246, 244, 238, 0.86); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
 .header.is-scrolled { border-bottom-color: var(--line); }
 .header .wrap { display: flex; align-items: center; height: var(--header-h); gap: 24px; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.05em; display: inline-flex; align-items: baseline; }
-.logo span { color: var(--navy); }
+.logo { font-family: var(--font); font-weight: 700; font-size: 23px; letter-spacing: -0.04em; display: inline-flex; align-items: center; color: var(--ink); line-height: 1; }
 .nav { display: flex; align-items: center; gap: 4px; margin-left: 24px; }
 .nav a { padding: 8px 12px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--ink); }
 .nav a:hover, .nav a[aria-current='page'] { background: rgba(18, 20, 23, 0.06); }
@@ -595,7 +597,6 @@ strong { font-weight: 600; }
 @media (max-width: 980px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
 .footer .logo { color: var(--paper); }
-.footer .logo span { color: #9cc3ee; }
 .footer h4 { font-family: var(--font); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(246, 244, 238, 0.55); margin-bottom: 14px; }
 .footer li { margin-top: 8px; font-size: 15px; }
 .footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 16px; font-size: 13px; color: rgba(246, 244, 238, 0.55); }
@@ -606,3 +607,23 @@ strong { font-weight: 600; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- real product photos (manufacturer images) ---------- */
+.prodimg { display: block; object-fit: contain; }
+.pcard__art .prodimg { height: 232px; width: auto; max-width: 92%; }
+.pcard__art .prodimg--wide { height: auto; width: 84%; max-height: 232px; }
+.formcard__art .prodimg { height: 250px; width: auto; max-width: 92%; }
+.formcard__art .prodimg--wide { height: auto; width: 86%; max-height: 250px; }
+.formcard--hero .formcard__art .prodimg { height: 400px; }
+.formcard--hero .formcard__art .prodimg--wide { height: auto; width: 88%; max-height: 400px; }
+.float3__art .prodimg { height: 100%; width: auto; max-width: 100%; filter: drop-shadow(0 36px 44px rgba(18, 20, 23, 0.16)) drop-shadow(0 6px 10px rgba(18, 20, 23, 0.06)); transition: transform 0.25s ease-out; }
+.float3__art .prodimg--wide { height: auto; width: 100%; max-height: 100%; }
+.pstage .prodimg { height: 100%; width: auto; max-width: 100%; filter: drop-shadow(0 30px 40px rgba(18, 20, 23, 0.12)); transition: transform 0.25s ease-out; }
+.pstage .prodimg--wide { height: auto; width: 100%; max-height: 100%; }
+.family .prodimg { height: 100%; width: auto; max-width: 100%; filter: drop-shadow(0 30px 40px rgba(18, 20, 23, 0.12)); }
+.family .prodimg--wide { height: auto; width: 100%; max-height: 100%; }
+.pricecard__art .prodimg { max-height: 92px; max-width: 64px; width: auto; height: auto; }
+.cartline .art .prodimg, .summary .art .prodimg { max-height: 72px; max-width: 48px; width: auto; height: auto; }
+.related .art .prodimg { max-height: 64px; max-width: 48px; width: auto; height: auto; }
+.quiz__result .art .prodimg { max-height: 172px; max-width: 100%; width: auto; height: auto; }
+.sticky-bar__art .prodimg { max-height: 56px; max-width: 40px; width: auto; height: auto; }

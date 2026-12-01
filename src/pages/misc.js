@@ -6,7 +6,7 @@ const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding-to
 
 function compare() {
   const body = `
-${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side by side.</span>', 'Same two molecules in three forms. The table says what each one asks of you and what it costs. Your provider sets the dose either way.')}
+${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side by side.</span>', 'Eight FDA-approved products in three forms. The table says what each one asks of you and what it costs. Your provider sets the dose either way.')}
 <section class="section section--tight" data-form-switch="vial">
   <div class="wrap">
     <div class="row mb-24"><span class="muted small">Highlight:</span><div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form"><button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button><button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button><button class="seg__btn" data-form="pen" aria-pressed="false">Pen</button></div></div>
@@ -15,19 +15,21 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">All six products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
+    <div class="mb-32"><p class="eyebrow">All eight products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
     <div class="tablewrap"><table class="compare compare--wide">
-      <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${D.PRODUCTS.map((p) => `<th scope="col"><a href="/products/${p.sku}">${p.name}</a><span class="sub">${D.FORMS[p.form].tagline}</span></th>`).join('')}</tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${D.PRODUCTS.map((p) => `<th scope="col"><a href="/products/${p.sku}">${p.name}</a><span class="sub">${D.MAKERS[p.maker].name}</span></th>`).join('')}</tr></thead>
       <tbody>
         <tr><th scope="row">Molecule</th>${D.PRODUCTS.map((p) => `<td>${H.compoundChip(p)}</td>`).join('')}</tr>
+        <tr><th scope="row">FDA approval</th>${D.PRODUCTS.map((p) => `<td class="${p.indication === 't2d' ? 'no' : 'yes'}">${p.indication === 't2d' ? 'Type 2 diabetes' : 'Weight management'}</td>`).join('')}</tr>
         <tr><th scope="row">Routine</th>${D.PRODUCTS.map((p) => `<td>${D.FORMS[p.form].routine}</td>`).join('')}</tr>
         <tr><th scope="row">Strengths</th>${D.PRODUCTS.map((p) => `<td>${p.strengths.map((s) => s.label).join(', ')}</td>`).join('')}</tr>
-        <tr><th scope="row">Per shipment</th>${D.PRODUCTS.map((p) => `<td>${p.unit}</td>`).join('')}</tr>
-        ${D.PLANS.map((pl) => `<tr><th scope="row">${pl.name}</th>${D.PRODUCTS.map((p) => `<td class="price"><span class="num">${money(p.price[pl.key])}/mo</span>${pl.months > 1 ? `<div class="tiny">${money(p.price[pl.key] * pl.months)} every ${pl.months} mo</div>` : ''}</td>`).join('')}</tr>`).join('')}
-        <tr><th scope="row"></th>${D.PRODUCTS.map((p) => `<td><a class="btn btn--secondary btn--sm" href="/products/${p.sku}">Choose plan</a></td>`).join('')}</tr>
+        <tr><th scope="row">Per month</th>${D.PRODUCTS.map((p) => `<td>${p.unit}</td>`).join('')}</tr>
+        <tr><th scope="row">Starting price</th>${D.PRODUCTS.map((p) => `<td class="price"><span class="num">${money(D.minPrice(p))}/mo</span></td>`).join('')}</tr>
+        <tr><th scope="row">Highest strength</th>${D.PRODUCTS.map((p) => `<td class="price"><span class="num">${money(D.maxPrice(p))}/mo</span></td>`).join('')}</tr>
+        <tr><th scope="row"></th>${D.PRODUCTS.map((p) => `<td><a class="btn btn--secondary btn--sm" href="/products/${p.sku}">Choose strength</a></td>`).join('')}</tr>
       </tbody>
     </table></div>
-    <p class="tiny mt-16">Tirzepatide 10 mg and above (vial) and 12.5 mg and above (pen) add ${money(40)}/mo, shown in the configurator before intake.</p>
+    <p class="tiny mt-16">Prices are per month and follow the strength prescribed; every step is shown in the configurator before intake. Ozempic® and Mounjaro® are prescribed for weight management only where a provider determines it is clinically appropriate.</p>
   </div>
 </section>
 <section class="section section--alt">
@@ -36,20 +38,20 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
     <div class="tablewrap"><table class="compare compare--wide">
       <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-hi">GLPUSA</th><th scope="col">Brand-name pens<span class="sub">Manufacturer direct</span></th><th scope="col">Generic telehealth<span class="sub">Weight-loss tab on a big menu</span></th><th scope="col">Local clinic</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Forms offered</th><td class="is-hi">Tablet, vial and pen</td><td>Pen (and vial for some strengths)</td><td>Usually vial only</td><td>Varies</td></tr>
-        <tr><th scope="row">Semaglutide from</th><td class="is-hi price"><span class="num">${money(D.fromPrice(D.byCompound('semaglutide')))}/mo</span></td><td>Several hundred dollars a month, list price</td><td>Often similar, with membership fees on top</td><td>Visit fees plus medication</td></tr>
+        <tr><th scope="row">Products</th><td class="is-hi">Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic®, Mounjaro®</td><td>One manufacturer's products</td><td>Usually compounded vials, brand on request</td><td>Varies</td></tr>
+        <tr><th scope="row">From</th><td class="is-hi price"><span class="num">${money(D.fromPrice(D.PRODUCTS))}/mo</span>, no membership</td><td>Same manufacturer cash price, no provider</td><td>Similar medication price plus a monthly membership</td><td>Visit fees plus pharmacy price</td></tr>
         <tr><th scope="row">Provider review</th><td class="is-hi yes">Included, within 24 hours</td><td>Separate prescription needed</td><td>Often a separate membership</td><td>In person, appointment required</td></tr>
         <tr><th scope="row">Supplies and shipping</th><td class="is-hi yes">Included</td><td>Varies</td><td>Varies</td><td>Pharmacy pickup</td></tr>
         <tr><th scope="row">Dose changes</th><td class="is-hi yes">Included, by message</td><td>New prescription each step</td><td>Varies</td><td>Follow-up visit</td></tr>
-        <tr><th scope="row">FDA-approved product</th><td class="is-hi no">No, compounded</td><td class="yes">Yes</td><td class="no">Usually compounded</td><td>Either</td></tr>
+        <tr><th scope="row">FDA-approved product</th><td class="is-hi yes">Yes, manufacturer-sealed</td><td class="yes">Yes</td><td class="no">Often compounded</td><td>Either</td></tr>
         <tr><th scope="row">Cancel</th><td class="is-hi yes">From your account, any time</td><td>Varies</td><td>Often a retention flow</td><td>Stop going</td></tr>
       </tbody>
     </table></div>
-    <p class="tiny mt-16">Brand products (Wegovy®, Ozempic®, Zepbound®, Mounjaro®) are FDA-approved and are not sold here. Compounded medications are not FDA-approved. Third-party pricing changes often; check the current list price before deciding.</p>
+    <p class="tiny mt-16">Third-party pricing changes often; check the current price before deciding. GLPUSA is not affiliated with Novo Nordisk, Eli Lilly or any telehealth company named for comparison.</p>
   </div>
 </section>
 <section class="section"><div class="wrap">${H.ctaBand()}</div></section>`;
-  return H.layout({ title: 'Compare tablet, vial and pen', description: 'Compounded semaglutide and tirzepatide as a tablet, vial or pen, compared on routine, needle, storage, absorption and price.', path: '/compare', body });
+  return H.layout({ title: 'Compare tablet, vial and pen', description: 'Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® compared on routine, needle, storage, strengths and price.', path: '/compare', body });
 }
 
 function findMyForm() {
@@ -57,7 +59,7 @@ function findMyForm() {
 ${pageHead('Find my form', 'Four questions. <span class="accent">One recommendation.</span>', 'Needle comfort, routine, budget and molecule. No email, no account. The answer deep-links to a product with the 6-month plan preselected; your provider still sets the dose.')}
 <section class="section section--tight"><div class="wrap wrap--narrow">${H.quiz()}</div></section>
 <section class="section section--alt"><div class="wrap"><div class="mb-24"><p class="eyebrow">Or browse</p><h2 class="h2 mt-8">All three forms.</h2></div><div class="grid grid-3">${['tablet', 'vial', 'pen'].map((f) => H.formCard(f)).join('')}</div></div></section>`;
-  return H.layout({ title: 'Find my form', description: 'A 60-second quiz that recommends a tablet, vial or pen based on needle comfort, routine and budget.', path: '/find-my-form', body });
+  return H.layout({ title: 'Find my form', description: 'A 60-second quiz that recommends a pill, vial or pen based on needle comfort, routine and budget.', path: '/find-my-form', body });
 }
 
 function howItWorks() {
@@ -114,19 +116,19 @@ ${pageHead('How it works', 'From intake to first dose <span class="accent">in un
 
 function pricing() {
   const body = `
-${pageHead('Pricing', 'One number. <span class="accent">Provider review, supplies and shipping included.</span>', 'No consultation fee. No insurance. No hidden fees. FSA/HSA eligible. You are not charged until a licensed provider approves your prescription.')}
-<section class="section section--tight"><div class="wrap">${H.priceStrip({ plan: 'quarterly' })}</div></section>
+${pageHead('Pricing', 'One number per strength. <span class="accent">Provider review, supplies and shipping included.</span>', 'No consultation fee. No membership. No hidden fees. FSA/HSA eligible. Prices follow the manufacturers’ cash-pay programs. You are not charged until a licensed provider approves your prescription.')}
+<section class="section section--tight"><div class="wrap">${H.priceStrip()}</div></section>
 <section class="section section--alt">
   <div class="wrap">
     <div class="grid grid-3" style="align-items:start">
-      <div class="card"><p class="eyebrow">Included in every plan</p>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and form switches', 'Supplies: syringes or pen needles, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
-      <div class="card"><p class="eyebrow">How billing works</p><ul class="icon-list mt-16"><li>${I.checkCircle}<span>Longer plans lower the per-month price. The plan total is billed at the start of each period.</span></li><li>${I.checkCircle}<span>Payment is taken only after a provider writes your prescription.</span></li><li>${I.checkCircle}<span>Tirzepatide 10 mg+ (vial) and 12.5 mg+ (pen) add ${money(40)}/mo, shown before intake.</span></li><li>${I.checkCircle}<span>Shipped medication cannot be returned. Cancel before the next fulfillment date.</span></li></ul></div>
+      <div class="card"><p class="eyebrow">Included in every plan</p>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes or pen needles, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
+      <div class="card"><p class="eyebrow">How billing works</p><ul class="icon-list mt-16"><li>${I.checkCircle}<span>Billed monthly for the strength you are prescribed. Step-ups are shown before they happen.</span></li><li>${I.checkCircle}<span>Payment is taken only after a provider writes your prescription.</span></li><li>${I.checkCircle}<span>Prices track the manufacturers’ cash-pay programs; if they drop, yours drops.</span></li><li>${I.checkCircle}<span>Shipped medication cannot be returned. Cancel before the next fulfillment date.</span></li></ul></div>
       <div class="card card--navy"><p class="eyebrow">Not charged until approved</p><h3 class="h3 mt-8">If it isn't right for you, you don't pay for it.</h3><p class="mt-12" style="color:rgba(246,244,238,.75)">A licensed provider reads every intake. If treatment is not appropriate, they tell you why and no payment is taken.</p><a class="btn btn--white mt-24" href="/intake">Start intake ${I.arrow}</a></div>
     </div>
   </div>
 </section>
 <section class="section"><div class="wrap wrap--narrow"><div class="mb-32"><p class="eyebrow">Pricing questions</p><h2 class="h2 mt-8">Asked often.</h2></div>${H.accordion(D.FAQ.filter((f) => f.cat === 'Pricing' || f.q === 'Can I cancel or pause?'), { id: 'faq' })}</div></section>`;
-  return H.layout({ title: 'Pricing', description: 'GLPUSA pricing: compounded semaglutide from $89/mo and tirzepatide from $149/mo. Provider review, supplies and shipping included. No consultation fee.', path: '/pricing', body });
+  return H.layout({ title: 'Pricing', description: 'GLPUSA pricing: Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® per month by strength. Provider review, supplies and shipping included. No membership fee.', path: '/pricing', body });
 }
 
 function safety() {
@@ -159,15 +161,16 @@ ${pageHead('Safety information', 'Read this before you start. <span class="accen
       <p><strong>Aspiration during anesthesia.</strong> Tell any provider planning a procedure that you take a GLP-1 medication; they may ask you to pause it.</p>
       <h2>Pregnancy and breastfeeding</h2>
       <p>Do not use if pregnant, planning pregnancy within two months, or breastfeeding. GLP-1 medications may reduce the effectiveness of oral contraceptives, especially tirzepatide; use a non-oral method for four weeks after starting and after each dose increase.</p>
-      <h2>Compounded medications</h2>
+      <h2>About these medications</h2>
+      <p>Every product is an FDA-approved, manufacturer-sealed medication from Novo Nordisk or Eli Lilly, dispensed by a licensed US pharmacy. The manufacturer's Medication Guide and Instructions for Use ship with every order and take precedence over anything on this page.</p>
       <p>${D.COMPLIANCE}</p>
-      <p>Our pharmacy partners are licensed 503A and/or FDA-registered 503B facilities. A certificate of analysis for your lot is available on request through your care team. Partner names are listed here as they are contracted.</p>
+      <p>Pharmacy partner names are listed here as they are contracted.</p>
       <h2>Reporting</h2>
       <p>Report side effects to your care team through your account. You may also report to the FDA MedWatch program at 1-800-FDA-1088.</p>
     </div>
   </div>
 </section>`;
-  return H.layout({ title: 'Safety information', description: 'Full safety information for compounded semaglutide and tirzepatide: contraindications, side effects, warnings and when to stop.', path: '/safety', body });
+  return H.layout({ title: 'Safety information', description: 'Full safety information for Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro®: contraindications, side effects, warnings and when to stop.', path: '/safety', body });
 }
 
 function faq() {
@@ -188,12 +191,12 @@ ${pageHead('FAQ', 'Questions, <span class="accent">answered plainly.</span>', ''
 
 function about() {
   const body = `
-${pageHead('About', 'A pharmacy with good design, <span class="accent">not a lifestyle brand.</span>', 'GLPUSA exists to do one thing well: get the two GLP-1 molecules that work into the form you will actually keep taking, at a price you can see, with a licensed provider in the loop.')}
+${pageHead('About', 'The real medications, <span class="accent">without the runaround.</span>', 'GLPUSA exists to do one thing well: get the FDA-approved GLP-1s from Novo Nordisk and Lilly into the form you will actually keep taking, at a price you can see, with a licensed provider in the loop and no membership fee.')}
 <section class="section section--tight">
   <div class="wrap">
     <div class="grid grid-3">
       <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.stethoscope}</div><h3 class="h4">Licensed providers</h3><p class="muted mt-8">Every intake is reviewed by a provider licensed in your state through our telehealth partner. We say provider, not doctor, because the reviewer may be a physician, nurse practitioner or physician assistant.</p></div>
-      <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.flask}</div><h3 class="h4">Licensed pharmacies</h3><p class="muted mt-8">Compounded in licensed 503A and/or FDA-registered 503B US pharmacies. Certificate of analysis for your lot on request. Partner names are published here as they are contracted.</p></div>
+      <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.flask}</div><h3 class="h4">Licensed pharmacies</h3><p class="muted mt-8">Manufacturer-sealed products dispensed by licensed, accredited US pharmacies, cold chain tracked to your door. Partner names are published here as they are contracted.</p></div>
       <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.shield}</div><h3 class="h4">No fake numbers</h3><p class="muted mt-8">You will not find review counts, patient totals or before-and-after bodies on this site until they are real and verifiable. The price, the routine and the risks are enough to decide on.</p></div>
     </div>
   </div>
@@ -201,15 +204,15 @@ ${pageHead('About', 'A pharmacy with good design, <span class="accent">not a lif
 <section class="section section--alt">
   <div class="wrap wrap--prose prose">
     <h2>What we sell, and what we don't</h2>
-    <p>Two molecules: semaglutide and tirzepatide. Three forms: a daily tablet, a weekly multi-dose vial, and a disposable weekly pen. That is the whole catalog on purpose. No peptide stacks, no hormone menus, no wearables.</p>
-    <p>All of it is compounded medication, prescription only, prepared for you individually by a licensed US pharmacy after a licensed provider decides treatment is appropriate. None of it is an FDA-approved product and none of it is Wegovy®, Ozempic®, Zepbound® or Mounjaro®.</p>
+    <p>The FDA-approved GLP-1s and nothing else: Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic® and Mounjaro®. Three forms: a daily pill, a weekly vial, and pre-filled weekly pens. That is the whole catalog on purpose. No compounded look-alikes, no peptide stacks, no hormone menus.</p>
+    <p>All of it is prescription only, manufacturer-sealed, and dispensed by a licensed US pharmacy after a licensed provider decides treatment is appropriate.</p>
     <h2>How we price</h2>
-    <p>One number per product per plan length. It includes the provider review, dose changes, supplies, messaging and shipping. No consultation fee, no membership, no insurance billing. The same price feeds every page on this site, so what you see on the homepage is what you see at checkout.</p>
+    <p>One number per strength, per month. It includes the provider review, dose changes, supplies, messaging and shipping. No consultation fee, no membership, no insurance billing. Prices follow the manufacturers’ cash-pay programs, and the same price feeds every page on this site, so what you see on the homepage is what you see at checkout.</p>
     <h2>Contact</h2>
     <p>${D.SITE.email} · ${D.SITE.phone} · ${D.SITE.hours}. Members message their care team from their account.</p>
   </div>
 </section>`;
-  return H.layout({ title: 'About', description: 'GLPUSA sells compounded semaglutide and tirzepatide as tablets, vials and pens, prescribed by licensed US providers. Who we are and how we work.', path: '/about', body });
+  return H.layout({ title: 'About', description: 'GLPUSA sells FDA-approved Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® as pills, vials and pens, prescribed by licensed US providers. Who we are and how we work.', path: '/about', body });
 }
 
 function contact() {

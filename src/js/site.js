@@ -6,7 +6,6 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CAT = JSON.parse($('#glpusa-catalog').textContent);
   const ART = JSON.parse($('#glpusa-art').textContent);
-  const PLAN = Object.fromEntries(CAT.plans.map((p) => [p.key, p]));
   const PRODUCT = Object.fromEntries(CAT.products.map((p) => [p.sku, p]));
   const money = (n) => '$' + Number(n).toLocaleString('en-US');
   const store = {
@@ -46,7 +45,7 @@
     price(c) {
       const p = PRODUCT[c.sku];
       const s = p.strengths.find((x) => x.label === c.strength);
-      return p.price[c.plan] + (s && s.surcharge ? s.surcharge : 0);
+      return s ? s.price : p.minPrice;
     },
     render() {
       const c = this.get();
@@ -60,19 +59,17 @@
         return;
       }
       const p = PRODUCT[c.sku];
-      const pl = PLAN[c.plan];
       const per = this.price(c);
       body.innerHTML = `<div class="cartline">
         <div class="art">${ART[c.sku]}</div>
-        <div><b>${p.name}</b><div class="meta">${c.strength === 'auto' ? 'Strength set by your provider' : c.strength + ' · ' + p.unit}</div>
-          <select aria-label="Plan length" data-cart-plan>${CAT.plans.map((x) => `<option value="${x.key}" ${x.key === c.plan ? 'selected' : ''}>${x.name} — ${money(p.price[x.key] + (per - p.price[c.plan]))}/mo${x.badge ? ' · ' + x.badge : ''}</option>`).join('')}</select>
+        <div><b>${p.name}</b><div class="meta">${c.strength === 'auto' ? 'Strength set by your provider · starts at ' + p.strengths[0].label : c.strength + ' · ' + p.unit}</div>
+          <div class="meta">${PRODUCT[c.sku].indication === 't2d' ? 'FDA-approved for type 2 diabetes' : 'FDA-approved for weight loss'} · billed monthly</div>
           <button class="remove" data-cart-remove>Remove</button></div>
       </div>
       <div class="cart-incl"><h4>Included</h4><ul>${p.inBox.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`;
-      foot.innerHTML = `<div class="cart-total"><span><small>${pl.months === 1 ? 'Billed monthly' : 'Billed every ' + pl.months + ' months'}</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
-        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}&plan=${c.plan}">Review and continue</a>
+      foot.innerHTML = `<div class="cart-total"><span><small>Billed monthly, cancel any time</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
+        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}">Review and continue</a>
         <p class="cart-note">Not charged until a licensed provider approves your prescription.</p>`;
-      $('[data-cart-plan]', body).addEventListener('change', (e) => this.set({ ...c, plan: e.target.value }));
       $('[data-cart-remove]', body).addEventListener('click', () => this.set(null));
     },
     open() {
@@ -137,35 +134,9 @@
         chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
         const v = c.dataset.filter;
         $$('[data-form]', grid).forEach((card) => {
-          const show = v === 'all' || card.dataset.form === v || card.dataset.compound === v;
+          const show = v === 'all' || card.dataset.form === v || card.dataset.compound === v || card.dataset.maker === v;
           card.classList.toggle('is-hidden', !show);
         });
-      })
-    );
-  });
-
-  /* ---------- cadence toggle (pricing strips) ---------- */
-  $$('[data-cadence-toggle]').forEach((tog) => {
-    const scope = tog.closest('section') || document;
-    const note = $('[data-cadence-note]', scope);
-    const countUp = (el, to) => {
-      const from = Number(el.textContent.replace(/[^0-9.]/g, '')) || 0;
-      if (reduced || from === to) { el.textContent = to; return; }
-      const t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 400); const e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    };
-    $$('[data-plan]', tog).forEach((b) =>
-      b.addEventListener('click', () => {
-        const plan = b.dataset.plan;
-        $$('[data-plan]', tog).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        const pl = PLAN[plan];
-        $$('[data-price-card]', scope).forEach((card) => {
-          const prices = JSON.parse(card.dataset.prices);
-          countUp($('[data-amt]', card), prices[plan]);
-          $('[data-tot]', card).textContent = pl.months === 1 ? 'billed monthly' : `${money(prices[plan] * pl.months)} billed every ${pl.months} months`;
-        });
-        if (note) note.textContent = `${pl.note}. Cancel or pause any time.`;
       })
     );
   });
@@ -203,21 +174,16 @@
     const p = PRODUCT[sku];
     const sticky = $('[data-sticky]');
     const out = (k) => $$(`[data-out="${k}"]`);
-    const state = () => ({ sku, strength: ($('input[name=strength]:checked', box) || {}).value || 'auto', plan: ($('input[name=plan]:checked', box) || {}).value || 'quarterly' });
+    const state = () => ({ sku, strength: ($('input[name=strength]:checked', box) || {}).value || 'auto' });
     const update = () => {
       const s = state();
       const per = cart.price(s);
-      const pl = PLAN[s.plan];
-      out('price').forEach((el) => (el.textContent = money(per)));
-      out('cadence').forEach((el) => (el.textContent = pl.months === 1 ? 'per month, billed monthly' : `per month, ${money(per * pl.months)} billed every ${pl.months} months`));
-      out('cta').forEach((el) => (el.textContent = `Start intake, ${money(per)}/mo`));
-      out('plan-name').forEach((el) => (el.textContent = pl.name));
-      out('strength').forEach((el) => (el.textContent = s.strength === 'auto' ? 'Provider-set strength' : s.strength));
       const st = p.strengths.find((x) => x.label === s.strength);
-      out('surcharge').forEach((el) => (el.hidden = !(st && st.surcharge)));
-      $$('[data-intake-link]', box).forEach((a) => (a.href = `/intake?sku=${sku}&strength=${encodeURIComponent(s.strength)}&plan=${s.plan}`));
-      $$('[data-plan-price]', box).forEach((el) => { const k = el.dataset.planPrice; const base = p.price[k] + (st && st.surcharge ? st.surcharge : 0); $('b', el).textContent = money(base) + '/mo'; $('small', el).textContent = PLAN[k].months === 1 ? 'billed monthly' : money(base * PLAN[k].months) + ' every ' + PLAN[k].months + ' mo'; });
-      // swap the art label to the chosen strength
+      out('price').forEach((el) => (el.textContent = money(per)));
+      out('cadence').forEach((el) => (el.textContent = `per month at ${st ? st.label : p.strengths[0].label + ' starter'}, billed monthly`));
+      out('cta').forEach((el) => (el.textContent = `Start intake, ${money(per)}/mo`));
+      out('strength').forEach((el) => (el.textContent = s.strength === 'auto' ? 'Provider-set strength' : s.strength));
+      $$('[data-intake-link]', box).forEach((a) => (a.href = `/intake?sku=${sku}&strength=${encodeURIComponent(s.strength)}`));
       const stageLabel = $('[data-stage-strength]');
       if (stageLabel) stageLabel.textContent = s.strength === 'auto' ? p.strengths[0].label + ' starter' : s.strength;
     };
@@ -225,9 +191,8 @@
     $$('[data-add-cart]', box).forEach((b) =>
       b.addEventListener('click', () => { cart.set(state()); cart.open(); })
     );
-    // preselect from query
     const q = new URLSearchParams(location.search);
-    if (q.get('plan') && $(`input[name=plan][value="${q.get('plan')}"]`, box)) $(`input[name=plan][value="${q.get('plan')}"]`, box).checked = true;
+    if (q.get('strength') && $(`input[name=strength][value="${q.get('strength')}"]`, box)) $(`input[name=strength][value="${q.get('strength')}"]`, box).checked = true;
     update();
     if (sticky) {
       const io = new IntersectionObserver(([e]) => sticky.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
@@ -256,23 +221,24 @@
       else if (routine === 'daily' && needle !== 'fine') form = 'tablet';
       else if (needle === 'rather-not' || priority === 'ease') form = 'pen';
       if (needle === 'fine' && priority === 'price') form = 'vial';
-      const compound = molecule === 'tirzepatide' ? 'tirzepatide' : 'semaglutide';
-      const p = CAT.products.find((x) => x.form === form && x.compound === compound);
-      const f = CAT.forms.find((x) => x.key === form);
+      const mol = molecule === 'tirzepatide' ? 'tirzepatide' : 'semaglutide';
+      const sku = form === 'tablet' ? (mol === 'tirzepatide' ? 'foundayo' : 'wegovy-pill') : form === 'vial' ? 'zepbound-vial' : mol === 'tirzepatide' ? 'zepbound-kwikpen' : 'wegovy-pen';
+      const p = CAT.products.find((x) => x.sku === sku);
       const why = {
-        tablet: 'No needle, no fridge, one tablet every morning. The tradeoff is less predictable absorption, so the morning rule matters.',
-        vial: 'The lowest price on the site. A thin insulin needle once a week, and you draw the dose yourself from a dosing card.',
-        pen: 'Pre-filled and pre-measured: dial, press, hold ten seconds. You pay a little more than the vial for never handling a syringe.',
-      }[form];
+        'wegovy-pill': 'FDA-approved semaglutide as a daily pill: no needle, no fridge, the lowest starting price on the site. The tradeoff is a morning rule: empty stomach, small sip of water, wait 30 minutes.',
+        'foundayo': 'Lilly’s small-molecule GLP-1 pill with no food or water rules. There is no tirzepatide pill, so this is the Lilly daily option.',
+        'zepbound-vial': 'Tirzepatide at the lowest price. A thin insulin needle once a week, and you draw up one single-dose vial per dose.',
+        'wegovy-pen': 'Pre-filled, single-dose, click and hold. The simplest weekly routine, and the only one with the heart-event indication.',
+        'zepbound-kwikpen': 'Four weekly tirzepatide doses in one pre-filled pen: dial, press, hold. No syringes.',
+      }[sku];
       $('[data-result-name]', root).textContent = p.name;
       $('[data-result-why]', root).textContent = why + (molecule === 'unsure' ? ' We defaulted to semaglutide; your provider can recommend tirzepatide if it suits you better.' : '');
       $('[data-result-art]', root).innerHTML = ART[p.sku];
-      $('[data-result-link]', root).href = `/products/${p.sku}?plan=semiannual`;
-      $('[data-result-link]', root).innerHTML = `Choose plan, from ${money(p.price.semiannual)}/mo`;
+      $('[data-result-link]', root).href = `/products/${p.sku}`;
+      $('[data-result-link]', root).innerHTML = `Choose strength, from ${money(p.minPrice)}/mo`;
       qs.forEach((q) => q.classList.remove('is-on'));
       prog.forEach((b) => b.classList.add('is-on'));
       res.classList.add('is-on');
-      void f;
     };
     qs.forEach((q, k) =>
       $$('[data-answer]', q).forEach((b) =>
@@ -324,13 +290,13 @@
     const steps = $$('.intake__step', form), prog = $$('.intake__prog i', form);
     let i = 0;
     const q = new URLSearchParams(location.search);
-    const sel = { sku: q.get('sku'), strength: q.get('strength') || 'auto', plan: q.get('plan') || 'quarterly' };
+    const sel = { sku: q.get('sku'), strength: q.get('strength') || 'auto' };
     if (!sel.sku || !PRODUCT[sel.sku]) { const c = cart.get(); if (c) Object.assign(sel, c); }
     const summary = $('[data-intake-summary]', form);
     if (summary) {
       if (sel.sku && PRODUCT[sel.sku]) {
         const p = PRODUCT[sel.sku];
-        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><b>${p.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${PLAN[sel.plan].name} plan · ${money(cart.price(sel))}/mo</small><br><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
+        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><b>${p.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${money(cart.price(sel))}/mo, billed monthly</small><br><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
       } else {
         summary.innerHTML = `<div class="art"></div><div><b>No product selected</b><small>That is fine. Your provider can recommend one, or <a class="link" href="/find-my-form">find your form</a> first.</small></div>`;
       }

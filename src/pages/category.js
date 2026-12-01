@@ -4,25 +4,25 @@ const { I, money } = H;
 
 const COPY = {
   tablet: {
-    h1: 'The daily tablet. <span class="accent">No needle, no fridge.</span>',
-    lead: 'Compounded semaglutide and tirzepatide as a once-daily oral tablet. One tablet on waking, 30 minutes before food. Ships at room temperature in a sealed bottle.',
-    honest: ['Oral GLP-1 absorbs less predictably than an injection, so the dosing is different and the morning rule matters more.', 'Tablets suit people who would never inject and who keep routines. If you forget morning rules, the weekly forms are easier to stick to.', 'Same titration idea: start low, move up every four weeks only if your stomach is fine with it.'],
-    routine: [['Wake up', 'One tablet with a sip of water before anything else.'], ['Wait 30 minutes', 'No food, coffee or other medication for half an hour.'], ['Carry on', 'Breakfast when you are ready. Same time every day.']],
-    faqs: ['Does the tablet work as well as the injection?', 'What strength will I start on?', 'How is it shipped?'],
+    h1: 'The daily pill. <span class="accent">No needle, no fridge.</span>',
+    lead: 'The Wegovy® pill (semaglutide), Foundayo™ (orforglipron) and the Ozempic® pill. One tablet a day, manufacturer-sealed, shipped at room temperature.',
+    honest: ['The Wegovy® pill must be taken on an empty stomach with a small sip of water, then nothing for 30 minutes. Foundayo™ has no food or water rules at all.', 'Oral GLP-1s absorb less predictably than injections, which is why the dosing is different. Taken correctly they work for many people.', 'The Ozempic® pill is the diabetes product; providers prescribe it for weight management only where clinically appropriate.'],
+    routine: [['Once a day', 'One tablet. Wegovy® pill: on waking, empty stomach. Foundayo™: any time.'], ['Same time daily', 'Pick a time you will keep.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
+    faqs: ['Are these the real brand-name medications?', 'What strength will I start on?', 'How is it shipped?'],
   },
   vial: {
-    h1: 'The weekly vial. <span class="accent">Our lowest price.</span>',
-    lead: 'Compounded semaglutide and tirzepatide in a multi-dose vial. One 40-second injection a week with a thin insulin syringe. Every box has the vial, syringes, swabs, a sharps pouch and a dosing card.',
-    honest: ['The vial is the same medication as the pen for $40–$50/mo less. The difference is that you draw up the dose yourself.', 'Most first-timers are fine after the first injection. The needle is the thin insulin type and the dosing card shows the exact line.', 'Vials ship cold-packed and live in the fridge. They are sized to your prescribed dose so nothing is wasted.'],
-    routine: [['Draw up', 'Wipe the stopper, draw your units into the syringe. The card shows the line.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in, press slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Same day next week.']],
-    faqs: ['Semaglutide or tirzepatide?', 'What are the side effects?', 'How is it shipped?'],
+    h1: 'Zepbound® vials. <span class="accent">The lowest tirzepatide price.</span>',
+    lead: 'FDA-approved tirzepatide in manufacturer-filled single-dose vials. One 40-second injection a week with a thin insulin syringe. Syringes, swabs, a sharps pouch and a dosing card in every box.',
+    honest: ['The vial is the same Zepbound® as the pens, for less at most strengths. The difference is that you draw up the dose yourself.', 'Most first-timers are fine after the first injection. The needle is the thin insulin type and the card shows the exact line.', 'Vials ship cold-packed and live in the fridge. One vial is one dose, so nothing is wasted.'],
+    routine: [['Draw up', 'Wipe the stopper, draw the whole vial into the syringe.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in, press slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Same day next week.']],
+    faqs: ['Semaglutide, tirzepatide or orforglipron?', 'What are the side effects?', 'How is it shipped?'],
   },
   pen: {
-    h1: 'The disposable pen. <span class="accent">Dial, press, done.</span>',
-    lead: 'Compounded semaglutide and tirzepatide in a pre-filled, pre-measured dial pen. Four weekly doses per pen. No vial, no drawing up, no air bubbles.',
-    honest: ['The pen is the same medication as the vial. You pay $40–$50/mo more for never handling a syringe.', 'Your provider steps you up by shipping the next-strength pen. The window shows the dose; a click confirms delivery.', 'Refrigerate until first use, then it is stable at room temperature for 28 days. It looks like a highlighter in a bag.'],
-    routine: [['Attach a needle', 'Twist on a fresh pen needle, pull off both caps.'], ['Dial your dose', 'Turn until the window shows your prescribed dose.'], ['Press and hold', 'Belly or thigh, press the button, hold ten seconds. Done for the week.']],
-    faqs: ['Why is the vial cheaper than the pen?', 'What are the side effects?', 'Can I switch forms, say from the vial to the pen?'],
+    h1: 'The pens. <span class="accent">Pre-filled by the maker.</span>',
+    lead: 'Wegovy® pen, Zepbound® KwikPen®, Ozempic® and Mounjaro®. The exact pens your doctor would name, manufacturer-sealed, once a week.',
+    honest: ['Wegovy® and Mounjaro® pens are single-dose: uncap, press, hold. The Zepbound® KwikPen® and Ozempic® pens hold four weekly doses and you dial each one.', 'Pens are the easiest routine. The Zepbound® vial is the same tirzepatide for less at most strengths if price matters most.', 'Ozempic® and Mounjaro® are FDA-approved for type 2 diabetes; a provider prescribes them for weight management only where clinically appropriate.'],
+    routine: [['Prepare', 'Single-dose pens: uncap. Multi-dose pens: attach a needle and dial the dose.'], ['Press and hold', 'Belly, thigh or upper arm. Hold until the clicks stop or the counter reads 0.'], ['Done for the week', 'Same day next week. Sharps pouch for pens and needles.']],
+    faqs: ['Why are Ozempic® and Mounjaro® listed if they are diabetes drugs?', 'What are the side effects?', 'Can I switch products, say from the vial to the KwikPen®?'],
   },
 };
 
@@ -42,15 +42,15 @@ module.exports = function category(formKey) {
       <div class="hero__ctas"><a class="btn btn--primary btn--lg" href="#products">Choose a plan ${I.arrow}</a><a class="btn btn--secondary btn--lg" href="/find-my-form">Not sure? Find my form</a></div>
     </div>
     <div class="family" data-tilt>
-      ${list.map((p, i) => `<div class="${H.artClass(p)} ${i === 0 ? 'back' : ''}" style="height:100%;display:flex;align-items:flex-end">${H.productArt(p, { tilt: formKey === 'pen' ? (i === 0 ? -10 : 8) : i === 0 ? -5 : 4 })}</div>`).join('')}
+      ${list.slice(0, 3).map((p, i) => `<div class="${H.artClass(p)} ${i === 0 ? 'back' : ''}" style="height:100%;display:flex;align-items:flex-end">${H.productArt(p, { tilt: formKey === 'pen' ? (i === 0 ? -10 : 8) : i === 0 ? -5 : 4 })}</div>`).join('')}
     </div>
   </div>
 </section>
 
 <section class="section section--alt" id="products">
   <div class="wrap">
-    <div class="between mb-24"><div><p class="eyebrow">${f.name}</p><h2 class="h2 mt-8">Two molecules, one routine.</h2></div><p class="lead" style="max-width:40ch">${D.COMPOUNDS.tirzepatide.blurb}</p></div>
-    <div class="grid grid-2">${list.map((p) => H.productCard(p)).join('')}</div>
+    <div class="between mb-24"><div><p class="eyebrow">${f.name}</p><h2 class="h2 mt-8">${list.length === 1 ? 'One product, one routine.' : `${list.length} products, one routine.`}</h2></div><p class="lead" style="max-width:40ch">Prices are per month at the starting strength. Your provider sets the strength and the pace.</p></div>
+    <div class="grid ${list.length <= 2 ? 'grid-2' : list.length === 4 ? 'grid-2' : 'grid-3'}">${list.map((p) => H.productCard(p)).join('')}</div>
   </div>
 </section>
 
@@ -81,7 +81,7 @@ module.exports = function category(formKey) {
 <section class="section">
   <div class="wrap wrap--narrow">
     <div class="mb-32"><p class="eyebrow">FAQ</p><h2 class="h2 mt-8">${f.name}, answered.</h2></div>
-    ${H.accordion(D.FAQ.filter((x) => c.faqs.includes(x.q)).concat([{ q: 'What does the price include?', a: 'Medication, the provider review, dose changes, supplies, messaging and shipping. One number, billed on your plan, cancel from your account.' }]), { id: 'faq' })}
+    ${H.accordion(D.FAQ.filter((x) => c.faqs.includes(x.q)).concat([{ q: 'What does the price include?', a: 'Medication, the provider review, dose changes, supplies, messaging and shipping. One number per strength, billed monthly, cancel from your account.' }]), { id: 'faq' })}
   </div>
 </section>
 
@@ -89,7 +89,7 @@ module.exports = function category(formKey) {
 
   return H.layout({
     title: f.name,
-    description: `${f.name}: compounded semaglutide and tirzepatide from ${money(D.fromPrice(list))}/mo. ${f.tagline} Prescribed by licensed US providers, shipped free.`,
+    description: `${f.name}: ${list.map((p) => p.name).join(', ')} from ${money(D.fromPrice(list))}/mo. ${f.tagline} FDA-approved, prescribed by licensed US providers, shipped free.`,
     path: f.path,
     body,
   });

@@ -45,8 +45,8 @@ function intake() {
       h: 'Your preference.',
       help: 'Your provider makes the final recommendation, but they want to know what you will actually keep taking.',
       body: `<div class="summary" data-intake-summary></div>
-      <div class="field" data-required><label>Which form do you prefer?</label><div class="opts">${[['tablet', 'Tablet — daily, no needle'], ['vial', 'Vial — weekly injection, lowest price'], ['pen', 'Pen — weekly, pre-filled'], ['unsure', 'Let my provider recommend']].map(([v, l]) => check('form', v, l, { radio: true })).join('')}</div><p class="err">Pick one.</p></div>
-      <div class="field" data-required><label>Which molecule?</label><div class="opts">${[['semaglutide', 'Semaglutide'], ['tirzepatide', 'Tirzepatide'], ['unsure', 'Let my provider recommend']].map(([v, l]) => check('molecule', v, l, { radio: true })).join('')}</div><p class="err">Pick one.</p></div>
+      <div class="field" data-required><label>Which form do you prefer?</label><div class="opts">${[['tablet', 'Pill — daily, no needle'], ['vial', 'Vial — weekly injection, lowest tirzepatide price'], ['pen', 'Pen — weekly, pre-filled by the manufacturer'], ['unsure', 'Let my provider recommend']].map(([v, l]) => check('form', v, l, { radio: true })).join('')}</div><p class="err">Pick one.</p></div>
+      <div class="field" data-required><label>Which molecule?</label><div class="opts">${[['semaglutide', 'Semaglutide — Wegovy® or Ozempic®'], ['tirzepatide', 'Tirzepatide — Zepbound® or Mounjaro®'], ['orforglipron', 'Orforglipron — Foundayo™'], ['unsure', 'Let my provider recommend']].map(([v, l]) => check('molecule', v, l, { radio: true })).join('')}</div><p class="err">Pick one.</p></div>
       <div class="field"><label for="notes">Anything else your provider should know?</label><textarea class="textarea" id="notes" name="notes"></textarea></div>`,
     },
     {
@@ -89,7 +89,7 @@ function thanks() {
     <div class="grid mt-48" style="gap:12px">
       <div class="card"><div class="row"><span class="step__num" style="width:40px;height:40px;font-size:16px">1</span><div><b>Review</b><p class="muted small">If the provider has questions, they message you by email and in the portal. Most reviews finish the same business day.</p></div></div></div>
       <div class="card"><div class="row"><span class="step__num" style="width:40px;height:40px;font-size:16px">2</span><div><b>Decision</b><p class="muted small">Approved: you receive a secure link to add payment and confirm your plan. Not approved: they tell you why, and you pay nothing.</p></div></div></div>
-      <div class="card"><div class="row"><span class="step__num" style="width:40px;height:40px;font-size:16px">3</span><div><b>Shipping</b><p class="muted small">Your order ships free in an unmarked box, typically 3–5 business days after payment. Cold-packed where needed.</p></div></div></div>
+      <div class="card"><div class="row"><span class="step__num" style="width:40px;height:40px;font-size:16px">3</span><div><b>Shipping</b><p class="muted small">Your manufacturer-sealed order ships free from a licensed US pharmacy, typically 3–5 business days after payment. Cold-packed where needed.</p></div></div></div>
     </div>
     <div class="notice notice--info mt-32">${I.info}<span>Nothing from this intake is stored in your browser. Questions? ${D.SITE.email}</span></div>
     <div class="row mt-32"><a class="btn btn--primary" href="/how-it-works">What to expect</a><a class="btn btn--ghost" href="/safety">Safety information</a></div>

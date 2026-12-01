@@ -1,6 +1,9 @@
 // Layout + component library. Every page is a function returning a full HTML document via layout().
+const fs = require('fs');
+const path = require('path');
 const art = require('../art/gen');
 const D = require('../data/catalog');
+const STATIC = path.join(__dirname, '..', 'static');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (n) => `$${Number(n).toLocaleString('en-US')}`;
@@ -33,46 +36,50 @@ const I = {
   bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
 };
 
-/* ---------- product art ---------- */
+/* ---------- product art: real product photo, SVG render as fallback ---------- */
 let artSeq = 0;
+const hasImage = (p) => !!(p.image && fs.existsSync(path.join(STATIC, p.image.src.replace(/^\//, ''))));
+const plain = (p) => p.brand.toLowerCase().replace(/[\u00ae\u2122]/g, '');
 function productArt(p, opts = {}) {
+  if (hasImage(p)) return `<img class="prodimg prodimg--${p.image.fit || 'tall'}" src="${p.image.src}" alt="${esc(p.image.alt)}" ${opts.eager ? '' : 'loading="lazy"'} decoding="async">`;
   const c = D.COMPOUNDS[p.compound];
   const id = `a${++artSeq}`;
   const tilt = opts.tilt ?? 0;
-  const name = c.key;
-  if (p.form === 'vial') return art.vial({ tint: c.tint, name, sub: opts.sub ?? p.artSub, id, tilt });
-  if (p.form === 'pen') return art.pen({ tint: c.tint, name, sub: opts.sub ?? p.artSub, dose: opts.dose ?? p.strengths[0].label.replace(' mg', ''), id, tilt });
-  if (opts.variant === 'pill') return art.tablet({ tint: c.tint, id, tilt: opts.tilt ?? -18 });
-  return art.bottle({ tint: c.tint, name, sub: opts.sub ?? p.artSub, id, tilt });
+  if (p.form === 'vial') return art.vial({ tint: c.tint, name: plain(p), sub: p.strengths[0].label, brand: 'glpusa', id, tilt });
+  if (p.form === 'pen') return art.pen({ tint: c.tint, name: plain(p), sub: p.strengths[0].label, dose: p.strengths[0].label.replace(' mg', ''), brand: 'glpusa', id, tilt });
+  return art.bottle({ tint: c.tint, name: plain(p), sub: p.strengths[0].label + ' tablets', brand: 'glpusa', id, tilt });
 }
 function artClass(p) { return p.form === 'tablet' ? 'art-tablet is-tablet' : p.form === 'pen' ? 'is-pen' : 'is-vial'; }
 
 /* ---------- small components ---------- */
-const compoundChip = (p) => `<span class="chip chip--${p.compound === 'semaglutide' ? 'sema' : 'tirz'}"><i class="dot"></i>${D.COMPOUNDS[p.compound].name}</span>`;
+const makerChip = (p) => `<span class="chip chip--${p.maker}">${D.MAKERS[p.maker].name}</span>`;
+const compoundChip = (p) => `<span class="chip chip--${p.compound === 'semaglutide' ? 'sema' : p.compound === 'tirzepatide' ? 'tirz' : 'orfo'}"><i class="dot"></i>${D.COMPOUNDS[p.compound].name}</span>`;
+const fdaChip = (p) => (p.indication === 't2d' ? '<span class="chip chip--warn">FDA-approved for type 2 diabetes</span>' : '<span class="chip chip--ok">FDA-approved for weight loss</span>');
 const rxChip = () => '<span class="chip chip--rx">Rx only</span>';
-const fromPrice = (p, cls = 'from') => `<span class="${cls}"><small>From</small> ${money(p.price.semiannual)}<small>/mo</small></span>`;
+const fromPrice = (p, cls = 'from') => `<span class="${cls}"><small>From</small> ${money(D.minPrice(p))}<small>/mo</small></span>`;
 const btn = (label, href, cls = 'btn--primary', extra = '') => `<a class="btn ${cls}" href="${href}" ${extra}>${label}</a>`;
 const checkList = (items, cls = 'included') => `<ul class="${cls}">${items.map((t) => `<li>${I.checkCircle}<span>${t}</span></li>`).join('')}</ul>`;
 
-function productCard(p, opts = {}) {
+function productCard(p) {
   const f = D.FORMS[p.form];
-  return `<article class="pcard" data-form="${p.form}" data-compound="${p.compound}">
+  return `<article class="pcard" data-form="${p.form}" data-compound="${p.compound}" data-maker="${p.maker}">
   <a class="pcard__art" href="/products/${p.sku}" aria-label="${esc(p.name)}">
-    <div class="pcard__badges">${rxChip()}${compoundChip(p)}</div>
-    <div class="${artClass(p)}" style="display:contents">${productArt(p, { tilt: opts.tilt ?? (p.form === 'tablet' ? -5 : p.form === 'pen' ? 8 : 0) })}</div>
+    <div class="pcard__badges">${rxChip()}${p.badge ? `<span class="chip" style="background:#fff">${p.badge}</span>` : ''}</div>
+    <div class="${artClass(p)}" style="display:contents">${productArt(p, { tilt: p.form === 'tablet' ? -5 : p.form === 'pen' ? 8 : 0 })}</div>
   </a>
   <div class="pcard__body">
+    <div class="row" style="gap:6px">${makerChip(p)}${compoundChip(p)}</div>
     <h3><a href="/products/${p.sku}">${p.name}</a></h3>
-    <p class="pcard__sub">${f.oneLiner}</p>
-    <div class="pcard__foot">${fromPrice(p)}<a class="btn btn--secondary btn--sm" href="/products/${p.sku}">Choose plan</a></div>
+    <p class="pcard__sub">${p.subtitle} ${f.routine}.</p>
+    <div class="pcard__foot">${fromPrice(p)}<a class="btn btn--secondary btn--sm" href="/products/${p.sku}">Choose strength</a></div>
   </div>
 </article>`;
 }
 
-function formCard(formKey, { hero = false, index = 0, compound } = {}) {
+function formCard(formKey, { hero = false, index = 0, sku } = {}) {
   const f = D.FORMS[formKey];
   const list = D.byForm(formKey);
-  const lead = compound ? list.find((p) => p.compound === compound) || list[0] : list[0];
+  const lead = sku ? D.product(sku) : list.find((p) => p.indication === 'weight') || list[0];
   const facts = [
     [I.calendar, f.routine],
     [I.needle, f.needle],
@@ -83,7 +90,7 @@ function formCard(formKey, { hero = false, index = 0, compound } = {}) {
   <div class="formcard__art">${hero ? '<span class="chip chip--rx formcard__chip">Rx only</span>' : ''}<div class="formcard__float ${artClass(lead)}">${productArt(lead, { tilt })}</div></div>
   <div class="formcard__body">
     <h3>${f.name}</h3>
-    <p class="muted">${f.tagline}</p>
+    <p class="muted">${list.map((p) => p.brand).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</p>
     <ul class="formcard__facts">${facts.map(([ic, t]) => `<li>${ic}${t}</li>`).join('')}</ul>
     <div class="formcard__foot"><span class="from"><small>From</small> ${money(D.fromPrice(list))}<small>/mo</small></span><span class="${hero ? 'btn btn--secondary btn--sm' : 'link'}">See ${hero ? f.singular.toLowerCase() + 's' : f.name.toLowerCase()} ${I.arrow}</span></div>
   </div>
@@ -110,8 +117,8 @@ function steps() {
     ['Answer the intake', 'About three minutes on your goals, history and medications. No appointment.', '3 min'],
     ['A licensed provider reviews it', 'A provider licensed in your state reads your intake and messages you if they have questions.', 'Within 24 hours'],
     ['Approved? Then you are charged', 'Not before. If treatment is not right for you, you pay nothing.', 'No charge until approved'],
-    ['It ships free', 'Plain unmarked box. Vials and pens cold-packed. Tablets at room temperature.', '3–5 business days'],
-    ['Adjust as you go', 'Dose changes, form switches and messaging are included. Pause or cancel from your account.', 'Included'],
+    ['It ships free', 'Manufacturer-sealed, from a licensed US pharmacy, in a plain box. Pens and vials cold-packed.', '3–5 business days'],
+    ['Adjust as you go', 'Dose changes, product switches and messaging are included. Pause or cancel from your account.', 'Included'],
   ];
   return `<div class="steps" data-stepper><div class="steps__line"><i></i></div>${S.map(
     ([h, p, m], i) => `<div class="step"><div class="step__num">${i + 1}</div><h3>${h}</h3><p>${p}</p><div class="meta">${m}</div></div>`
@@ -122,17 +129,17 @@ function compareTable({ highlight = '', full = false } = {}) {
   const forms = ['tablet', 'vial', 'pen'];
   const row = (label, fn, cls = '') => `<tr><th scope="row">${label}</th>${forms.map((f) => `<td class="${highlight === f ? 'is-hi' : ''} ${cls}" data-col="${f}">${fn(f)}</td>`).join('')}</tr>`;
   const rows = [
+    row('Products', (f) => D.byForm(f).map((p) => `<a class="link" href="/products/${p.sku}">${p.name}</a>`).join('<br>')),
     row('Routine', (f) => D.FORMS[f].routine),
     row('Needle', (f) => D.FORMS[f].needle),
     row('Storage', (f) => D.FORMS[f].storage),
-    row('Absorption', (f) => (f === 'tablet' ? 'Less predictable; timing rules matter' : 'Predictable, weekly')),
-    row('Travel', (f) => (f === 'tablet' ? 'Easiest. No cooler.' : f === 'vial' ? 'Cooler bag and syringes' : 'Room temperature 28 days after first use')),
-    row('Supplies', (f) => (f === 'tablet' ? 'None' : f === 'vial' ? 'Syringes, swabs, sharps pouch (included)' : 'Pen needles, swabs (included)')),
-    row('Semaglutide from', (f) => `<span class="num">${money(D.byForm(f).find((p) => p.compound === 'semaglutide').price.semiannual)}/mo</span>`, 'price'),
-    row('Tirzepatide from', (f) => `<span class="num">${money(D.byForm(f).find((p) => p.compound === 'tirzepatide').price.semiannual)}/mo</span>`, 'price'),
-    row('Best if…', (f) => `<span class="best">${D.FORMS[f].bestIf}</span>`),
+    row('Absorption', (f) => (f === 'tablet' ? 'Less predictable; the Wegovy\u00ae pill has timing rules, Foundayo\u2122 does not' : 'Predictable, weekly')),
+    row('Travel', (f) => (f === 'tablet' ? 'Easiest. No cooler.' : f === 'vial' ? 'Cooler bag and syringes' : 'Cooler bag; many pens tolerate days at room temperature')),
+    row('Supplies', (f) => (f === 'tablet' ? 'None' : f === 'vial' ? 'Syringes, swabs, sharps pouch (included)' : 'Pen needles where needed, swabs (included)')),
+    row('From', (f) => `<span class="num">${money(D.fromPrice(D.byForm(f)))}/mo</span>`, 'price'),
+    row('Best if\u2026', (f) => `<span class="best">${D.FORMS[f].bestIf}</span>`),
   ];
-  if (full) rows.push(row('Consider another form if…', (f) => D.FORMS[f].considerIf));
+  if (full) rows.push(row('Consider another form if\u2026', (f) => D.FORMS[f].considerIf));
   return `<div class="tablewrap"><table class="compare" data-compare>
 <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${forms.map((f) => `<th scope="col" class="${highlight === f ? 'is-hi' : ''}" data-col="${f}">${D.FORMS[f].singular}<span class="sub">${D.FORMS[f].tagline}</span></th>`).join('')}</tr></thead>
 <tbody>${rows.join('')}</tbody>
@@ -140,25 +147,21 @@ function compareTable({ highlight = '', full = false } = {}) {
 </table></div>`;
 }
 
-function priceStrip({ plan = 'quarterly' } = {}) {
-  return `<div class="row between mb-24">
-  <div class="toggle" data-cadence-toggle role="group" aria-label="Plan length">${D.PLANS.map((pl) => `<button class="toggle__btn" data-plan="${pl.key}" aria-pressed="${pl.key === plan}">${pl.name}${pl.key === 'semiannual' ? '<span class="save">Best value</span>' : ''}</button>`).join('')}</div>
-  <p class="tiny" data-cadence-note>${D.PLANS.find((p) => p.key === plan).note}. Cancel or pause any time.</p>
-</div>
-<div class="pricegrid">${D.PRODUCTS.map(
-    (p) => `<a class="pricecard" href="/products/${p.sku}" data-price-card data-prices='${JSON.stringify(p.price)}'>
+function priceStrip() {
+  return `<div class="pricegrid">${D.PRODUCTS.map(
+    (p) => `<a class="pricecard" href="/products/${p.sku}">
   <div class="pricecard__art">${productArt(p)}</div>
-  <div><div class="pricecard__name">${p.name}</div><div class="pricecard__meta">${D.FORMS[p.form].tagline}</div></div>
-  <div class="pricecard__price"><div class="amt num"><span data-amt>${p.price[plan]}</span><small>/mo</small></div><div class="tot" data-tot>${plan === 'monthly' ? 'billed monthly' : `${money(p.price[plan] * D.PLANS.find((x) => x.key === plan).months)} billed every ${D.PLANS.find((x) => x.key === plan).months} months`}</div></div>
+  <div><div class="pricecard__name">${p.name}</div><div class="pricecard__meta">${D.MAKERS[p.maker].name} \u00b7 ${D.FORMS[p.form].routine}</div></div>
+  <div class="pricecard__price"><div class="amt num"><small>from</small> ${D.minPrice(p)}<small>/mo</small></div><div class="tot">${D.minPrice(p) === D.maxPrice(p) ? 'all strengths' : `up to ${money(D.maxPrice(p))}/mo by strength`}</div></div>
 </a>`
   ).join('')}</div>`;
 }
 
 function trustStrip() {
   const T = [
+    [I.shield, 'FDA-approved, manufacturer-sealed', 'Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae exactly as Novo Nordisk and Lilly make them. Nothing compounded.'],
     [I.stethoscope, 'Licensed US providers', 'Every intake is reviewed by a provider licensed in your state. Asynchronous, within 24 hours.'],
-    [I.flask, 'Licensed US pharmacies', 'Compounded in licensed 503A / 503B pharmacies. Certificate of analysis for your lot on request.'],
-    [I.shield, 'Plain-English safety', 'Who should not take it, what to expect, and when to stop, written in full sentences on every product page.'],
+    [I.flask, 'Licensed US pharmacies', 'Dispensed by licensed, accredited US pharmacies. Cold chain tracked to your door.'],
     [I.pause, 'Pause or cancel any time', 'From your account, before the next fulfillment date. You keep what already shipped.'],
   ];
   return `<div class="trust">${T.map(([ic, h, p]) => `<div class="trust__item"><div class="ico">${ic}</div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
@@ -169,17 +172,17 @@ function ctaBand({ headline = 'Start today. Pay only if a provider approves you.
   <div><h2 class="h2">${headline}</h2><p class="lead mt-16" style="color:rgba(246,244,238,.75)">${sub}</p></div>
   <div class="cta-band__right">
     <a class="btn btn--white btn--lg" href="/intake">Start intake ${I.arrow}</a>
-    <div class="chips"><span class="chip">Rx only</span><span class="chip">Free shipping</span><span class="chip">FSA / HSA eligible</span><span class="chip">Cancel any time</span></div>
+    <div class="chips"><span class="chip">Rx only</span><span class="chip">Free shipping</span><span class="chip">FSA / HSA eligible</span><span class="chip">No membership fee</span></div>
   </div>
 </div>`;
 }
 
 function quiz({ compact = false } = {}) {
   const Q = [
-    ['How do you feel about a small weekly injection?', [['fine', 'Fine', 'A thin insulin needle, once a week'], ['rather-not', 'I would rather not', 'But I could if it is easy'], ['no', 'Absolutely not', 'No needles']]],
-    ['Which routine would you actually keep?', [['daily', 'A daily morning rule', 'One tablet, 30 minutes before food'], ['weekly', 'A weekly task', 'Same day each week, then forget it']]],
+    ['How do you feel about a small weekly injection?', [['fine', 'Fine', 'A thin needle, once a week'], ['rather-not', 'I would rather not', 'But I could if it is a pre-filled pen'], ['no', 'Absolutely not', 'No needles']]],
+    ['Which routine would you actually keep?', [['daily', 'A daily pill', 'One tablet a day'], ['weekly', 'A weekly task', 'Same day each week, then forget it']]],
     ['What matters more?', [['price', 'The lowest price', 'I do not mind a little setup'], ['ease', 'The easiest routine', 'I will pay a bit more for it']]],
-    ['Which molecule are you leaning toward?', [['semaglutide', 'Semaglutide', 'The original weekly GLP-1, lower price'], ['tirzepatide', 'Tirzepatide', 'Dual-action, more weight loss on average in brand trials'], ['unsure', 'Let my provider decide', 'Recommended']]],
+    ['Which molecule are you leaning toward?', [['semaglutide', 'Semaglutide (Wegovy\u00ae)', 'The original GLP-1, lower starting price'], ['tirzepatide', 'Tirzepatide (Zepbound\u00ae)', 'Dual-action; more weight loss on average in trials'], ['unsure', 'Let my provider decide', 'Recommended']]],
   ];
   return `<div class="quiz" data-quiz>
   <div class="quiz__prog">${Q.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('')}</div>
@@ -190,8 +193,8 @@ function quiz({ compact = false } = {}) {
       <p class="eyebrow">Our recommendation</p>
       <h3 class="h3 mt-8" data-result-name></h3>
       <p class="muted mt-8" data-result-why></p>
-      <div class="row mt-16"><a class="btn btn--primary" data-result-link href="/">Choose plan ${I.arrow}</a><button class="btn btn--ghost" data-quiz-restart>Start over</button></div>
-      <p class="tiny mt-16">Your provider sets the starting strength. Prices shown are the 6-month plan.</p>
+      <div class="row mt-16"><a class="btn btn--primary" data-result-link href="/">Choose strength ${I.arrow}</a><button class="btn btn--ghost" data-quiz-restart>Start over</button></div>
+      <p class="tiny mt-16">Your provider sets the starting strength. Prices are per month at the starting strength.</p>
     </div>
   </div>
 </div>`;
@@ -210,7 +213,7 @@ function header(path) {
   const cur = (href) => (path === href || (href !== '/' && path.startsWith(href + '/')) ? 'aria-current="page"' : '');
   return `<header class="header" data-header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="GLPUSA home">GLP<span>USA</span></a>
+    <a class="logo" href="/" aria-label="GLPUSA home">glpusa</a>
     <nav class="nav" aria-label="Primary">${links.map(([h, l]) => `<a href="${h}" ${cur(h)}>${l}</a>`).join('')}</nav>
     <div class="header__actions">
       <a class="btn btn--ghost btn--sm" href="/find-my-form">Find my form</a>
@@ -221,7 +224,7 @@ function header(path) {
   </div>
 </header>
 <div class="mobile-nav" data-mobile-nav aria-hidden="true">
-  <div class="mobile-nav__top"><a class="logo" href="/">GLP<span>USA</span></a><button class="iconbtn" data-nav-toggle aria-label="Close menu">${I.x}</button></div>
+  <div class="mobile-nav__top"><a class="logo" href="/">glpusa</a><button class="iconbtn" data-nav-toggle aria-label="Close menu">${I.x}</button></div>
   <div class="mt-24">${links.slice(0, 3).map(([h, l]) => `<a class="big" href="${h}">${l}</a>`).join('')}</div>
   <div class="sub">${links.slice(3).map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}<a href="/find-my-form">Find my form</a><a href="/safety">Safety</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a></div>
   <div class="mobile-nav__cta"><a class="btn btn--primary btn--lg" href="/intake">Get started</a></div>
@@ -232,9 +235,9 @@ function footer() {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div><a class="logo" href="/">GLP<span>USA</span></a><p class="tagline">GLP-1 weight loss. Tablet, vial or pen. Prescribed by licensed US providers, compounded by licensed US pharmacies.</p></div>
+      <div><a class="logo" href="/">glpusa</a><p class="tagline">FDA-approved GLP-1s from Novo Nordisk and Lilly. Pill, vial or pen. Prescribed by licensed US providers, dispensed by licensed US pharmacies.</p></div>
       <div><h4>Products</h4><ul>${D.PRODUCTS.map((p) => `<li><a href="/products/${p.sku}">${p.name}</a></li>`).join('')}</ul></div>
-      <div><h4>Learn</h4><ul><li><a href="/how-it-works">How it works</a></li><li><a href="/compare">Compare forms</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/safety">Safety information</a></li><li><a href="/faq">FAQ</a></li><li><a href="/find-my-form">Find my form</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="/how-it-works">How it works</a></li><li><a href="/compare">Compare</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/safety">Safety information</a></li><li><a href="/faq">FAQ</a></li><li><a href="/find-my-form">Find my form</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/account">Account</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/legal/terms">Terms of service</a></li><li><a href="/legal/privacy">Privacy policy</a></li><li><a href="/legal/telehealth-consent">Telehealth consent</a></li><li><a href="/legal/shipping-returns">Shipping and returns</a></li><li><a href="/legal/accessibility">Accessibility</a></li></ul></div>
     </div>
@@ -258,8 +261,11 @@ function cartDrawer() {
 
 function layout({ title, description, path, body, bodyClass = '', jsonld = null, noindex = false }) {
   const fullTitle = path === '/' ? `${D.SITE.name} — ${D.SITE.tagline}` : `${title} — ${D.SITE.name}`;
-  const catalogJson = JSON.stringify({ products: D.PRODUCTS.map((p) => ({ sku: p.sku, name: p.name, form: p.form, compound: p.compound, price: p.price, strengths: p.strengths, unit: p.unit, inBox: p.inBox })), plans: D.PLANS, forms: Object.values(D.FORMS).map((f) => ({ key: f.key, name: f.name, singular: f.singular, path: f.path, tagline: f.tagline })), statesUnavailable: D.STATES_UNAVAILABLE }).replace(/</g, '\\u003c');
-  // tiny art for the cart / sticky bar: one svg per sku, kept as template strings in the page
+  const catalogJson = JSON.stringify({
+    products: D.PRODUCTS.map((p) => ({ sku: p.sku, name: p.name, brand: p.brand, form: p.form, compound: p.compound, maker: p.maker, indication: p.indication, strengths: p.strengths, unit: p.unit, inBox: p.inBox, minPrice: D.minPrice(p) })),
+    forms: Object.values(D.FORMS).map((f) => ({ key: f.key, name: f.name, singular: f.singular, path: f.path, tagline: f.tagline })),
+    statesUnavailable: D.STATES_UNAVAILABLE,
+  }).replace(/</g, '\\u003c');
   const artJson = JSON.stringify(Object.fromEntries(D.PRODUCTS.map((p) => [p.sku, productArt(p, { tilt: 0 })]))).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">
@@ -301,4 +307,4 @@ ${cartDrawer()}
 </html>`;
 }
 
-module.exports = { esc, money, I, productArt, artClass, compoundChip, rxChip, fromPrice, btn, checkList, productCard, formCard, accordion, steps, compareTable, priceStrip, trustStrip, ctaBand, quiz, layout };
+module.exports = { esc, money, I, hasImage, productArt, artClass, makerChip, compoundChip, rxChip, fdaChip, fromPrice, btn, checkList, productCard, formCard, accordion, steps, compareTable, priceStrip, trustStrip, ctaBand, quiz, layout };
