@@ -11,33 +11,27 @@ module.exports = function home() {
     ['pen', D.product('ozempic-pen'), 10],
   ];
   const body = `
-<section class="gate" data-gate aria-label="Choose a form">
-  <a class="logo gate__logo" href="/" aria-label="GLPUSA home">glpusa</a>
-  <div class="gate__grid">
-    ${trio.map(([f, p, tilt], i) => `<a class="gcard gcard--${f}" href="${D.FORMS[f].path}" style="--i:${i}">
-      <span class="gcard__glow"></span>
-      <div class="gcard__art ${H.artClass(p)}">${H.productArt(p, { tilt, eager: true })}</div>
-      <span class="gcard__floor"></span>
-      <h2>${D.FORMS[f].name}</h2>
-      <p>${D.FORMS[f].tagline}</p>
-      <span class="from"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></span>
-      <span class="btn btn--white btn--sm">See ${D.FORMS[f].singular.toLowerCase()}s ${I.arrow}</span>
-    </a>`).join('')}
-  </div>
-</section>
-
-<section class="section section--tight">
+<section class="hero hero--float">
   <div class="wrap">
-    <div class="hero__top" style="text-align:center;max-width:780px;margin:0 auto">
-      <h1 class="h1" style="max-width:18ch;margin:0 auto">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
-      <p class="lead" style="margin:14px auto 0;max-width:58ch">Wegovy®, Zepbound®, Foundayo™ and the rest of the FDA-approved GLP-1s, plus compounded vials for less. A daily pill, a weekly vial, or a pre-filled pen. Prescribed online, shipped free.</p>
-      <ul class="hero__trust" style="justify-content:center">
-        <li>${I.checkCircle} Not charged until approved</li>
-        <li>${I.checkCircle} Provider review within 24 hours</li>
-        <li>${I.checkCircle} Free, unmarked shipping</li>
-        <li><a class="link" href="/find-my-form">Not sure? Find my form</a></li>
-      </ul>
+    <div class="hero__top">
+      <h1 class="h1">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
+      <p class="lead">Wegovy®, Zepbound®, Foundayo™ and the rest of the FDA-approved GLP-1s, plus compounded vials for less. A daily pill, a weekly vial, or a pre-filled pen. Prescribed online, shipped free.</p>
     </div>
+    <div class="float3" data-tilt>
+      ${trio.map(([f, p, tilt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
+        <div class="float3__art ${H.artClass(p)}">${H.productArt(p, { tilt })}</div>
+        <h2>${D.FORMS[f].name}</h2>
+        <p>${D.FORMS[f].tagline}</p>
+        <span class="from"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></span>
+        <span class="btn btn--primary btn--sm">See ${D.FORMS[f].singular.toLowerCase()}s ${I.arrow}</span>
+      </a>`).join('')}
+    </div>
+    <ul class="hero__trust">
+      <li>${I.checkCircle} Not charged until approved</li>
+      <li>${I.checkCircle} Provider review within 24 hours</li>
+      <li>${I.checkCircle} Free, unmarked shipping</li>
+      <li><a class="link" href="/find-my-form">Not sure? Find my form</a></li>
+    </ul>
   </div>
 </section>
 
@@ -122,7 +116,6 @@ module.exports = function home() {
     description: 'Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® as a daily pill, a weekly vial or a pre-filled pen. FDA-approved GLP-1s prescribed by licensed US providers, from $149/mo with provider review and shipping included.',
     path: '/',
     body,
-    bodyClass: 'page-home',
     jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'GLPUSA', url: D.SITE.url, email: D.SITE.email },
   });
 };
