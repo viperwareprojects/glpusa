@@ -1,10 +1,10 @@
 # Telehealth Pricing Comparison
 
-Vendor price sheets normalized into one format so telehealth suppliers can be compared line by line. Orbit is the current vendor. Rimo Health is the candidate. Regenerate everything with `python3 build.py`.
+Vendor price sheets normalized into one format so telehealth suppliers can be compared line by line. Both vendors are candidates for the GLPUSA launch. Regenerate everything with `python3 build.py`.
 
 | Vendor | Role | Files | Items | Pricing model | Shipping/fees | Added |
 |---|---|---|---|---|---|---|
-| Orbit | Current | `orbit.csv` / `orbit.json` | 526 | One price per item, 5 pharmacy codes | Not stated in export | 2026-12-01 |
+| Orbit | Candidate | `orbit.csv` / `orbit.json` | 526 | One price per item, 5 pharmacy codes | Not stated in export | 2026-12-01 |
 | Rimo Health | Candidate | `rimo-health.csv` / `rimo-health.json` | 86 | 3 tiers by monthly commitment | 2 Day Air, kit and fees included | 2026-12-01 |
 
 ## Rimo vs Orbit: head to head
@@ -17,7 +17,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### GLP-1 injectables (4-week vial at step dose)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Semaglutide 0.25 mg/wk | $34.80 | $55.00 | $53.00 | **$39.00** | +12% | Semaglutide/Pyridoxine 0.25mg/0.5mg/0.5mL [S] |
 | Semaglutide 0.5 mg/wk | $38.40 | $60.00 | $58.00 | **$52.00** | +35% | Semaglutide/Pyridoxine 0.5mg/0.5mg/0.5mL [S] |
@@ -36,7 +36,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### GLP-1 orals (per pack)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Semaglutide RDT 4 mg vs Orbit 2 mg | $113.16 | $84.52 | $80.00 | **$70.00** | -38% | Semaglutide 2mg ODT Tablet [P] |
 | Semaglutide RDT 6 mg | $179.40 | $97.40 | $84.00 | **$78.00** | -57% | Semaglutide 6mg ODT Tablet [P] |
@@ -52,7 +52,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### Peptides and anti-aging (per vial / unit)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | BPC-157 3 mg/mL | $84.00 | $75.00 | $73.00 | **$69.00** | -18% | BPC-157 3mg/1ml 5ml [S] |
 | MOTS-C 2 mg/mL | $82.80 | $75.00 | $73.00 | **$69.00** | -17% | DMP- MOTS-C 2mg/mL [R] |
@@ -69,7 +69,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### Men's sexual health (per tablet)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Sildenafil 50 mg | $0.90 | $0.84 | $0.84 | **$0.84** | -7% | Sildenafil - 50mg - Tablet [P] |
 | Sildenafil 100 mg | $0.90 | $0.87 | $0.87 | **$0.87** | -3% | Sildenafil - 100mg - Tablet [P] |
@@ -85,7 +85,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### Women's sexual health (per tablet)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Oxytocin 40 IU / Bremelanotide 2 mg (Desira) | $5.46 | $4.25 | $4.25 | **$4.15** | -24% | Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V] |
 | Oxytocin 40 IU / Bremelanotide 2 mg (Desira) 5-pack | $5.46 | $8.24 | $8.24 | **$7.84** | +44% | Olympus Max (Bremelanotide/Oxytocin) 2MG/40IU 30 each [V] |
@@ -96,7 +96,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### Hair care (per unit)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Men's finasteride/minoxidil capsules 30-pack | $35.28 | $46.00 | $46.00 | **$45.00** | +28% | CEDAR (BIOTIN/FINASTERIDE/MINOXIDIL) 5/1/2.5 mg [V] |
 | Men's dutasteride/minoxidil capsules 30-pack | $35.28 | $42.00 | $42.00 | **$41.00** | +16% | IVY (Dutasteride/Minoxidil w/Biotin) 1mg/0.4mg/5mg [V] |
@@ -110,7 +110,7 @@ Matched line items only, on the same basis. Full detail in `rimo-vs-orbit.csv`. 
 
 ### HRT (per unit)
 
-| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
+| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |
 |---|---:|---:|---:|---:|---:|---|
 | Estradiol/Progesterone cream (Rimo 45 g combined vs Orbit 30 g estradiol cream only) | $44.16 | $72.00 | $72.00 | **$68.00** | +54% | Estradiol 1mg/mL HRT Cream [P] |
 
@@ -264,7 +264,7 @@ Tier discounts are concentrated in weight loss and peptides. Sexual health ODTs,
 - Availability by state follows the dispensing pharmacy's active licensure.
 - Forte/TriShotMAX 20-pack shows $78 at Enterprise T1 on the source sheet, which breaks the $2 T1 discount pattern of the other packs. Kept as printed; confirm with Rimo.
 
-## Orbit (current)
+## Orbit
 
 Source: `sources/orbit-pharmacy-pricing.csv`, the myorbit catalog export. One price per item, no tiers. The pharmacy code is Orbit's fulfilling pharmacy.
 

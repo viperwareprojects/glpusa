@@ -134,7 +134,7 @@ with open(f"{OUT}/rimo-health.json", "w") as f:
 
 
 # =====================================================================
-# ORBIT (current vendor) — normalize the raw catalog export
+# ORBIT (candidate vendor) — normalize the raw catalog export
 # =====================================================================
 ORBIT = "Orbit"
 orbit_rows = []
@@ -256,9 +256,9 @@ def delta(rimo_v, orbit_v):
 L = []
 L.append("# Telehealth Pricing Comparison\n")
 L.append("Vendor price sheets normalized into one format so telehealth suppliers can be compared line by line. "
-         "Orbit is the current vendor. Rimo Health is the candidate. Regenerate everything with `python3 build.py`.\n")
+         "Both vendors are candidates for the GLPUSA launch. Regenerate everything with `python3 build.py`.\n")
 L.append("| Vendor | Role | Files | Items | Pricing model | Shipping/fees | Added |\n|---|---|---|---|---|---|---|")
-L.append(f"| Orbit | Current | `orbit.csv` / `orbit.json` | {len(orbit_rows)} | One price per item, 5 pharmacy codes | Not stated in export | 2026-12-01 |")
+L.append(f"| Orbit | Candidate | `orbit.csv` / `orbit.json` | {len(orbit_rows)} | One price per item, 5 pharmacy codes | Not stated in export | 2026-12-01 |")
 L.append(f"| Rimo Health | Candidate | `rimo-health.csv` / `rimo-health.json` | {len(R)} | 3 tiers by monthly commitment | 2 Day Air, kit and fees included | 2026-12-01 |\n")
 
 L.append("## Rimo vs Orbit: head to head\n")
@@ -274,7 +274,7 @@ groups = OrderedDict()
 for x in H: groups.setdefault(x["group"], []).append(x)
 for g, xs in groups.items():
     L.append(f"### {g}\n")
-    L.append("| Item | Orbit (current) | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |\n|---|---:|---:|---:|---:|---:|---|")
+    L.append("| Item | Orbit | Rimo Growth | Rimo Enterprise | Rimo T1 | T1 vs Orbit | Orbit item matched |\n|---|---:|---:|---:|---:|---:|---|")
     for x in xs:
         L.append(f"| {x['item']} | {money(x['orbit'])} | {money(x['rimo_growth'])} | {money(x['rimo_enterprise'])} | "
                  f"**{money(x['rimo_t1'])}** | {delta(x['rimo_t1'], x['orbit'])} | {x['orbit_item']} |")
@@ -335,7 +335,7 @@ for n in NOTES: L.append(f"- {n}")
 L.append("- Forte/TriShotMAX 20-pack shows $78 at Enterprise T1 on the source sheet, which breaks the $2 T1 discount pattern of the other packs. Kept as printed; confirm with Rimo.")
 L.append("")
 
-L.append("## Orbit (current)\n")
+L.append("## Orbit\n")
 L.append("Source: `sources/orbit-pharmacy-pricing.csv`, the myorbit catalog export. One price per item, no tiers. "
          "The pharmacy code is Orbit's fulfilling pharmacy.\n")
 L.append("| Category | Items | Of which bundles |\n|---|---:|---:|")
