@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /account/
+Disallow: /get-started/
+Sitemap: https://directpeptidesrx.com/sitemap.xml

@@ -22,3 +22,12 @@ Then open http://localhost:8080. Any static host works (Vercel, Netlify, Cloudfl
 ## Editing note
 
 Page text lives in two places per page: `public/<path>/index.html` (first paint) and `public/page-data/<path>/page-data.json` (what Gatsby re-renders after load). Change both, or the edit will flash back to the original.
+
+## directpeptidesrx/ — Direct Peptides Rx
+
+A separate static site for **directpeptidesrx.com**, the prescription telehealth version of
+directpeptides.com. It reuses the Direct Peptides design language and ships a compliant
+intake → provider review → licensed pharmacy flow with FDA-approved and compounded
+medications, injectables and tablets. See `directpeptidesrx/README.md` for how it is built,
+deployed (Vercel project with Root Directory `directpeptidesrx`) and how to drop in the exact
+vial renders.
