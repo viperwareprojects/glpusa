@@ -1870,3 +1870,24 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
   .offer__price { text-align: left; }
   .offer .buybox__ctas { grid-template-columns: 1fr; }
 }
+
+/* ========================================================================
+   Product page: compact buybox, details folded
+   ======================================================================== */
+.buybox--compact { padding: 24px 24px 20px; }
+.buybox--compact .buybox__chips { gap: 6px; }
+.buybox--compact h1 { font-size: 30px; line-height: 1.1; margin-top: 12px; }
+.buybox--compact .subtitle { font-size: 16px; margin-top: 4px; }
+.buybox--compact .cfg__label { margin: 20px 0 8px; }
+.buybox--compact .pill label { height: 42px; padding: 0 16px; font-size: 14.5px; }
+.buybox--compact .plan label { min-height: 100px; padding: 12px 8px; }
+.buybox--compact .plan--best label { padding: 14px 16px; }
+.buybox--compact .offer { margin-top: 16px; padding: 16px; }
+.buybox__more { margin-top: 14px; border-top: 1px solid #ececf0; }
+.buybox__more summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 10px; font-weight: 600; font-size: 14px; color: #121417; }
+.buybox__more summary::-webkit-details-marker { display: none; }
+.buybox__more summary::after { content: '+'; font-size: 20px; line-height: 1; color: #5b5f66; }
+.buybox__more[open] summary::after { content: '\2013'; }
+.buybox__more .micro, .buybox__more .plans-note, .buybox__more .tiny { margin-top: 10px; }
+.buybox__more .buybox__note { margin-top: 12px; }
+.buybox__more .buybox__bullets { margin-top: 12px; }

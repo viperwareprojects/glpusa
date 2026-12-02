@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/InterTight-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/site.css?v=20261202e">
+<link rel="stylesheet" href="/site.css?v=20261202f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Compounded Semaglutide Vial","description":"Weekly. Our lowest prices. GLPUSA (semaglutide) by GLPUSA compounded, prescription only.","brand":{"@type":"Brand","name":"GLPUSA"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":129,"highPrice":149,"offerCount":5,"availability":"https://schema.org/InStock","url":"https://glpusa-staging.vercel.app/products/glpusa-semaglutide-vial"}}</script>
 </head>
 <body class="page-product" data-path="/products/glpusa-semaglutide-vial">
@@ -57,16 +57,13 @@
         <div class="pstage__label">Illustrative render. Compounded product; pharmacy labeling varies.</div>
       </div>
     </div>
-    <div class="buybox" data-ship="ships cold-packed" data-plans data-configurator="glpusa-semaglutide-vial">
-      <div class="row"><span class="chip chip--rx">Rx only</span><span class="chip chip--glpusa">GLPUSA compounded</span><span class="chip chip--sema"><i class="dot"></i>Semaglutide</span><span class="chip">Vial</span></div>
+    <div class="buybox buybox--compact" data-ship="ships cold-packed" data-plans data-configurator="glpusa-semaglutide-vial">
+      <div class="row buybox__chips"><span class="chip chip--rx">Rx only</span><span class="chip chip--warn">Compounded · not FDA-approved</span><span class="chip chip--usa">Compounded in the USA</span></div>
       <h1>Compounded Semaglutide Vial</h1>
       <p class="subtitle">The weekly shot, at the lowest price.</p>
-      <div class="priceline"><span class="amt num" data-out="price">$129</span><span class="per" data-out="cadence">per month at 0.25 mg, billed monthly</span></div>
-      <p class="micro micro--promo" data-out="promo" hidden></p>
-      <p class="micro">Provider review, supplies and shipping included. Not charged until a licensed provider approves your prescription.</p>
-      <div class="row mt-16"><span class="chip chip--warn">Compounded · not FDA-approved</span><span class="chip chip--usa">Compounded in the USA</span></div>
+      
       <div class="cfg__label">Strength <span class="muted">Sets your starting price</span></div>
-      <div class="pills" role="radiogroup" aria-label="Strength"><div class="pill pill--auto"><input type="radio" name="strength" id="st-auto" value="auto" checked data-detail="Your provider sets the strength. Most people start at 0.25 mg ($129/mo)."><label for="st-auto">Provider decides</label></div><div class="pill"><input type="radio" name="strength" id="st-0" value="0.25 mg" data-price="129" data-detail="0.25 mg · weekly · starter · $129/mo"><label for="st-0">0.25 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-1" value="0.5 mg" data-price="129" data-detail="0.5 mg · weekly · $129/mo"><label for="st-1">0.5 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-2" value="1 mg" data-price="129" data-detail="1 mg · weekly · $129/mo"><label for="st-2">1 mg <i class="pill__pop">Popular</i></label></div><div class="pill"><input type="radio" name="strength" id="st-3" value="1.7 mg" data-price="149" data-detail="1.7 mg · weekly · $149/mo"><label for="st-3">1.7 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-4" value="2.4 mg" data-price="149" data-detail="2.4 mg · weekly · full dose · $149/mo"><label for="st-4">2.4 mg</label></div></div><p class="strength-detail" data-strength-detail aria-live="polite"></p>
+      <div class="pills" role="radiogroup" aria-label="Strength"><div class="pill pill--auto"><input type="radio" name="strength" id="st-auto" value="auto" checked data-detail="Your provider sets the strength. Most people start at 0.25 mg ($129/mo)."><label for="st-auto">Provider decides</label></div><div class="pill"><input type="radio" name="strength" id="st-0" value="0.25 mg" data-price="129" data-detail="0.25 mg · weekly · starter · $129/mo"><label for="st-0">0.25 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-1" value="0.5 mg" data-price="129" data-detail="0.5 mg · weekly · $129/mo"><label for="st-1">0.5 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-2" value="1 mg" data-price="129" data-detail="1 mg · weekly · $129/mo"><label for="st-2">1 mg <i class="pill__pop">Popular</i></label></div><div class="pill"><input type="radio" name="strength" id="st-3" value="1.7 mg" data-price="149" data-detail="1.7 mg · weekly · $149/mo"><label for="st-3">1.7 mg</label></div><div class="pill"><input type="radio" name="strength" id="st-4" value="2.4 mg" data-price="149" data-detail="2.4 mg · weekly · full dose · $149/mo"><label for="st-4">2.4 mg</label></div></div>
       <div class="cfg__label">Plan <span class="muted">Longer plan, lower price</span></div>
       <div class="plans" role="radiogroup" aria-label="Plan">
         <div class="plan"><input type="radio" name="plan" id="pl-m1" value="m1"><label for="pl-m1"><b>Month-to-month</b><span class="plan__price"><em data-plan-price="m1">$0</em><span>/mo</span></span><small>Regular price · cancel any time</small></label></div>
@@ -74,17 +71,20 @@
         <div class="plan"><input type="radio" name="plan" id="pl-m6" value="m6"><label for="pl-m6"><b>6-month plan</b><span class="plan__price"><em data-plan-price="m6">$0</em><span>/mo</span></span><small><s data-plan-was="m6">$0</s> · <span class="plan__save">Save <span data-plan-save="m6">0%</span></span></small></label></div>
       </div>
       <div class="plan plan--best"><input type="radio" name="plan" id="pl-m12" value="m12" checked><label for="pl-m12"><span class="plan__left"><span class="plan__tag">Best value</span><b>12-month plan</b><small>First month $49 · membership included · <span class="plan__save">Save <span data-plan-save="m12">0%</span></span></small></span><span class="plan__price"><em data-plan-price="m12">$0</em><span>/mo</span><s data-plan-was="m12">$0</s></span></label></div>
-      <p class="plans-note">Billed monthly. Pay a plan upfront for an extra 5% off. Pause or cancel from your account before the next fulfillment. The first-month price applies to new patients on 3-, 6- and 12-month plans.</p>
-<div class="offer">
+      <div class="offer">
         <div class="offer__row"><div class="offer__who"><b>Compounded Semaglutide Vial</b><small data-out="offer-sub"></small></div><div class="offer__price"><b><span data-out="price">$129</span><span class="offer__per">/mo</span></b><small data-out="offer-note"></small></div></div>
         <div class="buybox__ctas">
         <a class="btn btn--primary btn--lg" data-intake-link href="/intake?sku=glpusa-semaglutide-vial&strength=auto"><span data-out="cta">Start intake, $129/mo</span> <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="btn btn--secondary btn--lg" data-add-cart>Add to cart</button>
       </div>
       </div>
-      <p class="buybox__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Three-minute intake. A licensed provider in your state reviews within 24 hours. You pay nothing if treatment is not right for you.</span></p>
+      <details class="buybox__more"><summary>Details, what's included and the fine print</summary>
+        <p class="micro">Provider review, supplies and shipping included. Not charged until a licensed provider approves your prescription.</p>
+        <p class="plans-note">Billed monthly. Pay a plan upfront for an extra 5% off. Pause or cancel from your account before the next fulfillment. The first-month price applies to new patients on 3-, 6- and 12-month plans.</p>
+        <p class="buybox__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Three-minute intake. A licensed provider in your state reviews within 24 hours. You pay nothing if treatment is not right for you.</span></p>
       <ul class="buybox__bullets"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Semaglutide compounded by a licensed US pharmacy on your prescription</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>One 40-second injection a week, same day each week</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Vial, insulin syringes, swabs, sharps pouch and dosing card in every box</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Our lowest monthly price for semaglutide</span></li></ul>
       <p class="tiny mt-16">Same molecule, other forms: <a class="link" href="/products/wegovy-pill">Wegovy® Pill</a> · <a class="link" href="/products/ozempic-pill">Ozempic® Pill</a> · <a class="link" href="/products/wegovy-pen">Wegovy® Pen</a> · <a class="link" href="/products/ozempic-pen">Ozempic® Pen</a>.</p>
+      </details>
     </div>
   </div>
 </section>
