@@ -4,10 +4,10 @@ const { I, money } = H;
 
 module.exports = function home() {
 
-  // Hero: two floating renders (vial, tablet) straight on the page — no cards, no borders.
+  // Hero: one card per form, each showing both compounds (blue semaglutide, orange tirzepatide) floating together.
   const trio = [
-    ['vial', D.product('glpusa-semaglutide-vial'), -4],
-    ['tablet', D.product('glpusa-semaglutide-tablets'), -6],
+    ['vial', '/products/v2/duo-vials.webp', 'GLPUSA compounded semaglutide and tirzepatide vials'],
+    ['tablet', '/products/v2/duo-tablets.webp', 'GLPUSA compounded semaglutide and tirzepatide tablets'],
   ];
   const body = `
 <section class="hero hero--float">
@@ -16,8 +16,8 @@ module.exports = function home() {
       <h1 class="h1">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
     </div>
     <div class="float3" data-tilt>
-      ${trio.map(([f, p, tilt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
-        <div class="float3__art ${H.artClass(p)}">${H.productArt(p, { tilt })}</div>
+      ${trio.map(([f, src, alt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
+        <div class="float3__art float3__art--duo ${f === 'tablet' ? 'art-tablet is-tablet' : 'is-vial'}"><img class="prodimg prodimg--square" src="${src}" alt="${alt}" width="1200" height="1200" loading="eager" fetchpriority="high" decoding="async"></div>
         <h2>${D.FORMS[f].name}</h2>
         <p>${D.FORMS[f].tagline}</p>
         <span class="from"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></span>

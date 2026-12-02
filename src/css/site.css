@@ -692,3 +692,7 @@ strong { font-weight: 600; }
 .sticky-bar__art { width: 52px; height: 52px; }
 .sticky-bar__art .prodimg { width: 52px; height: 52px; max-width: none; max-height: none; }
 @media (max-width: 720px) { .pcard__art .prodimg, .pcard__art .prodimg--square { width: 220px; height: 220px; } }
+
+/* hero pairs: both compounds in one render, filling the art area */
+.float3__art--duo .prodimg, .float3__art--duo .prodimg--square, .float3__art--duo .prodimg--wide { height: 118%; max-height: none; width: auto; max-width: none; margin: -9% auto; }
+@media (max-width: 720px) { .float3__art--duo .prodimg, .float3__art--duo .prodimg--square { height: 76px; width: 76px; margin: 0; transform: scale(1.35); } }

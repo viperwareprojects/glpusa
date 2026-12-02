@@ -1909,3 +1909,7 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 @media (min-width: 721px) { .float3 { grid-template-columns: repeat(2, 1fr); max-width: 960px; margin-left: auto; margin-right: auto; } }
 .pricegrid:has(> .pricecard--tablet) { grid-template-columns: repeat(2, 1fr); }
 .grid--single, .grid-2:has(> .formcard:only-child) { grid-template-columns: minmax(0, 640px); justify-content: center; }
+
+/* hero pairs: both compounds in one render, filling the art area */
+.float3__art--duo .prodimg, .float3__art--duo .prodimg--square, .float3__art--duo .prodimg--wide { height: 118%; max-height: none; width: auto; max-width: none; margin: -9% auto; }
+@media (max-width: 720px) { .float3__art--duo .prodimg, .float3__art--duo .prodimg--square { height: 76px; width: 76px; margin: 0; transform: scale(1.35); } }
