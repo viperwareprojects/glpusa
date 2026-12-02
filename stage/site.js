@@ -38,11 +38,13 @@
   );
 
   /* ---------- cart ---------- */
+  const PLAN_LABEL = { m1: 'month-to-month', m3: '3-month plan', m6: '6-month plan', m12: '12-month plan' };
   const cart = {
     key: 'glpusa.cart',
     get() { const c = store.get(this.key, null); return c && PRODUCT[c.sku] ? c : null; },
     set(c) { if (c) store.set(this.key, c); else store.del(this.key); this.render(); },
     price(c) {
+      if (c.planPrice) return c.planPrice;
       const p = PRODUCT[c.sku];
       const s = p.strengths.find((x) => x.label === c.strength);
       return s ? s.price : p.minPrice;
@@ -63,12 +65,12 @@
       body.innerHTML = `<div class="cartline">
         <div class="art">${ART[c.sku]}</div>
         <div><b>${p.name}</b><div class="meta">${c.strength === 'auto' ? 'Strength set by your provider · starts at ' + p.strengths[0].label : c.strength + ' · ' + p.unit}</div>
-          <div class="meta">${PRODUCT[c.sku].indication === 't2d' ? 'FDA-approved for type 2 diabetes' : 'FDA-approved for weight loss'} · billed monthly</div>
+          <div class="meta">${c.sku.startsWith('glpusa-') ? 'Compounded · not FDA-approved' : PRODUCT[c.sku].indication === 't2d' ? 'FDA-approved for type 2 diabetes' : 'FDA-approved for weight loss'} · ${c.plan && PLAN_LABEL[c.plan] ? PLAN_LABEL[c.plan] : 'billed monthly'}</div>
           <button class="remove" data-cart-remove>Remove</button></div>
       </div>
       <div class="cart-incl"><h4>Included</h4><ul>${p.inBox.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`;
-      foot.innerHTML = `<div class="cart-total"><span><small>Billed monthly, cancel any time</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
-        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}">Review and continue</a>
+      foot.innerHTML = `<div class="cart-total"><span><small>${c.plan && c.plan !== 'm1' ? 'First month $49 · ' + PLAN_LABEL[c.plan] : 'Billed monthly, cancel any time'}</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
+        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}${c.plan ? '&plan=' + c.plan : ''}">Review and continue</a>
         <p class="cart-note">Not charged until a licensed provider approves your prescription.</p>`;
       $('[data-cart-remove]', body).addEventListener('click', () => this.set(null));
     },
@@ -189,7 +191,7 @@
     };
     $$('input', box).forEach((i) => i.addEventListener('change', update));
     $$('[data-add-cart]', box).forEach((b) =>
-      b.addEventListener('click', () => { cart.set(state()); cart.open(); })
+      b.addEventListener('click', () => { let ps = {}; try { const v = sessionStorage.getItem('glpusa.plan'); if (v) ps = { plan: v.split(':')[0], planPrice: +v.split(':')[1] }; } catch (e) {} cart.set(Object.assign(state(), ps)); cart.open(); })
     );
     const q = new URLSearchParams(location.search);
     if (q.get('strength') && $(`input[name=strength][value="${q.get('strength')}"]`, box)) $(`input[name=strength][value="${q.get('strength')}"]`, box).checked = true;
@@ -293,7 +295,8 @@
   $$('[data-intake]').forEach((form) => {
     const all = $$('.intake__step', form), progWrap = $('.intake__prog', form);
     const q = new URLSearchParams(location.search);
-    const sel = { sku: q.get('sku'), strength: q.get('strength') || 'auto' };
+    const sel = { sku: q.get('sku'), strength: q.get('strength') || 'auto', plan: q.get('plan') || '' };
+    try { const v = sessionStorage.getItem('glpusa.plan'); if (sel.plan && v && v.split(':')[0] === sel.plan) sel.planPrice = +v.split(':')[1]; } catch (e) {}
     if (!sel.sku || !PRODUCT[sel.sku]) { const c = cart.get(); if (c) Object.assign(sel, c); }
     const prod = sel.sku && PRODUCT[sel.sku];
     // A chosen product already answers "which form / which molecule": pre-answer and skip that step.
@@ -308,7 +311,7 @@
     $$('[data-intake-summary]', form).forEach((summary) => {
       if (prod) {
         summary.hidden = false;
-        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><span class="summary__k">Your selection</span><b>${prod.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${money(cart.price(sel))}/mo, billed monthly</small><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
+        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><span class="summary__k">Your selection</span><b>${prod.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${money(cart.price(sel))}/mo, ${sel.plan && PLAN_LABEL[sel.plan] ? PLAN_LABEL[sel.plan] : 'billed monthly'}</small><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
       } else if (summary.hasAttribute('data-only-if-product')) {
         summary.hidden = true;
       } else {

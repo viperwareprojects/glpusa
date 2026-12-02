@@ -1812,3 +1812,61 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .pstage--semaglutide, .pstage--tirzepatide, .pstage--orforglipron { background: radial-gradient(110% 80% at 40% 20%, #ffffff 0%, #f6f6f8 70%, #ececf0 100%); box-shadow: inset 0 0 0 1px #e6e6ea; }
 .pstage .prodimg, .pstage .prodimg--wide { filter: drop-shadow(0 28px 36px rgba(18, 20, 23, 0.14)) drop-shadow(0 6px 10px rgba(18, 20, 23, 0.06)); }
 :is(.pstage--semaglutide, .pstage--tirzepatide, .pstage--orforglipron) .pstage__label { color: #8b9099; }
+
+/* ========================================================================
+   Product page: clean doses and offer
+   ======================================================================== */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { position: relative; }
+.pill input { position: absolute; inset: 0; opacity: 0; z-index: 2; cursor: pointer; margin: 0; }
+.pill label { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px #d9d9df; font-weight: 600; font-size: 15px; color: #121417; transition: background 0.15s, box-shadow 0.15s, color 0.15s; }
+.pill:hover label { background: #f6f6f8; }
+.pill input:checked + label { box-shadow: inset 0 0 0 2px #0e2a47; background: #eef2f8; color: #0e2a47; }
+.pill input:focus-visible + label { outline: 2px solid #0e2a47; outline-offset: 2px; }
+.pill--auto label { background: #f6f6f8; box-shadow: inset 0 0 0 1.5px #e6e6ea; }
+.pill__pop { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: #6f5bd0; border-radius: 999px; padding: 3px 7px; }
+.pill input:checked + label .pill__pop { background: #0e2a47; }
+.strength-detail { margin-top: 10px; font-size: 13px; color: #5b5f66; min-height: 1.4em; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.plan { position: relative; }
+.plan input { position: absolute; inset: 0; opacity: 0; z-index: 2; cursor: pointer; margin: 0; }
+.plan label { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; min-height: 108px; padding: 14px 10px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px #d9d9df; transition: background 0.15s, box-shadow 0.15s; }
+.plan label b { font-size: 14px; font-weight: 600; color: #121417; }
+.plan__price { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; color: #121417; }
+.plan__price em { font-style: normal; }
+.plan__price span { font-family: var(--font); font-size: 13px; font-weight: 500; color: #5b5f66; }
+.plan label small { font-size: 12px; font-weight: 500; color: #5b5f66; line-height: 1.35; }
+.plan label s { color: #8b9099; }
+.plan__save { color: #1f7a4d; font-weight: 600; }
+.plan input:checked + label { background: #0e2a47; box-shadow: none; }
+.plan input:checked + label b, .plan input:checked + label .plan__price, .plan input:checked + label .plan__price span, .plan input:checked + label small, .plan input:checked + label s, .plan input:checked + label .plan__save { color: #fff; }
+.plan input:focus-visible + label { outline: 2px solid #0e2a47; outline-offset: 2px; }
+.plan--best { margin-top: 10px; }
+.plan--best label { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; min-height: 0; padding: 16px 18px; background-color: #f3f6fb; background-image: radial-gradient(#d3ddec 1px, transparent 1.2px); background-size: 10px 10px; box-shadow: inset 0 0 0 1.5px #c9d6ea; }
+.plan--best .plan__left { display: flex; flex-direction: column; gap: 4px; }
+.plan--best .plan__tag { display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #0e2a47; color: #fff; border-radius: 999px; padding: 4px 9px; margin-bottom: 2px; }
+.plan--best .plan__price { font-size: 24px; text-align: right; }
+.plan--best .plan__price s { display: block; font-family: var(--font); font-size: 13px; font-weight: 500; }
+.plan--best input:checked + label { background-color: #0e2a47; background-image: none; }
+.plan--best input:checked + label .plan__tag { background: #fff; color: #0e2a47; }
+.plans-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: #8b9099; }
+.offer { margin-top: 22px; padding: 18px; border-radius: 18px; background: #f6f6f8; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.offer__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.offer__who b { display: block; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.015em; line-height: 1.2; }
+.offer__who small, .offer__price small { display: block; margin-top: 4px; font-size: 13px; color: #5b5f66; }
+.offer__price { text-align: right; white-space: nowrap; }
+.offer__price b { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; line-height: 1; }
+.offer__per { font-family: var(--font); font-size: 14px; color: #5b5f66; font-weight: 500; }
+.offer .buybox__ctas { margin-top: 14px; grid-template-columns: 1fr 1fr; }
+.offer .buybox__ctas .btn { width: 100%; }
+.micro--promo { font-weight: 600; color: #121417; }
+@media (max-width: 720px) {
+  .plans { gap: 8px; }
+  .plan label { padding: 12px 6px; min-height: 100px; }
+  .plan__price { font-size: 19px; }
+  .plan--best label { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .plan--best .plan__price { text-align: left; }
+  .offer__row { flex-direction: column; gap: 10px; }
+  .offer__price { text-align: left; }
+  .offer .buybox__ctas { grid-template-columns: 1fr; }
+}
