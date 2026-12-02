@@ -1897,3 +1897,10 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .plan input:checked + label .plan__bill { color: rgba(255, 255, 255, 0.85); }
 .plan__bill--banner { margin-top: 4px; }
 .plan--best input:checked + label .plan__bill { color: rgba(255, 255, 255, 0.85); }
+
+/* ticker at the top of the site */
+.marquee--top { position: relative; z-index: 51; }
+.marquee--top ul { padding: 9px 20px; gap: 32px; }
+.marquee--top li { font-size: 13.5px; }
+.marquee--top li svg { width: 18px; height: 18px; }
+@media (max-width: 720px) { .marquee--top ul { padding: 8px 16px; gap: 24px; } .marquee--top li { font-size: 13px; } }
