@@ -28,10 +28,10 @@
 <header class="header" data-header>
   <div class="wrap">
     <a class="logo" href="/" aria-label="GLPUSA home">glpusa</a>
-    <nav class="nav" aria-label="Primary"><a href="/tablets" >Tablets</a><a href="/injectable-vials" >Vials</a><a href="/compare" >Compare</a><a href="/how-it-works" >How it works</a><a href="/pricing" >Pricing</a></nav>
+    <nav class="nav" aria-label="Primary"><div class="nav__item" data-menu><button class="nav__btn" type="button" aria-haspopup="true" aria-expanded="false">Treatments <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu" role="menu"><a role="menuitem" href="/tablets" ><b>Tablets</b><small>Daily. No needle, no fridge.</small></a><a role="menuitem" href="/injectable-vials" ><b>Injectable vials</b><small>Weekly. Our lowest prices.</small></a><a role="menuitem" href="/compare" ><b>Compare forms</b><small>Tablet or vial, side by side.</small></a><a role="menuitem" href="/find-my-form" ><b>Find my form</b><small>Four questions, one recommendation.</small></a></div></div><div class="nav__item" data-menu><button class="nav__btn is-current" type="button" aria-haspopup="true" aria-expanded="false">Learn <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu" role="menu"><a role="menuitem" href="/how-it-works" ><b>How it works</b><small>Intake to first dose in under 24 hours.</small></a><a role="menuitem" href="/faq" ><b>FAQ</b><small>Questions, answered plainly.</small></a><a role="menuitem" href="/safety" aria-current="page"><b>Safety</b><small>Standards, side effects, who should wait.</small></a></div></div><a class="nav__link" href="/pricing" >Pricing</a><a class="nav__link" href="/about" >About</a></nav>
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm" href="/find-my-form">Find my form</a>
-      <a class="btn btn--primary btn--sm" href="/intake">Get started</a>
+      <a class="btn btn--bar" href="/intake">Get started</a>
+      <a class="header__login" href="/account">Log in <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.5 14.5l5-5M10.5 9.5h4v4"/></svg></a>
       <button class="iconbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span class="count" data-cart-count hidden>0</span></button>
       <button class="iconbtn burger" data-nav-toggle aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -40,7 +40,7 @@
 <div class="mobile-nav" data-mobile-nav aria-hidden="true">
   <div class="mobile-nav__top"><a class="logo" href="/">glpusa</a><button class="iconbtn" data-nav-toggle aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="mt-24"><a class="big" href="/tablets">Tablets</a><a class="big" href="/injectable-vials">Vials</a><a class="big" href="/compare">Compare</a></div>
-  <div class="sub"><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/find-my-form">Find my form</a><a href="/safety">Safety</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+  <div class="sub"><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/find-my-form">Find my form</a><a href="/safety">Safety</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/account">Log in</a></div>
   <div class="mobile-nav__cta"><a class="btn btn--primary btn--lg" href="/intake">Get started</a></div>
 </div>
 <main id="main">

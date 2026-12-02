@@ -555,3 +555,16 @@
     io.observe(el);
   });
 })();
+
+// Top bar menus: hover and focus open them in CSS; a click toggles for touch; outside click or Escape closes.
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
+  if (!items.length) return;
+  var close = function () { items.forEach(function (w) { w.classList.remove('is-open'); var b = w.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false'); }); };
+  items.forEach(function (w) {
+    var b = w.querySelector('button');
+    b.addEventListener('click', function (e) { e.preventDefault(); var open = !w.classList.contains('is-open'); close(); if (open) { w.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); } });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('[data-menu]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();

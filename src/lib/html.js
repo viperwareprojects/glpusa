@@ -10,6 +10,8 @@ const money = (n) => `$${Number(n).toLocaleString('en-US')}`;
 
 /* ---------- icons (1.5px line, currentColor) ---------- */
 const I = {
+  chevron: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+  circleArrow: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.5 14.5l5-5M10.5 9.5h4v4"/></svg>',
   pill: '<svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M160,160l-50.75,50.75a45.26,45.26,0,0,1-64,0h0a45.26,45.26,0,0,1,0-64L96,96Z" opacity="0.2"/><path d="M216.43,39.6a53.27,53.27,0,0,0-75.33,0L39.6,141.09a53.26,53.26,0,0,0,75.32,75.31L216.43,114.91A53.32,53.32,0,0,0,216.43,39.6ZM103.61,205.09h0a37.26,37.26,0,0,1-52.7-52.69L96,107.31,148.7,160ZM205.11,103.6,160,148.69,107.32,96l45.1-45.09a37.26,37.26,0,0,1,52.69,52.69ZM189.68,82.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,1,1-11.31-11.32l24-24A8,8,0,0,1,189.68,82.34Z"/></svg>',
   drop: '<svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,144a80,80,0,0,1-160,0c0-72,80-128,80-128S208,72,208,144Z" opacity="0.2"/><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
@@ -237,21 +239,19 @@ function quiz({ compact = false } = {}) {
 
 /* ---------- header / footer / layout ---------- */
 function header(path) {
-  const links = [
-    ['/tablets', 'Tablets'],
-    ['/injectable-vials', 'Vials'],
-    ['/compare', 'Compare'],
-    ['/how-it-works', 'How it works'],
-    ['/pricing', 'Pricing'],
-  ];
+  // Willow-style bar: uppercase navy nav with two menus, filled Get started, Log in with a circled arrow.
   const cur = (href) => (path === href || (href !== '/' && path.startsWith(href + '/')) ? 'aria-current="page"' : '');
+  const within = (hrefs) => (hrefs.some((h) => path === h || path.startsWith(h + '/')) ? ' is-current' : '');
+  const menu = (label, items, extra = []) => `<div class="nav__item" data-menu><button class="nav__btn${within(items.map((i) => i[0]).concat(extra))}" type="button" aria-haspopup="true" aria-expanded="false">${label} ${I.chevron}</button><div class="menu" role="menu">${items.map(([h, l, d]) => `<a role="menuitem" href="${h}" ${cur(h)}><b>${l}</b><small>${d}</small></a>`).join('')}</div></div>`;
+  const treatments = [['/tablets', 'Tablets', 'Daily. No needle, no fridge.'], ['/injectable-vials', 'Injectable vials', 'Weekly. Our lowest prices.'], ['/compare', 'Compare forms', 'Tablet or vial, side by side.'], ['/find-my-form', 'Find my form', 'Four questions, one recommendation.']];
+  const learn = [['/how-it-works', 'How it works', 'Intake to first dose in under 24 hours.'], ['/faq', 'FAQ', 'Questions, answered plainly.'], ['/safety', 'Safety', 'Standards, side effects, who should wait.']];
   return `<header class="header" data-header>
   <div class="wrap">
     <a class="logo" href="/" aria-label="GLPUSA home">glpusa</a>
-    <nav class="nav" aria-label="Primary">${links.map(([h, l]) => `<a href="${h}" ${cur(h)}>${l}</a>`).join('')}</nav>
+    <nav class="nav" aria-label="Primary">${menu('Treatments', treatments, ['/products'])}${menu('Learn', learn)}<a class="nav__link" href="/pricing" ${cur('/pricing')}>Pricing</a><a class="nav__link" href="/about" ${cur('/about')}>About</a></nav>
     <div class="header__actions">
-      <a class="btn btn--ghost btn--sm" href="/find-my-form">Find my form</a>
-      <a class="btn btn--primary btn--sm" href="/intake">Get started</a>
+      <a class="btn btn--bar" href="/intake">Get started</a>
+      <a class="header__login" href="/account">Log in ${I.circleArrow}</a>
       <button class="iconbtn" data-cart-open aria-label="Open cart">${I.cart}<span class="count" data-cart-count hidden>0</span></button>
       <button class="iconbtn burger" data-nav-toggle aria-label="Open menu" aria-expanded="false">${I.menu}</button>
     </div>
@@ -259,8 +259,8 @@ function header(path) {
 </header>
 <div class="mobile-nav" data-mobile-nav aria-hidden="true">
   <div class="mobile-nav__top"><a class="logo" href="/">glpusa</a><button class="iconbtn" data-nav-toggle aria-label="Close menu">${I.x}</button></div>
-  <div class="mt-24">${links.slice(0, 3).map(([h, l]) => `<a class="big" href="${h}">${l}</a>`).join('')}</div>
-  <div class="sub">${links.slice(3).map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}<a href="/find-my-form">Find my form</a><a href="/safety">Safety</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+  <div class="mt-24"><a class="big" href="/tablets">Tablets</a><a class="big" href="/injectable-vials">Vials</a><a class="big" href="/compare">Compare</a></div>
+  <div class="sub"><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/find-my-form">Find my form</a><a href="/safety">Safety</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/account">Log in</a></div>
   <div class="mobile-nav__cta"><a class="btn btn--primary btn--lg" href="/intake">Get started</a></div>
 </div>`;
 }

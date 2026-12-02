@@ -2007,3 +2007,36 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
   .cmp__cta { border-radius: 0; padding: 6px 18px 20px; display: block; }
 }
 .section--quiz.section--alt { background: var(--paper-2); }
+
+/* ==========================================================================
+   Top bar: grey band, navy uppercase nav with Treatments / Learn menus,
+   filled GET STARTED, LOG IN with a circled arrow. Cart icon only when the
+   cart holds something.
+   ========================================================================== */
+:root { --bar-ink: #31436c; --bar-ink-2: #263556; --bar-tint: rgba(49, 67, 108, 0.08); }
+.header { background: rgba(242, 242, 242, 0.94); }
+.header .logo { color: var(--bar-ink); }
+.nav { gap: 2px; }
+.nav__item { position: relative; }
+.nav__link, .nav__btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; color: var(--bar-ink); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.nav__link:hover, .nav__btn:hover, .nav__item:hover .nav__btn, .nav__item.is-open .nav__btn, .nav__item:focus-within .nav__btn { background: var(--bar-tint); }
+.nav__link[aria-current='page'], .nav__btn.is-current { background: rgba(49, 67, 108, 0.12); }
+.nav__btn svg { width: 14px; height: 14px; transition: transform 0.2s ease; }
+.nav__item:hover .nav__btn svg, .nav__item.is-open .nav__btn svg, .nav__item:focus-within .nav__btn svg { transform: rotate(180deg); }
+.menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 280px; padding: 8px; background: #fff; border-radius: 18px; box-shadow: 0 24px 48px -16px rgba(18, 20, 23, 0.28), 0 0 0 1px var(--line); z-index: 60; }
+.menu::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav__item:hover .menu, .nav__item.is-open .menu, .nav__item:focus-within .menu { display: block; }
+.menu a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.menu a:hover, .menu a[aria-current='page'] { background: var(--paper-2); }
+.menu a b { font-size: 15px; font-weight: 600; color: var(--bar-ink); }
+.menu a small { font-size: 13px; color: var(--ink-2); }
+.header__actions { gap: 10px; }
+.btn--bar { height: 44px; padding: 0 20px; background: var(--bar-ink); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.btn--bar:hover { background: var(--bar-ink-2); color: #fff; }
+.header .header__login { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 12px 0 10px; border-radius: 999px; background: none; box-shadow: none; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bar-ink); white-space: nowrap; }
+.header .header__login:hover { background: var(--bar-tint); }
+.header .header__login svg { width: 20px; height: 20px; }
+.header .iconbtn { color: var(--bar-ink); }
+.header [data-cart-open] { display: none; }
+.header [data-cart-open]:has(.count:not([hidden])) { display: grid; }
+@media (max-width: 720px) { .header .header__login { display: none; } .btn--bar { height: 40px; padding: 0 14px; font-size: 13px; } }
