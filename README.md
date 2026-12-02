@@ -35,16 +35,18 @@ Monthly, per strength. Each strength in `catalog.js` carries its own `price`; "F
 
 ### Compounded GLP-1 plans (staging mirror only, Dec 2026)
 
-The two compounded vials on `stage/` carry plan tiers on top of the per-strength price. `price` is the month-to-month rate and `plan` holds the 3 / 6 / 12-month rates; `firstMonth` is the discounted first month on any plan. Membership ($14.99/mo or $129/yr, Lifetime VIP $149 once) is included free on every plan, as are a step-up price lock (a plan's price stays at the starting strength's rate when the provider steps the patient up) and a 90-day results guarantee (5% body weight or medication payments refunded, terms apply).
+The two compounded vials on `stage/` carry plan tiers on top of the per-strength price. `price` is the month-to-month rate and `plan` holds the 3 / 6 / 12-month rates; `firstMonth` is the discounted first month on any plan. Membership ($14.99/mo or $129/yr, Lifetime VIP $149 once) is included free on every plan, as are a step-up price lock (a plan's price stays at the starting tier's rate while the provider steps the patient up within that tier) and a 90-day results guarantee (5% body weight or medication payments refunded, terms apply). Pay upfront for 10% off.
 
 | Compounded vial, per month | Month-to-month | 3-month | 6-month | 12-month |
 | --- | --- | --- | --- | --- |
 | Semaglutide 0.25 / 0.5 / 1 mg | $75 | $69 | $65 | $59 |
-| Semaglutide 1.7 / 2.4 mg | $95 | $89 | $85 | $79 |
-| Tirzepatide 2.5 / 5 mg | $85 | $79 | $75 | $69 |
-| Tirzepatide 7.5 / 10 / 12.5 / 15 mg | $129 | $119 | $109 | $99 |
+| Semaglutide 1.7 mg | $85 | $79 | $75 | $69 |
+| Semaglutide 2.4 mg | $109 | $99 | $95 | $89 |
+| Tirzepatide 2.5 / 5 mg | $85 | $85 | $84 | $83 |
+| Tirzepatide 7.5 / 10 mg | $119 | $115 | $109 | $105 |
+| Tirzepatide 12.5 / 15 mg | $149 | $145 | $139 | $135 |
 
-First month $29 (semaglutide) / $35 (tirzepatide) on any plan; pay upfront for 10% off; any plan ends with no penalty if the provider changes or stops treatment. Set from a 23-provider price survey (2 Dec 2026) to be the lowest published price in every compounded column, and checked against supplier vial cost: every regular-price cell clears drug cost, with the thinnest at 15 mg tirzepatide on the 12-month plan. Provider, supplies and shipping are not in that check. The intake receives `plan` alongside `sku` and `strength`. These tiers are not yet in `src/data/catalog.js` / `node src/build.js`.
+First month $37 (semaglutide) / $55 (tirzepatide) on any plan. Every cell clears a 30% margin on supplier vial cost at the most expensive strength in its tier (22% or better after the 10% upfront discount), and the first-month prices sit just above cost, so no offer goes negative. Provider, supplies and shipping are not in that check. Set against a 23-provider price survey (2 Dec 2026): lowest published price in every compounded column except tirzepatide first month. The intake receives `plan` alongside `sku` and `strength`. These tiers are not yet in `src/data/catalog.js` / `node src/build.js`.
 
 ## Editing
 
