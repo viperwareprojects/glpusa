@@ -48,7 +48,7 @@ module.exports = function home() {
 <section class="section">
   <div class="wrap">
     <div class="between mb-48">
-      <div><p class="eyebrow">How it works</p><h2 class="h2 mt-8">From intake to first dose <span class="accent">in under a week.</span></h2></div>
+      <div><p class="eyebrow">How it works</p><h2 class="h2 mt-8">From intake to first dose <span class="accent">in under 24 hours.</span></h2></div>
       <a class="btn btn--secondary" href="/how-it-works">Every step in detail ${I.arrow}</a>
     </div>
     ${H.steps()}

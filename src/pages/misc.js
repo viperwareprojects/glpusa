@@ -64,7 +64,7 @@ ${pageHead('Find my form', 'Four questions. <span class="accent">One recommendat
 
 function howItWorks() {
   const body = `
-${pageHead('How it works', 'From intake to first dose <span class="accent">in under a week.</span>', 'Five steps. No appointment, no phone tree, no charge until a licensed provider approves you.')}
+${pageHead('How it works', 'From intake to first dose <span class="accent">in under 24 hours.</span>', 'Five steps. No appointment, no phone tree, no charge until a licensed provider approves you.')}
 <section class="section section--tight"><div class="wrap">${H.steps()}</div></section>
 <section class="section section--alt">
   <div class="wrap">
