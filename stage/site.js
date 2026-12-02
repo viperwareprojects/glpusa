@@ -44,9 +44,16 @@
     set(c) { if (c) store.set(this.key, c); else store.del(this.key); this.render(); },
     price(c) {
       const p = PRODUCT[c.sku];
-      const s = p.strengths.find((x) => x.label === c.strength);
-      return s ? s.price : p.minPrice;
+      const s = p.strengths.find((x) => x.label === c.strength) || (p.plans ? p.strengths[0] : null);
+      if (!s) return p.minPrice;
+      const plan = p.plans ? c.plan || 'm2m' : 'm2m';
+      return plan !== 'm2m' && s.plan && s.plan[plan] ? s.plan[plan] : s.price;
     },
+    plan(c) {
+      const p = PRODUCT[c.sku];
+      return p.plans ? p.plans.find((x) => x.id === (c.plan || 'm2m')) || p.plans[p.plans.length - 1] : null;
+    },
+    planQ(c) { return PRODUCT[c.sku].plans ? '&plan=' + encodeURIComponent(c.plan || 'm2m') : ''; },
     render() {
       const c = this.get();
       const count = $('[data-cart-count]');
@@ -60,15 +67,17 @@
       }
       const p = PRODUCT[c.sku];
       const per = this.price(c);
+      const pl = this.plan(c);
+      const planMeta = pl ? `<div class="meta">${pl.label}${pl.id !== 'm2m' ? ' · first month ' + money(p.firstMonth) + ' · membership included' : ' · cancel any time'}</div>` : '';
       body.innerHTML = `<div class="cartline">
         <div class="art">${ART[c.sku]}</div>
-        <div><b>${p.name}</b><div class="meta">${c.strength === 'auto' ? 'Strength set by your provider · starts at ' + p.strengths[0].label : c.strength + ' · ' + p.unit}</div>
-          <div class="meta">${PRODUCT[c.sku].indication === 't2d' ? 'FDA-approved for type 2 diabetes' : 'FDA-approved for weight loss'} · billed monthly</div>
+        <div><b>${p.name}</b><div class="meta">${c.strength === 'auto' ? 'Strength set by your provider · starts at ' + p.strengths[0].label : c.strength + ' · ' + p.unit}</div>${planMeta}
+          <div class="meta">${PRODUCT[c.sku].maker === 'glpusa' ? 'Compounded · not FDA-approved' : PRODUCT[c.sku].indication === 't2d' ? 'FDA-approved for type 2 diabetes' : 'FDA-approved for weight loss'} · billed monthly</div>
           <button class="remove" data-cart-remove>Remove</button></div>
       </div>
       <div class="cart-incl"><h4>Included</h4><ul>${p.inBox.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`;
-      foot.innerHTML = `<div class="cart-total"><span><small>Billed monthly, cancel any time</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
-        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}">Review and continue</a>
+      foot.innerHTML = `<div class="cart-total"><span><small>${pl && pl.id !== 'm2m' ? pl.label + ', billed monthly' : 'Billed monthly, cancel any time'}</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
+        <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}${this.planQ(c)}">Review and continue</a>
         <p class="cart-note">Not charged until a licensed provider approves your prescription.</p>`;
       $('[data-cart-remove]', body).addEventListener('click', () => this.set(null));
     },
@@ -174,16 +183,36 @@
     const p = PRODUCT[sku];
     const sticky = $('[data-sticky]');
     const out = (k) => $$(`[data-out="${k}"]`);
-    const state = () => ({ sku, strength: ($('input[name=strength]:checked', box) || {}).value || 'auto' });
+    const state = () => {
+      const st = { sku, strength: ($('input[name=strength]:checked', box) || {}).value || 'auto' };
+      if (p.plans) st.plan = ($('input[name=plan]:checked', box) || {}).value || 'm2m';
+      return st;
+    };
     const update = () => {
       const s = state();
       const per = cart.price(s);
       const st = p.strengths.find((x) => x.label === s.strength);
+      const pl = cart.plan(s);
       out('price').forEach((el) => (el.textContent = money(per)));
-      out('cadence').forEach((el) => (el.textContent = `per month at ${st ? st.label : p.strengths[0].label + ' starter'}, billed monthly`));
+      out('cadence').forEach((el) => (el.textContent = `per month at ${st ? st.label : p.strengths[0].label + ' starter'}, ${pl && pl.id !== 'm2m' ? pl.label : 'billed monthly'}`));
       out('cta').forEach((el) => (el.textContent = `Start intake, ${money(per)}/mo`));
       out('strength').forEach((el) => (el.textContent = s.strength === 'auto' ? 'Provider-set strength' : s.strength));
-      $$('[data-intake-link]', box).forEach((a) => (a.href = `/intake?sku=${sku}&strength=${encodeURIComponent(s.strength)}`));
+      out('plan').forEach((el) => (el.textContent = pl ? pl.label : ''));
+      out('first').forEach((el) => (el.textContent = pl && pl.id !== 'm2m' ? `First month ${money(p.firstMonth)}, then ${money(per)}/mo. Membership included.` : `Billed monthly, cancel any time. Membership optional at $19.99/mo.`));
+      $$('[data-intake-link]', box).forEach((a) => (a.href = `/intake?sku=${sku}&strength=${encodeURIComponent(s.strength)}${cart.planQ(s)}`));
+      if (p.plans) {
+        // strength tiles follow the chosen plan; plan rows follow the chosen strength; sticky picker follows both
+        const base = st || p.strengths[0];
+        $$('.strength', box).forEach((tile) => {
+          const inp = $('input', tile), sm = $('[data-strength-price]', tile);
+          if (inp && sm && p.strengths.some((y) => y.label === inp.value)) sm.textContent = money(cart.price({ sku, strength: inp.value, plan: s.plan })) + '/mo';
+        });
+        $$('[data-plan-price]', box).forEach((b) => (b.textContent = money(cart.price({ sku, strength: base.label, plan: b.dataset.planPrice }))));
+        const sel = $('[data-sticky-strength]');
+        if (sel) $$('option', sel).forEach((o) => {
+          o.textContent = o.value === 'auto' ? `Provider picks · ${money(cart.price({ sku, strength: 'auto', plan: s.plan }))}` : `${o.value} · ${money(cart.price({ sku, strength: o.value, plan: s.plan }))}/mo`;
+        });
+      }
       const stageLabel = $('[data-stage-strength]');
       if (stageLabel) stageLabel.textContent = s.strength === 'auto' ? p.strengths[0].label + ' starter' : s.strength;
     };
@@ -193,6 +222,7 @@
     );
     const q = new URLSearchParams(location.search);
     if (q.get('strength') && $(`input[name=strength][value="${q.get('strength')}"]`, box)) $(`input[name=strength][value="${q.get('strength')}"]`, box).checked = true;
+    if (q.get('plan') && $(`input[name=plan][value="${q.get('plan')}"]`, box)) $(`input[name=plan][value="${q.get('plan')}"]`, box).checked = true;
     update();
     if (sticky) {
       const io = new IntersectionObserver(([e]) => sticky.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
@@ -294,6 +324,7 @@
     const all = $$('.intake__step', form), progWrap = $('.intake__prog', form);
     const q = new URLSearchParams(location.search);
     const sel = { sku: q.get('sku'), strength: q.get('strength') || 'auto' };
+    if (q.get('plan')) sel.plan = q.get('plan');
     if (!sel.sku || !PRODUCT[sel.sku]) { const c = cart.get(); if (c) Object.assign(sel, c); }
     const prod = sel.sku && PRODUCT[sel.sku];
     // A chosen product already answers "which form / which molecule": pre-answer and skip that step.
@@ -308,7 +339,7 @@
     $$('[data-intake-summary]', form).forEach((summary) => {
       if (prod) {
         summary.hidden = false;
-        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><span class="summary__k">Your selection</span><b>${prod.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${money(cart.price(sel))}/mo, billed monthly</small><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
+        summary.innerHTML = `<div class="art">${ART[sel.sku]}</div><div><span class="summary__k">Your selection</span><b>${prod.name}</b><small>${sel.strength === 'auto' ? 'Strength set by your provider' : sel.strength} · ${money(cart.price(sel))}/mo${(() => { const pl = cart.plan(sel); return pl && pl.id !== 'm2m' ? ', ' + pl.label + ', first month ' + money(prod.firstMonth) : ', billed monthly'; })()}</small><a class="link small" href="/products/${sel.sku}">Change</a></div>`;
       } else if (summary.hasAttribute('data-only-if-product')) {
         summary.hidden = true;
       } else {
@@ -509,11 +540,16 @@
     const sync = () => {
       const r = radios.find((x) => x.checked) || radios[0];
       if (!r) return;
-      if (detail) detail.textContent = r.dataset.detail || '';
+      const pr = $('input[name=plan]:checked', box);
+      const pp = PRODUCT[sku];
+      const planId = pr ? pr.value : 'm2m';
+      const planLabel = pp.plans ? (pp.plans.find((y) => y.id === planId) || {}).label : '';
+      if (detail) detail.textContent = (r.dataset.detail || '') + (pp.plans ? ` · ${money(cart.price({ sku, strength: r.value, plan: planId }))}/mo${planId !== 'm2m' ? ', ' + planLabel : ', billed monthly'}` : '');
       if (pick && pick.value !== r.value) pick.value = r.value;
-      if (link) link.href = `/intake?sku=${sku}&strength=${encodeURIComponent(r.value)}`;
+      if (link) link.href = `/intake?sku=${sku}&strength=${encodeURIComponent(r.value)}${pp.plans ? '&plan=' + encodeURIComponent(planId) : ''}`;
     };
     radios.forEach((r) => r.addEventListener('change', sync));
+    $$('input[name=plan]', box).forEach((r) => r.addEventListener('change', sync));
     if (pick) pick.addEventListener('change', () => {
       const r = radios.find((x) => x.value === pick.value);
       if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }

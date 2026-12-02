@@ -1812,3 +1812,26 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .pstage--semaglutide, .pstage--tirzepatide, .pstage--orforglipron { background: radial-gradient(110% 80% at 40% 20%, #ffffff 0%, #f6f6f8 70%, #ececf0 100%); box-shadow: inset 0 0 0 1px #e6e6ea; }
 .pstage .prodimg, .pstage .prodimg--wide { filter: drop-shadow(0 28px 36px rgba(18, 20, 23, 0.14)) drop-shadow(0 6px 10px rgba(18, 20, 23, 0.06)); }
 :is(.pstage--semaglutide, .pstage--tirzepatide, .pstage--orforglipron) .pstage__label { color: #8b9099; }
+
+/* ---- plan tiers + membership (compounded GLP-1 vials) ---- */
+.plans { margin-top: 10px; }
+.plan .pname .badge { background: var(--navy); }
+.micro--first { font-weight: 600; color: var(--ink); margin-top: 6px; }
+.member { border-radius: 14px; background: var(--paper-2); padding: 18px 20px; }
+.member__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.member__head b { font-family: var(--font-display); font-size: 16px; letter-spacing: -0.01em; }
+.member__list { display: grid; gap: 8px; margin-top: 12px; }
+.member__list li { display: flex; gap: 10px; font-size: 14px; align-items: flex-start; }
+.member__list svg { width: 16px; height: 16px; color: var(--success); flex: none; margin-top: 3px; }
+.plantable-wrap { overflow-x: auto; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); background: var(--white); }
+.plantable { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 15px; }
+.plantable th, .plantable td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.plantable thead th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); background: var(--paper-2); }
+.plantable tbody th { font-weight: 600; }
+.plantable td { font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; }
+.plantable td.is-hi { color: var(--navy); font-weight: 700; }
+.plantable tbody tr:last-child th, .plantable tbody tr:last-child td { border-bottom: 0; }
+.offercards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.offercards .big { font-family: var(--font-display); font-size: 28px; letter-spacing: -0.02em; display: block; margin-top: 8px; }
+.offercards .big small { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+@media (max-width: 760px) { .offercards { grid-template-columns: 1fr; } }

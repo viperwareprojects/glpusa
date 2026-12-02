@@ -33,6 +33,19 @@ Vercel runs `node src/build.js` on every push (see `vercel.json`) and serves `pu
 
 Monthly, per strength. Each strength in `catalog.js` carries its own `price`; "From $X/mo" is the lowest strength. The configurator, cart, sticky bar, pricing page and compare table all compute from the same numbers. Prices were set from the manufacturers' cash-pay programs and the Hims / Hers / Ro storefronts as of Dec 2026 — **verify against your pharmacy's acquisition cost before launch**, then edit the numbers once.
 
+### Compounded GLP-1 plans (staging mirror only, Dec 2026)
+
+The two compounded vials on `stage/` carry plan tiers on top of the per-strength price. `price` is the month-to-month rate and `plan` holds the 3 / 6 / 12-month rates; `firstMonth` is the discounted first month on any plan. Membership ($19.99/mo or $199/yr, Lifetime VIP $149 once) is included free on every plan.
+
+| Compounded vial, per month | Month-to-month | 3-month | 6-month | 12-month |
+| --- | --- | --- | --- | --- |
+| Semaglutide 0.25 / 0.5 / 1 mg | $99 | $89 | $79 | $69 |
+| Semaglutide 1.7 / 2.4 mg | $119 | $109 | $99 | $89 |
+| Tirzepatide 2.5 / 5 / 7.5 mg | $149 | $139 | $119 | $99 |
+| Tirzepatide 10 / 12.5 / 15 mg | $179 | $159 | $139 | $119 |
+
+First month $29 (semaglutide) / $49 (tirzepatide) on any plan; pay upfront for 5% off; any plan ends with no penalty if the provider changes or stops treatment. Set to undercut HealthRX, Hims, Noom, Mochi, Henry Meds and the NexLife / Collective tirzepatide floor — **the 12-month high-strength cells are the thin ones; check them against vial cost before launch.** The intake receives `plan` alongside `sku` and `strength`. These tiers are not yet in `src/data/catalog.js` / `node src/build.js`.
+
 ## Editing
 
 - **Prices / strengths**: edit the product's `strengths` array in `catalog.js` and rebuild.
@@ -58,4 +71,4 @@ Prescription-only, FDA-approved and not-charged-until-approved language wherever
 
 ## Staging mirror (`stage/`)
 
-A copy of https://damient48.sg-host.com (Damien's build of the site) taken on 2026-12-02, with edits made since: hero paragraph removed, colored blocks replaced by one white palette, footer wordmark animation, header Log in and the `/account` log-in page, new share image. Served as its own Vercel project, `glpusa-staging`, which clones this branch at build time and publishes `stage/` as-is. It is not produced by `node src/build.js`; re-mirror the source site to update it.
+A copy of https://damient48.sg-host.com (Damien's build of the site) taken on 2026-12-02, with edits made since: hero paragraph removed, colored blocks replaced by one white palette, footer wordmark animation, header Log in and the `/account` log-in page, new share image, and the compounded GLP-1 plan tiers + membership described under "Pricing model". Served as its own Vercel project, `glpusa-staging`, which clones this branch at build time and publishes `stage/` as-is. It is not produced by `node src/build.js`; re-mirror the source site to update it.
