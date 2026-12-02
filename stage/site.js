@@ -198,7 +198,7 @@
       out('cta').forEach((el) => (el.textContent = `Start intake, ${money(per)}/mo`));
       out('strength').forEach((el) => (el.textContent = s.strength === 'auto' ? 'Provider-set strength' : s.strength));
       out('plan').forEach((el) => (el.textContent = pl ? pl.label : ''));
-      out('first').forEach((el) => (el.textContent = pl && pl.id !== 'm2m' ? `First month ${money(p.firstMonth)}, then ${money(per)}/mo. Membership included.` : `Billed monthly, cancel any time. Membership optional at $19.99/mo.`));
+      out('first').forEach((el) => (el.textContent = pl && pl.id !== 'm2m' ? `First month ${money(p.firstMonth)}, then ${money(per)}/mo. Membership included.` : `Billed monthly, cancel any time. Membership optional at $14.99/mo.`));
       $$('[data-intake-link]', box).forEach((a) => (a.href = `/intake?sku=${sku}&strength=${encodeURIComponent(s.strength)}${cart.planQ(s)}`));
       if (p.plans) {
         // strength tiles follow the chosen plan; plan rows follow the chosen strength; sticky picker follows both

@@ -1831,7 +1831,7 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .plantable td { font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; }
 .plantable td.is-hi { color: var(--navy); font-weight: 700; }
 .plantable tbody tr:last-child th, .plantable tbody tr:last-child td { border-bottom: 0; }
-.offercards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.offercards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
 .offercards .big { font-family: var(--font-display); font-size: 28px; letter-spacing: -0.02em; display: block; margin-top: 8px; }
 .offercards .big small { font-size: 14px; font-weight: 500; color: var(--ink-2); }
 @media (max-width: 760px) { .offercards { grid-template-columns: 1fr; } }
