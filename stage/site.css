@@ -1402,35 +1402,27 @@ body[data-path="/weight-loss-pens"] .family .prodimg { transform: scale(2); }
 .btn--primary:hover { background: linear-gradient(180deg, #363b45 0%, #1b1e23 100%); }
 .btn--white, .btn--primary.on-colour { background: linear-gradient(180deg, #ffffff, #eef0f4); color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(0, 0, 0, 0.45); }
 
-/* ---------- homepage hero ---------- */
+/* ---------- homepage hero: white cards, renders at floating size ---------- */
 .hero--float::before { display: none; }
 @media (min-width: 721px) {
   .float3 { gap: 18px; align-items: stretch; margin-top: 40px; }
-  .float3__item { position: relative; overflow: hidden; isolation: isolate; padding: 26px 22px 30px; border-radius: 32px; color: #fff; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .float3__item:hover { transform: translateY(-6px); }
-  .float3__item:nth-child(1) { background: var(--bgv-vial); box-shadow: var(--edge), var(--sh-vial); }
-  .float3__item:nth-child(2) { background: var(--bgv-tab); box-shadow: var(--edge), var(--sh-tab); }
-  .float3__item:nth-child(3) { background: var(--bgv-pen); box-shadow: var(--edge), var(--sh-pen); }
-  .float3__item::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 150px; width: 300px; height: 300px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 65%); pointer-events: none; }
-  .float3__item::after { content: ''; position: absolute; z-index: -1; left: 50%; top: 272px; width: 200px; height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)); pointer-events: none; }
-  .float3__art { height: 280px; }
-  .float3__art .prodimg { filter: drop-shadow(0 26px 26px rgba(0, 0, 0, 0.3)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15)); }
-  .float3__item h2 { color: #fff; margin-top: 18px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
-  .float3__item p { color: rgba(255, 255, 255, 0.88); }
-  .float3__item .from { color: #fff; }
-  .float3__item .from small { color: rgba(255, 255, 255, 0.78); }
-  .float3__item .btn--primary { background: linear-gradient(180deg, #ffffff, #eef0f4); color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 10px 20px -10px rgba(0, 0, 0, 0.45); }
+  .float3__item, .float3__item:nth-child(1), .float3__item:nth-child(2), .float3__item:nth-child(3) { position: relative; overflow: hidden; isolation: isolate; padding: 26px 22px 30px; border-radius: 32px; color: #121417; background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea, 0 30px 50px -30px rgba(18, 20, 23, 0.2); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .float3__item:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px #dcdce2, 0 36px 56px -30px rgba(18, 20, 23, 0.3); }
+  .float3__item::after { content: ''; position: absolute; z-index: -1; left: 50%; top: 298px; width: 200px; height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(18, 20, 23, 0.12), rgba(18, 20, 23, 0)); pointer-events: none; }
+  .float3__art { height: 310px; }
+  .float3__art .prodimg { filter: drop-shadow(0 30px 36px rgba(18, 20, 23, 0.16)) drop-shadow(0 6px 10px rgba(18, 20, 23, 0.06)); }
+  .float3__item h2 { color: #121417; margin-top: 18px; }
+  .float3__item p { color: #5b5f66; }
+  .float3__item .from { color: #121417; }
+  .float3__item .from small { color: #5b5f66; }
 }
 @media (max-width: 720px) {
-  .float3__item { color: #fff; }
-  .float3__item:nth-child(1) { background: var(--bg-vial); box-shadow: var(--edge), var(--sh-vial); }
-  .float3__item:nth-child(2) { background: var(--bg-tab); box-shadow: var(--edge), var(--sh-tab); }
-  .float3__item:nth-child(3) { background: var(--bg-pen); box-shadow: var(--edge), var(--sh-pen); }
-  .float3__item h2, .float3__item .from { color: #fff; }
-  .float3__item p { color: rgba(255, 255, 255, 0.88); }
-  .float3__item .from small { color: rgba(255, 255, 255, 0.8); }
-  .float3__art { background: var(--tile); box-shadow: var(--tile-sh); }
   .float3 { gap: 12px; }
+  .float3__item, .float3__item:nth-child(1), .float3__item:nth-child(2), .float3__item:nth-child(3) { color: #121417; background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea, 0 12px 24px -16px rgba(18, 20, 23, 0.3); }
+  .float3__item h2, .float3__item .from { color: #121417; }
+  .float3__item p { color: #5b5f66; }
+  .float3__item .from small { color: #5b5f66; }
+  .float3__art { background: #f6f6f8; box-shadow: none; }
 }
 
 /* ---------- trust strip ---------- */

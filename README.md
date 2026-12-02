@@ -58,4 +58,4 @@ Prescription-only, FDA-approved and not-charged-until-approved language wherever
 
 ## Staging mirror (`stage/`)
 
-A byte-for-byte copy of https://damient48.sg-host.com (Damien's build of the site) taken on 2026-12-02. Served as its own Vercel project, `glpusa-staging`, which clones this branch at build time and publishes `stage/` as-is. It is not produced by `node src/build.js`; re-mirror the source site to update it.
+A copy of https://damient48.sg-host.com (Damien's build of the site) taken on 2026-12-02, with edits made since: hero paragraph removed, hero cards changed from colored to white. Served as its own Vercel project, `glpusa-staging`, which clones this branch at build time and publishes `stage/` as-is. It is not produced by `node src/build.js`; re-mirror the source site to update it.
