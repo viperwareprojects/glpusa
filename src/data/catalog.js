@@ -9,8 +9,8 @@ const MAKERS = {
 };
 
 const COMPOUNDS = {
-  semaglutide: { key: 'semaglutide', name: 'Semaglutide', ink: '#6f5bd0', soft: '#eee9fb', tint: '#c4b2f0', mechanism: 'GLP-1 receptor agonist', blurb: 'The molecule in Wegovy® and Ozempic®. Reduces appetite, slows digestion and helps most people eat less without thinking about it.' },
-  tirzepatide: { key: 'tirzepatide', name: 'Tirzepatide', ink: '#2f6fc4', soft: '#e6f0fb', tint: '#9cc3ee', mechanism: 'Dual GIP / GLP-1 receptor agonist', blurb: 'The molecule in Zepbound® and Mounjaro®. Acts on two receptors; in head-to-head trials it produced more weight loss on average than semaglutide.' },
+  semaglutide: { key: 'semaglutide', name: 'Semaglutide', ink: '#2f6fc4', soft: '#e6f0fb', tint: '#9cc3ee', mechanism: 'GLP-1 receptor agonist', blurb: 'The molecule in Wegovy® and Ozempic®. Reduces appetite, slows digestion and helps most people eat less without thinking about it.' },
+  tirzepatide: { key: 'tirzepatide', name: 'Tirzepatide', ink: '#c2643c', soft: '#fbece4', tint: '#f3c3a4', mechanism: 'Dual GIP / GLP-1 receptor agonist', blurb: 'The molecule in Zepbound® and Mounjaro®. Acts on two receptors; in head-to-head trials it produced more weight loss on average than semaglutide.' },
   orforglipron: { key: 'orforglipron', name: 'Orforglipron', ink: '#b8651b', soft: '#fbeedd', tint: '#f3c3a4', mechanism: 'Oral small-molecule GLP-1 receptor agonist', blurb: 'The molecule in Foundayo™. A small-molecule GLP-1 taken once a day with no food or water timing rules.' },
 };
 

@@ -11,12 +11,12 @@
   --line-2: #d4d4db;
   --navy: #0e2a47;
   --navy-2: #163b63;
-  --sema: #6f5bd0;
-  --sema-soft: #eee9fb;
-  --sema-tint: #c4b2f0;
-  --tirz: #2f6fc4;
-  --tirz-soft: #e6f0fb;
-  --tirz-tint: #9cc3ee;
+  --sema: #2f6fc4;
+  --sema-soft: #e6f0fb;
+  --sema-tint: #9cc3ee;
+  --tirz: #c2643c;
+  --tirz-soft: #fbece4;
+  --tirz-tint: #f3c3a4;
   --success: #1f7a4d;
   --success-soft: #e4f3ea;
   --warn: #b8651b;
@@ -556,7 +556,7 @@ strong { font-weight: 600; }
 .notice svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
 .notice--ok { background: var(--success-soft); color: var(--success); }
 .notice--warn { background: var(--warn-soft); color: #7a4511; }
-.notice--info { background: var(--tirz-soft); color: var(--tirz); }
+.notice--info { background: #e6f0fb; color: #2f6fc4; }
 .notice[hidden] { display: none; }
 .err { color: var(--danger); font-size: 13px; margin-top: 6px; display: none; }
 .err.is-on { display: block; }
