@@ -347,6 +347,31 @@
       }
     });
 
+    // The preference step (form + molecule) picks a product when none came from a product page.
+    const FORM_SKU = (f, m) => f === 'vial' ? (m === 'tirzepatide' ? 'glpusa-tirzepatide-vial' : m === 'semaglutide' ? 'glpusa-semaglutide-vial' : null)
+      : f === 'tablet' ? (m === 'semaglutide' ? 'wegovy-pill' : m === 'orforglipron' || m === 'tirzepatide' ? 'foundayo' : null)
+      : f === 'pen' ? (m === 'tirzepatide' ? 'zepbound-kwikpen' : m === 'semaglutide' ? 'wegovy-pen' : null) : null;
+    const fromPage = !!prod;
+    const syncPick = () => {
+      if (fromPage) return;
+      const f = ($('input[name=form]:checked', form) || {}).value, m = ($('input[name=molecule]:checked', form) || {}).value;
+      const sku = FORM_SKU(f, m);
+      sel.sku = sku || null; sel.strength = 'auto';
+      $$('[data-intake-summary]', form).forEach((summary) => {
+        const pp = sku && PRODUCT[sku];
+        if (pp) {
+          summary.hidden = false;
+          summary.innerHTML = `<div class="art">${ART[sku]}</div><div><span class="summary__k">Your preference</span><b>${pp.name}</b><small>Strength and plan set with your provider · from ${money(pp.minPrice)}/mo</small><a class="link small" href="/products/${sku}">See product</a></div>`;
+        } else if (summary.hasAttribute('data-only-if-product')) {
+          summary.hidden = true;
+        } else {
+          summary.innerHTML = `<div class="art"></div><div><b>No product selected</b><small>Pick a form and molecule below, or let your provider recommend one.</small></div>`;
+        }
+      });
+    };
+    $$('input[name=form], input[name=molecule]', form).forEach((r) => r.addEventListener('change', syncPick));
+    if (!fromPage && $('input[name=form]:checked', form)) syncPick();
+
     let i = 0;
     const show = (n, focus = true) => {
       i = n;
