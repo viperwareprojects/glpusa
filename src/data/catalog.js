@@ -208,31 +208,6 @@ const PRODUCTS = [
     ],
   },
   {
-    sku: 'zepbound-vial', brand: 'Zepbound®', name: 'Zepbound® Vial', maker: 'lilly', compound: 'tirzepatide', form: 'vial',
-    subtitle: 'Tirzepatide at the lowest price.', indication: 'weight', badge: 'Best value',
-    image: { src: '/products/v2/zepbound-vial.webp', alt: 'Zepbound tirzepatide single-dose vial', fit: 'square' },
-    strengths: [
-      { label: '2.5 mg', detail: 'weekly · starter', price: 299 },
-      { label: '5 mg', detail: 'weekly', price: 449 },
-      { label: '7.5 mg', detail: 'weekly', price: 499 },
-      { label: '10 mg', detail: 'weekly', price: 499 },
-      { label: '12.5 mg', detail: 'weekly', price: 499 },
-      { label: '15 mg', detail: 'weekly · full dose', price: 499 },
-    ],
-    unit: '4 single-dose vials per month',
-    bullets: ['FDA-approved tirzepatide, manufacturer-filled single-dose vials', 'One 40-second injection a week with a thin insulin syringe', 'Syringes, swabs, sharps pouch and dosing card in every box', 'The lowest-cost way to take Zepbound®'],
-    inBox: ['4 manufacturer-sealed single-dose vials', 'Insulin syringes and alcohol swabs', 'Sharps pouch', 'Medication guide and injection card', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free cold-packed shipping'],
-    howTo: [['Draw up', 'Wipe the stopper, draw the full vial into the syringe. One vial is one dose.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in. Press the plunger slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Syringe into the sharps pouch. Same day next week.']],
-    goodFit: ['You want tirzepatide at the lowest price', 'A weekly task suits you better than a daily rule', 'You are fine handling a small syringe'],
-    otherForm: ['Drawing up a dose sounds stressful (the KwikPen does it for you)', 'You never want a needle (the tablets)'],
-    faq: [
-      ['Is the vial the same medication as the Zepbound® pen?', 'Yes. Same tirzepatide, made by Eli Lilly, in a single-dose vial instead of a pre-filled pen. You draw it up with an insulin syringe.'],
-      ['I have never injected anything. Is that a problem?', 'Most people are fine after the first one. The needle is the thin insulin type, the kit has a printed guide, and your care team walks you through it over message.'],
-      ['Does it need to stay cold?', 'Yes. Vials ship cold-packed; keep them in the fridge. They can sit at room temperature for the few minutes it takes to inject.'],
-    ],
-  },
-  // ------------------------------------------------------------------ PENS
-  {
     sku: 'wegovy-pen', brand: 'Wegovy®', name: 'Wegovy® Pen', maker: 'novo', compound: 'semaglutide', form: 'pen',
     subtitle: 'The weekly semaglutide pen.', indication: 'weight', badge: 'High dose available',
     image: { src: '/products/v2/wegovy-pen.webp', alt: 'Wegovy FlexTouch pen', fit: 'square' },

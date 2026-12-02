@@ -222,12 +222,11 @@
       else if (needle === 'rather-not' || priority === 'ease') form = 'pen';
       if (needle === 'fine' && priority === 'price') form = 'vial';
       const mol = molecule === 'tirzepatide' ? 'tirzepatide' : 'semaglutide';
-      const sku = form === 'tablet' ? (mol === 'tirzepatide' ? 'foundayo' : 'wegovy-pill') : form === 'vial' ? (priority === 'price' ? 'glpusa-' + mol + '-vial' : 'zepbound-vial') : mol === 'tirzepatide' ? 'zepbound-kwikpen' : 'wegovy-pen';
+      const sku = form === 'tablet' ? (mol === 'tirzepatide' ? 'foundayo' : 'wegovy-pill') : form === 'vial' ? 'glpusa-' + mol + '-vial' : mol === 'tirzepatide' ? 'zepbound-kwikpen' : 'wegovy-pen';
       const p = CAT.products.find((x) => x.sku === sku);
       const why = {
         'wegovy-pill': 'FDA-approved semaglutide as a daily pill: no needle, no fridge, the lowest starting price on the site. The tradeoff is a morning rule: empty stomach, small sip of water, wait 30 minutes.',
         'foundayo': 'Lilly’s small-molecule GLP-1 pill with no food or water rules. There is no tirzepatide pill, so this is the Lilly daily option.',
-        'zepbound-vial': 'FDA-approved tirzepatide in single-dose vials. A thin insulin needle once a week, and you draw up one vial per dose.',
         'glpusa-semaglutide-vial': 'Compounded semaglutide at our lowest monthly price. A thin insulin needle once a week; not FDA-approved, and we say so on the page.',
         'glpusa-tirzepatide-vial': 'Compounded tirzepatide at our lowest tirzepatide price. A thin insulin needle once a week; not FDA-approved, and we say so on the page.',
         'wegovy-pen': 'Pre-filled, single-dose, click and hold. The simplest weekly routine, and the only one with the heart-event indication.',
