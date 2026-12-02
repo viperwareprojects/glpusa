@@ -1,6 +1,6 @@
 # GLPUSA
 
-Storefront for GLPUSA.com: the FDA-approved GLP-1s from Novo Nordisk and Eli Lilly — **the Wegovy® pill, Foundayo™ and the Ozempic® pill, plus GLPUSA compounded semaglutide and tirzepatide tablets and vials** — sold as tablets, injectable vials and pens. Hand-built static site, zero dependencies, deploys anywhere that serves a folder.
+Storefront for GLPUSA.com: the FDA-approved GLP-1s from Novo Nordisk and Eli Lilly — **GLPUSA compounded semaglutide and tirzepatide, as rapid-dissolve tablets and weekly vials** — sold as tablets, injectable vials and pens. Hand-built static site, zero dependencies, deploys anywhere that serves a folder.
 
 ## Run it
 
@@ -27,7 +27,7 @@ Vercel runs `node src/build.js` on every push (see `vercel.json`) and serves `pu
 
 ## Routes
 
-`/` · `/tablets` · `/injectable-vials` · `/products/<sku>` (7) · `/compare` · `/find-my-form` · `/how-it-works` · `/pricing` · `/safety` · `/faq` · `/about` · `/contact` · `/account` · `/intake` · `/intake/thanks` · `/legal/{terms,privacy,telehealth-consent,shipping-returns,accessibility}` · `404`
+`/` · `/tablets` · `/injectable-vials` · `/products/<sku>` (4) · `/compare` · `/find-my-form` · `/how-it-works` · `/pricing` · `/safety` · `/faq` · `/about` · `/contact` · `/account` · `/intake` · `/intake/thanks` · `/legal/{terms,privacy,telehealth-consent,shipping-returns,accessibility}` · `404`
 
 ## Pricing model
 

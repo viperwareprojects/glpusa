@@ -69,7 +69,7 @@ module.exports = function product(p) {
 
 <section class="section section--alt">
   <div class="wrap">
-    <div class="between mb-32"><div><p class="eyebrow">How to take it</p><h2 class="h2 mt-8">${f.routine}.</h2></div><p class="tiny" style="max-width:40ch">The manufacturer's Instructions for Use ship with every order and override anything here.</p></div>
+    <div class="between mb-32"><div><p class="eyebrow">How to take it</p><h2 class="h2 mt-8">${f.routine}.</h2></div><p class="tiny" style="max-width:40ch">The dosing card that ships with every order overrides anything here.</p></div>
     <div class="howto">${p.howTo.map(([h, t], i) => `<div class="howto__step"><div class="n">0${i + 1}</div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>
   </div>
 </section>

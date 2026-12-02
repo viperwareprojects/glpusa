@@ -38,72 +38,6 @@ const PLANS = [{ key: 'monthly', name: 'Monthly', months: 1, note: 'Billed month
 
 const PRODUCTS = [
   // ------------------------------------------------------------------ TABLETS
-  {
-    sku: 'wegovy-pill', brand: 'Wegovy®', name: 'Wegovy® Pill', maker: 'novo', compound: 'semaglutide', form: 'tablet',
-    subtitle: 'The semaglutide pill.', indication: 'weight', badge: 'Most popular',
-    image: { src: '/products/v2/wegovy-pill.webp', alt: 'Wegovy semaglutide tablets', fit: 'square' },
-    strengths: [
-      { label: '1.5 mg', detail: 'daily · starter', price: 149 },
-      { label: '4 mg', detail: 'daily', price: 149 },
-      { label: '9 mg', detail: 'daily', price: 299 },
-      { label: '25 mg', detail: 'daily · full dose', price: 299 },
-    ],
-    unit: '30 tablets per month',
-    bullets: ['FDA-approved semaglutide in a once-daily tablet', 'Take on waking with a sip of water, 30 minutes before food', 'No refrigeration; ships in the manufacturer-sealed bottle', 'Your provider steps you up only when your stomach is ready'],
-    inBox: ['Manufacturer-sealed 30-tablet bottle', 'Medication guide and dosing card', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free shipping, unmarked box'],
-    howTo: [['Wake up', 'Take one tablet with a small sip of water (no more than 4 oz), before anything else.'], ['Wait 30 minutes', 'No food, no other drinks, no other medication for half an hour.'], ['Carry on', 'Eat breakfast when you are ready. Same time every morning.']],
-    goodFit: ['You would rather not inject anything', 'You travel and do not want a cooler', 'You can keep a fixed morning routine'],
-    otherForm: ['You forget morning rules (the vial is weekly)', 'You want the most predictable absorption'],
-    faq: [
-      ['Is this the same semaglutide as the Wegovy® pen?', 'Yes. Same molecule, made by Novo Nordisk, in a tablet with the SNAC absorption enhancer. The pill is taken daily; the pen is weekly.'],
-      ['What if I miss a dose?', 'Take it the next morning as usual. Do not double up. If you miss several days, message your care team before restarting.'],
-      ['Can I switch to the vial later?', 'Yes, at any refill. Your provider updates the prescription.'],
-    ],
-  },
-  {
-    sku: 'foundayo', brand: 'Foundayo™', name: 'Foundayo™ Tablets', maker: 'lilly', compound: 'orforglipron', form: 'tablet',
-    subtitle: 'No food or water rules.', indication: 'weight', badge: 'New',
-    image: { src: '/products/v2/foundayo.webp', alt: 'Foundayo orforglipron tablet', fit: 'square' },
-    strengths: [
-      { label: '0.8 mg', detail: 'daily · starter', price: 149 },
-      { label: '2.5 mg', detail: 'daily', price: 149 },
-      { label: '5.5 mg', detail: 'daily', price: 299 },
-      { label: '9 mg', detail: 'daily', price: 299 },
-      { label: '14.5 mg', detail: 'daily', price: 349 },
-      { label: '17.2 mg', detail: 'daily · full dose', price: 349 },
-    ],
-    unit: '30 tablets per month',
-    bullets: ['Lilly’s FDA-approved small-molecule GLP-1 pill', 'The only GLP-1 pill with no rules around food, water or timing', 'No refrigeration; ships in the manufacturer-sealed pack', 'Provider-paced titration, dose changes included'],
-    inBox: ['Manufacturer-sealed 30-tablet pack', 'Medication guide and dosing card', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free shipping, unmarked box'],
-    howTo: [['Any time of day', 'One tablet, with or without food. No waiting rules.'], ['Same time daily', 'Pick a time you will remember.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
-    goodFit: ['You want a pill without the morning fasting rule', 'You travel often', 'You want Lilly’s newest molecule'],
-    otherForm: ['You want the most weight loss on average (tirzepatide)', 'You want the lowest price (Wegovy® pill starter doses)'],
-    faq: [
-      ['How is Foundayo™ different from the Wegovy® pill?', 'Foundayo™ (orforglipron) is a small-molecule GLP-1 that absorbs without food or water timing rules. The Wegovy® pill is peptide semaglutide and must be taken on an empty stomach with a small sip of water.'],
-      ['Is it tirzepatide?', 'No. Foundayo™ is orforglipron, a GLP-1 receptor agonist only. Zepbound® and Mounjaro® are tirzepatide.'],
-      ['Can I switch to a vial later?', 'Yes, at any refill. Your provider updates the prescription.'],
-    ],
-  },
-  {
-    sku: 'ozempic-pill', brand: 'Ozempic®', name: 'Ozempic® Pill', maker: 'novo', compound: 'semaglutide', form: 'tablet',
-    subtitle: 'Semaglutide for type 2 diabetes.', indication: 't2d',
-    image: { src: '/products/v2/ozempic-pill.webp', alt: 'Ozempic semaglutide pill bottle', fit: 'square' },
-    strengths: [
-      { label: '1.5 mg', detail: 'daily · starter', price: 349 },
-      { label: '4 mg', detail: 'daily', price: 349 },
-      { label: '9 mg', detail: 'daily', price: 349 },
-    ],
-    unit: '30 tablets per month',
-    bullets: ['FDA-approved for type 2 diabetes', 'Once-daily semaglutide tablet from Novo Nordisk', 'Prescribed for weight management only when a provider decides it is clinically appropriate', 'No refrigeration'],
-    inBox: ['Manufacturer-sealed 30-tablet bottle', 'Medication guide', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free shipping, unmarked box'],
-    howTo: [['Wake up', 'One tablet with a small sip of water, before anything else.'], ['Wait 30 minutes', 'No food, drinks or other medication for half an hour.'], ['Carry on', 'Same time every morning.']],
-    goodFit: ['You have type 2 diabetes and want a daily semaglutide pill', 'Your provider recommends Ozempic® specifically'],
-    otherForm: ['You do not have type 2 diabetes (the Wegovy® pill is the weight-management product)'],
-    faq: [
-      ['Is Ozempic® approved for weight loss?', 'No. Ozempic® is FDA-approved for type 2 diabetes. A licensed provider may prescribe it for weight management only where clinically appropriate.'],
-      ['Wegovy® pill or Ozempic® pill?', 'Same molecule. Wegovy® is the weight-management product with higher dose options; Ozempic® is the diabetes product. Your provider decides which fits your history.'],
-    ],
-  },
   // ------------------------------------------------------------------ VIALS
   {
     sku: 'glpusa-semaglutide-tablets', brand: 'GLPUSA', name: 'Compounded Semaglutide Tablets', maker: 'glpusa', compound: 'semaglutide', form: 'tablet', compounded: true,
@@ -120,7 +54,7 @@ const PRODUCTS = [
     inBox: ['28 rapid-dissolve tablets, pharmacy-labeled', 'Printed dosing card', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free shipping, unmarked box'],
     howTo: [['Place', 'One tablet under the tongue, once a day, at the same time each day.'], ['Let it dissolve', 'Do not chew or swallow it whole. Hold it until it has dissolved.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
     goodFit: ['You would rather not inject anything', 'You want the lowest monthly price for a daily tablet', 'You travel and do not want a cooler'],
-    otherForm: ['You want the FDA-approved brand product (the Wegovy® pill)', 'You would rather dose once a week (the vial)'],
+    otherForm: ['You would rather dose once a week (the vial)', 'You want the most predictable absorption (the vial)'],
     faq: [
       ['Is this the Wegovy® pill?', 'No. It is semaglutide compounded by a licensed US pharmacy into a rapid-dissolve tablet with 10 mg of pyridoxine (vitamin B6). It is not FDA-approved and is not Wegovy®.'],
       ['Why is pyridoxine in it?', 'Vitamin B6 is commonly paired with GLP-1s in compounded tablets to help with nausea. Your provider can discuss whether it is right for you.'],
@@ -145,7 +79,7 @@ const PRODUCTS = [
     inBox: ['28 rapid-dissolve tablets, pharmacy-labeled', 'Printed dosing card', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free shipping, unmarked box'],
     howTo: [['Place', 'One tablet under the tongue, once a day, at the same time each day.'], ['Let it dissolve', 'Do not chew or swallow it whole. Hold it until it has dissolved.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
     goodFit: ['You want tirzepatide without the weekly injection', 'You have plateaued on semaglutide', 'You travel and do not want a cooler'],
-    otherForm: ['You want an FDA-approved brand pill (Foundayo™)', 'You would rather dose once a week (the vial)'],
+    otherForm: ['You would rather dose once a week (the vial)', 'You want the most predictable absorption (the vial)'],
     faq: [
       ['Is this Zepbound® or Mounjaro®?', 'No. It is tirzepatide compounded by a licensed US pharmacy into a rapid-dissolve tablet. It is not FDA-approved and is not Zepbound® or Mounjaro®, which are weekly injections.'],
       ['Is a daily tablet as effective as the weekly injection?', 'There are no head-to-head trials of compounded tirzepatide tablets. Your provider will set the dose and check your progress; if the tablet is not working for you, you can switch to the vial at any refill.'],
@@ -168,9 +102,9 @@ const PRODUCTS = [
     inBox: ['Multi-dose vial, pharmacy-labeled', 'Insulin syringes and alcohol swabs', 'Sharps pouch', 'Printed dosing card and injection guide', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free cold-packed shipping'],
     howTo: [['Draw up', 'Wipe the stopper, draw your prescribed units into the insulin syringe. The dosing card shows the exact line.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in. Press the plunger slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Syringe into the sharps pouch. Same day next week.']],
     goodFit: ['You want the lowest monthly price', 'A weekly task suits you better than a daily rule', 'You are fine handling a small syringe'],
-    otherForm: ['You want the FDA-approved brand product (the Wegovy® pill)', 'You never want a needle (the pills)'],
+    otherForm: ['You never want a needle (the tablets)', 'You travel and do not want a cooler'],
     faq: [
-      ['Is this the same as Wegovy®?', 'Same active molecule, different product. It is compounded by a licensed US pharmacy, not made by Novo Nordisk, and compounded medications are not FDA-approved. That is why it costs what it does. The Wegovy® pen and pill are the FDA-approved products.'],
+      ['Is this the same as Wegovy®?', 'Same active molecule, different product. It is compounded by a licensed US pharmacy, not made by Novo Nordisk, and compounded medications are not FDA-approved. That is why it costs what it does. Wegovy® is the FDA-approved brand product; we do not sell it.'],
       ['I have never injected anything. Is that a problem?', 'Most people are fine after the first one. The needle is the thin insulin type, the kit has a printed guide, and your care team walks you through it over message.'],
       ['Does it need to stay cold?', 'Yes. It ships cold-packed; keep it in the fridge.'],
     ],
@@ -192,7 +126,7 @@ const PRODUCTS = [
     inBox: ['Multi-dose vial, pharmacy-labeled', 'Insulin syringes and alcohol swabs', 'Sharps pouch', 'Printed dosing card and injection guide', 'Provider review and prescription', 'Unlimited messaging with your care team', 'Free cold-packed shipping'],
     howTo: [['Draw up', 'Wipe the stopper, draw your prescribed units into the insulin syringe. The dosing card shows the exact line.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in. Press the plunger slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Syringe into the sharps pouch. Same day next week.']],
     goodFit: ['You want tirzepatide at the lowest monthly price', 'A weekly task suits you', 'You are fine handling a small syringe'],
-    otherForm: ['You want tirzepatide without the needle (the tablets)', 'You never want a needle (the pills)'],
+    otherForm: ['You never want a needle (the tablets)', 'You travel and do not want a cooler'],
     faq: [
       ['Is this the same as Zepbound®?', 'Same active molecule, different product. It is compounded by a licensed US pharmacy, not made by Eli Lilly, and compounded medications are not FDA-approved.'],
       ['How many doses are in a vial?', 'Each shipment covers four weekly doses at your prescribed strength.'],
@@ -205,14 +139,13 @@ const FAQ = [
   { cat: 'Prescriptions', q: 'Do I need a prescription?', a: 'Yes. Every product on GLPUSA is prescription-only. After you complete the intake, a licensed provider in your state reviews it within 24 hours and either writes the prescription or tells you why it is not right for you. You are not charged unless you are approved.' },
   { cat: 'Prescriptions', q: 'Do I ever talk to a real person?', a: 'Yes. The review is done by a licensed provider, and you can message your care team any time. Replies typically come the same business day.' },
   { cat: 'Prescriptions', q: 'Is there a consultation or membership fee?', a: 'No consultation fee and no membership. The price next to each product is the price. The review is asynchronous: the provider reads your intake and messages you if they have questions.' },
-  { cat: 'Products', q: 'Are these the real brand-name medications?', a: 'The Wegovy® pill, the Ozempic® pill and Foundayo™ are manufacturer-sealed products from Novo Nordisk and Eli Lilly, dispensed by licensed US pharmacies on your prescription. The GLPUSA-branded semaglutide and tirzepatide tablets and vials are compounded by licensed US pharmacies: same active molecules at a lower price, but compounded medications are not FDA-approved and are not the brand products. Every product page says which it is.' },
-  { cat: 'Products', q: 'What is the difference between the pill and the vial?', a: 'Same molecules, different delivery. Pills are daily and need no needle or fridge: the Wegovy® and Ozempic® pills and Foundayo™ are the FDA-approved brands, the GLPUSA tablets are compounded. Vials are weekly with a thin insulin syringe you draw up yourself; the GLPUSA vials are compounded and are the lowest-cost way to take either molecule.' },
-  { cat: 'Products', q: 'Semaglutide, tirzepatide or orforglipron?', a: 'Semaglutide (Wegovy®, Ozempic®) is the original weekly GLP-1. Tirzepatide (Zepbound®, Mounjaro®) acts on two receptors and produced more weight loss on average in head-to-head trials. Orforglipron (Foundayo™) is a small-molecule GLP-1 pill with no food or water rules. Your provider recommends one based on your history, and you can switch later.' },
-  { cat: 'Products', q: 'Why is the Ozempic® pill listed if it is a diabetes drug?', a: 'It is FDA-approved for type 2 diabetes. Some patients and insurance plans need it specifically. A licensed provider may prescribe it for weight management only where clinically appropriate; most people without diabetes are prescribed the Wegovy® pill, Foundayo™ or a compounded option instead.' },
+  { cat: 'Products', q: 'Are these brand-name medications?', a: 'No. GLPUSA sells compounded semaglutide and tirzepatide, prepared by licensed US pharmacies on your provider\'s prescription: the same active molecules as Wegovy®, Ozempic®, Zepbound® and Mounjaro®, at a lower price. Compounded medications are not FDA-approved and are not the brand products. Every product page says so.' },
+  { cat: 'Products', q: 'What is the difference between the pill and the vial?', a: 'Same molecules, different delivery. The tablets dissolve under the tongue once a day and need no needle or fridge. The vials are a weekly injection with a thin insulin syringe you draw up yourself, and are the lowest-cost way to take either molecule. Both are compounded by a licensed US pharmacy.' },
+  { cat: 'Products', q: 'Semaglutide or tirzepatide?', a: 'Semaglutide (the molecule in Wegovy® and Ozempic®) is the original GLP-1. Tirzepatide (the molecule in Zepbound® and Mounjaro®) acts on two receptors and produced more weight loss on average in head-to-head trials. Your provider recommends one based on your history, and you can switch later.' },
   { cat: 'Products', q: 'What strength will I start on?', a: 'Almost everyone starts at the lowest strength and moves up roughly every four weeks only if side effects are manageable. You can note a preference in the configurator, but your provider sets the starting strength and the pace.' },
   { cat: 'Products', q: 'Can I switch products, say from the vial to the tablets?', a: 'Yes, at any refill. Tell your care team or change it in your account; your provider updates the prescription and the price changes to the new product.' },
-  { cat: 'Pricing', q: 'How much does it cost, really?', a: 'The price on the page is the price for that strength, per month. It includes the provider review, dose changes, messaging, supplies and shipping. There is no consultation fee and no membership. Prices track the manufacturers’ cash-pay programs and change when they do.' },
-  { cat: 'Pricing', q: 'Why does the price go up with the dose?', a: 'The manufacturers price higher strengths higher. We show every strength’s price in the configurator before you start, and your provider tells you when a step-up is coming.' },
+  { cat: 'Pricing', q: 'How much does it cost, really?', a: 'The price on the page is the price for that strength, per month. It includes the provider review, dose changes, messaging, supplies and shipping. There is no consultation fee and no membership. Prices are set per strength and change only with notice by email.' },
+  { cat: 'Pricing', q: 'Why does the price go up with the dose?', a: 'Higher strengths use more medication, so the pharmacy prices them higher. We show every strength’s price in the configurator before you start, and your provider tells you when a step-up is coming.' },
   { cat: 'Pricing', q: 'Do you take insurance?', a: 'Not yet. GLPUSA is cash-pay, which keeps the price on the page the price you pay. Plans are FSA and HSA eligible, and we can send your prescription to a pharmacy of your choice if you would rather use insurance.' },
   { cat: 'Pricing', q: 'Are there hidden fees?', a: 'No. Shipping, provider review, dose changes and follow-up messaging are included in the monthly price.' },
   { cat: 'Shipping', q: 'How is it shipped?', a: 'Free, in a plain unmarked box, typically 3–5 business days after approval. Vials ship cold-packed in an insulated mailer; refrigerate on arrival. Tablets ship at room temperature.' },
@@ -222,12 +155,12 @@ const FAQ = [
   { cat: 'Account', q: 'Can I cancel or pause?', a: 'Yes, from your account, any time before your next fulfillment date. You keep what has already shipped for that cycle. Medication cannot be returned once shipped, but if a provider does not approve you, you are never charged.' },
 ];
 
-const COMPLIANCE = 'GLPUSA arranges prescriptions from licensed US providers and dispensing of medications by licensed US pharmacies. Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae are FDA-approved, manufacturer-sealed products. GLPUSA-branded semaglutide and tirzepatide vials are compounded medications prepared by licensed US pharmacies on the order of a licensed provider for an individual patient; compounded medications are not FDA-approved and have not been evaluated by the FDA for safety, effectiveness or quality, and they are not Wegovy\u00ae, Ozempic\u00ae, Zepbound\u00ae or Mounjaro\u00ae. A prescription is required and is issued only when a licensed provider determines treatment is appropriate. Wegovy®, Ozempic®, FlexTouch® and NovoCare® are registered trademarks of Novo Nordisk A/S. Zepbound®, Mounjaro® and KwikPen® are registered trademarks, and Foundayo™ is a trademark, of Eli Lilly and Company. GLPUSA is not affiliated with or endorsed by Novo Nordisk or Eli Lilly. Ozempic® and Mounjaro® are FDA-approved for type 2 diabetes and are prescribed for weight management only where a licensed provider determines it is clinically appropriate. Prices reflect manufacturer cash-pay programs and may change. Individual results vary. This site is not medical advice.';
+const COMPLIANCE = 'GLPUSA arranges prescriptions from licensed US providers and dispensing of medications by licensed US pharmacies. GLPUSA semaglutide and tirzepatide tablets and vials are compounded medications prepared by licensed US pharmacies on the order of a licensed provider for an individual patient; compounded medications are not FDA-approved and have not been evaluated by the FDA for safety, effectiveness or quality, and they are not Wegovy®, Ozempic®, Zepbound® or Mounjaro®. A prescription is required and is issued only when a licensed provider determines treatment is appropriate. Wegovy® and Ozempic® are registered trademarks of Novo Nordisk A/S. Zepbound® and Mounjaro® are registered trademarks of Eli Lilly and Company; the names appear on this site only to identify the active molecules. GLPUSA is not affiliated with or endorsed by Novo Nordisk or Eli Lilly. Prices may change. Individual results vary. This site is not medical advice.';
 
 const INTAKE_NOTE = 'Completing this intake does not guarantee a prescription. A licensed provider determines whether treatment is appropriate for you. Your information is protected under our Privacy Policy and Consumer Health Data notice.';
 
 const SAFETY = {
-  warning: 'Semaglutide and tirzepatide caused thyroid C-cell tumors in rodent studies. It is not known whether they cause thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in people. Do not use if you or a family member has had MTC or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Always read the manufacturer’s Medication Guide that ships with your order.',
+  warning: 'Semaglutide and tirzepatide caused thyroid C-cell tumors in rodent studies. It is not known whether they cause thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in people. Do not use if you or a family member has had MTC or Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Always read the pharmacy label and the dosing card that ship with your order.',
   doNotUse: [
     'Personal or family history of medullary thyroid carcinoma or MEN 2',
     'History of pancreatitis',
@@ -261,7 +194,7 @@ const SITE = {
   name: 'GLPUSA',
   domain: 'glpusa.com',
   url: 'https://glpusa.com',
-  tagline: 'Wegovy®, Foundayo™ and more. Pill or vial.',
+  tagline: 'Compounded semaglutide and tirzepatide. Tablet or vial.',
   email: 'care@glpusa.com',
   phone: '(555) 555-0100',
   hours: 'Mon–Fri, 9am–6pm ET',

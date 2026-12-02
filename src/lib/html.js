@@ -133,7 +133,7 @@ function steps() {
     ['Answer the intake', 'Sixty seconds on where you live, your numbers and your history. No appointment.', '60 sec'],
     ['A licensed provider reviews it', 'A provider licensed in your state reads your intake and messages you if they have questions.', 'Within 24 hours'],
     ['Approved? Then you are charged', 'Not before. If treatment is not right for you, you pay nothing.', 'No charge until approved'],
-    ['It ships free', 'Manufacturer-sealed, from a licensed US pharmacy, in a plain box. Vials cold-packed.', '3–5 business days'],
+    ['It ships free', 'Prepared by a licensed US pharmacy, in a plain box. Vials cold-packed.', '3–5 business days'],
     ['Adjust as you go', 'Dose changes, product switches and messaging are included. Pause or cancel from your account.', 'Included'],
   ];
   return `<div class="steps" data-stepper><div class="steps__line"><i></i></div>${S.map(
@@ -149,7 +149,7 @@ function compareTable({ highlight = '', full = false } = {}) {
     row('Routine', (f) => D.FORMS[f].routine),
     row('Needle', (f) => D.FORMS[f].needle),
     row('Storage', (f) => D.FORMS[f].storage),
-    row('Absorption', (f) => (f === 'tablet' ? 'Less predictable; the Wegovy\u00ae pill has timing rules, Foundayo\u2122 does not' : 'Predictable, weekly')),
+    row('Absorption', (f) => (f === 'tablet' ? 'Less predictable than an injection; dissolves under the tongue' : 'Predictable, weekly')),
     row('Travel', (f) => (f === 'tablet' ? 'Easiest. No cooler.' : f === 'vial' ? 'Cooler bag and syringes' : 'Cooler bag; many pens tolerate days at room temperature')),
     row('Supplies', (f) => (f === 'tablet' ? 'None' : f === 'vial' ? 'Syringes, swabs, sharps pouch (included)' : 'Pen needles where needed, swabs (included)')),
     row('From', (f) => `<span class="num">${money(D.fromPrice(D.byForm(f)))}/mo</span>`, 'price'),
@@ -187,7 +187,7 @@ function priceStrip({ summary = false } = {}) {
 
 function trustStrip() {
   const T = [
-    [I.shield, 'Brand or compounded, clearly labeled', 'Wegovy\u00ae, Zepbound\u00ae, Foundayo\u2122, Ozempic\u00ae and Mounjaro\u00ae exactly as Novo Nordisk and Lilly make them, plus GLPUSA compounded vials that say so on every page.'],
+    [I.shield, 'Compounded, and labeled as such', 'Compounded semaglutide and tirzepatide, prepared by licensed US pharmacies on your prescription, labeled as compounded on every page.'],
     [I.stethoscope, 'Licensed US providers', 'Every intake is reviewed by a provider licensed in your state. Asynchronous, within 24 hours.'],
     [I.flask, 'Licensed US pharmacies', 'Dispensed by licensed, accredited US pharmacies. Cold chain tracked to your door.'],
     [I.pause, 'Pause or cancel any time', 'From your account, before the next fulfillment date. You keep what already shipped.'],
@@ -210,7 +210,7 @@ function quiz({ compact = false } = {}) {
     ['How do you feel about a small weekly injection?', [['fine', 'Fine', 'A thin needle, once a week'], ['rather-not', 'I would rather not', 'I would avoid it if I can'], ['no', 'Absolutely not', 'No needles']]],
     ['Which routine would you actually keep?', [['daily', 'A daily pill', 'One tablet a day'], ['weekly', 'A weekly task', 'Same day each week, then forget it']]],
     ['What matters more?', [['price', 'The lowest price', 'I do not mind a little setup'], ['ease', 'The easiest routine', 'I will pay a bit more for it']]],
-    ['Which molecule are you leaning toward?', [['semaglutide', 'Semaglutide (Wegovy\u00ae)', 'The original GLP-1, lower starting price'], ['tirzepatide', 'Tirzepatide (Zepbound\u00ae)', 'Dual-action; more weight loss on average in trials'], ['unsure', 'Let my provider decide', 'Recommended']]],
+    ['Which molecule are you leaning toward?', [['semaglutide', 'Semaglutide', 'The original GLP-1, lower starting price'], ['tirzepatide', 'Tirzepatide', 'Dual-action; more weight loss on average in trials'], ['unsure', 'Let my provider decide', 'Recommended']]],
   ];
   return `<div class="quiz" data-quiz>
   <div class="quiz__prog">${Q.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('')}</div>
@@ -262,7 +262,7 @@ function footer() {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div><a class="logo" href="/">glpusa</a><p class="tagline">FDA-approved GLP-1s from Novo Nordisk and Lilly. Pill or vial. Prescribed by licensed US providers, dispensed by licensed US pharmacies.</p></div>
+      <div><a class="logo" href="/">glpusa</a><p class="tagline">Compounded semaglutide and tirzepatide. Tablet or vial. Prescribed by licensed US providers, prepared by licensed US pharmacies.</p></div>
       <div><h4>Products</h4><ul>${D.PRODUCTS.map((p) => `<li><a href="/products/${p.sku}">${p.name}</a></li>`).join('')}</ul></div>
       <div><h4>Learn</h4><ul><li><a href="/how-it-works">How it works</a></li><li><a href="/compare">Compare</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/safety">Safety information</a></li><li><a href="/faq">FAQ</a></li><li><a href="/find-my-form">Find my form</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/account">Account</a></li></ul></div>

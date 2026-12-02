@@ -4,18 +4,18 @@ const { I, money } = H;
 
 const COPY = {
   tablet: {
-    h1: 'The daily pill. <span class="accent">No needle, no fridge.</span>',
-    lead: 'The Wegovy® pill (semaglutide), Foundayo™ (orforglipron) and the Ozempic® pill. One tablet a day, manufacturer-sealed, shipped at room temperature.',
-    honest: ['The Wegovy® pill must be taken on an empty stomach with a small sip of water, then nothing for 30 minutes. Foundayo™ has no food or water rules at all.', 'Oral GLP-1s absorb less predictably than injections, which is why the dosing is different. Taken correctly they work for many people.', 'The Ozempic® pill is the diabetes product; providers prescribe it for weight management only where clinically appropriate.'],
-    routine: [['Once a day', 'One tablet. Wegovy® pill: on waking, empty stomach. Foundayo™: any time.'], ['Same time daily', 'Pick a time you will keep.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
-    faqs: ['Are these the real brand-name medications?', 'What strength will I start on?', 'How is it shipped?'],
+    h1: 'The daily tablet. <span class="accent">No needle, no fridge.</span>',
+    lead: 'GLPUSA compounded semaglutide and tirzepatide as rapid-dissolve tablets. One tablet under the tongue a day, prepared by a licensed US pharmacy, shipped at room temperature.',
+    honest: ['GLPUSA tablets are compounded by a licensed US pharmacy: the same active molecules as the brand injections, in a daily tablet, not FDA-approved. Every product page says so.', 'Oral GLP-1s absorb less predictably than injections. Your provider sets the dose and checks your progress, and you can switch to the vial at any refill.', 'The semaglutide tablets include 10 mg of pyridoxine (vitamin B6), commonly paired with GLP-1s to help with nausea.'],
+    routine: [['Once a day', 'One tablet under the tongue, same time each day.'], ['Let it dissolve', 'Do not chew or swallow it whole. Hold it until it has dissolved.'], ['Step up on schedule', 'Your provider raises the dose roughly every four weeks if side effects are manageable.']],
+    faqs: ['Are these brand-name medications?', 'What strength will I start on?', 'How is it shipped?'],
   },
   vial: {
     h1: 'The weekly vial. <span class="accent">Compounded in the USA.</span>',
     lead: 'GLPUSA compounded semaglutide and tirzepatide vials, at the lowest monthly price on the site. One 40-second injection a week with a thin insulin syringe. Syringes, swabs, a sharps pouch and a dosing card in every box.',
     honest: ['GLPUSA vials are compounded by a licensed US pharmacy: the same active molecules as the brand injections, at a lower price, not FDA-approved. Every product page says so.', 'Most first-timers are fine after the first injection. The needle is the thin insulin type and the card shows the exact line.', 'Vials ship cold-packed and live in the fridge.'],
     routine: [['Draw up', 'Wipe the stopper, draw the whole vial into the syringe.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in, press slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Same day next week.']],
-    faqs: ['Semaglutide, tirzepatide or orforglipron?', 'What are the side effects?', 'How is it shipped?'],
+    faqs: ['Semaglutide or tirzepatide?', 'What are the side effects?', 'How is it shipped?'],
   },
 };
 
@@ -82,7 +82,7 @@ module.exports = function category(formKey) {
 
   return H.layout({
     title: f.name,
-    description: `${f.name}: ${list.map((p) => p.name).join(', ')} from ${money(D.fromPrice(list))}/mo. ${f.tagline} FDA-approved, prescribed by licensed US providers, shipped free.`,
+    description: `${f.name}: ${list.map((p) => p.name).join(', ')} from ${money(D.fromPrice(list))}/mo. ${f.tagline} Compounded by licensed US pharmacies, prescribed by licensed US providers, shipped free.`,
     path: f.path,
     body,
   });

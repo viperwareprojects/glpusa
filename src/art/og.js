@@ -23,9 +23,9 @@ p{font-size:25px;line-height:1.35;color:#4f545c;margin:24px 0 0;max-width:470px}
 .chip.dark{background:#121417;color:#fff;box-shadow:none}
 .stage{position:absolute;left:570px;top:0;width:630px;height:630px}
 .stage img{position:absolute;filter:drop-shadow(0 34px 40px rgba(18,20,23,.2)) drop-shadow(0 6px 10px rgba(18,20,23,.06))}
-.bottle{width:400px;left:300px;top:40px;z-index:1}
+.bottle{width:380px;left:330px;top:20px;z-index:1}
 .vial{width:400px;left:10px;bottom:50px;z-index:2}
-.tab{width:230px;left:330px;bottom:30px;z-index:3}
+.tab{width:300px;left:300px;bottom:20px;z-index:3}
 </style></head><body>
 <div class="bg"></div>
 <div class="copy">
@@ -37,7 +37,7 @@ p{font-size:25px;line-height:1.35;color:#4f545c;margin:24px 0 0;max-width:470px}
 <div class="stage">
   <img class="bottle" src="${img('glpusa-semaglutide-tablets.webp')}">
   <img class="vial" src="${img('glpusa-semaglutide-vial.webp')}">
-  <img class="tab" src="${img('foundayo.webp')}">
+  <img class="tab" src="${img('glpusa-tirzepatide-tablets.webp')}">
 </div>
 </body></html>`;
 const icon = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;width:180px;height:180px;background:#112F5B;display:grid;place-items:center}svg{width:180px;height:180px}</style></head><body>${fs.readFileSync(path.join(STATIC, 'favicon.svg'), 'utf8')}</body></html>`;

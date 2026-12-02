@@ -220,11 +220,9 @@
       const [needle, routine, priority, molecule] = answers;
       const form = needle === 'fine' && routine === 'weekly' ? 'vial' : 'tablet';
       const mol = molecule === 'tirzepatide' ? 'tirzepatide' : 'semaglutide';
-      const sku = form === 'vial' ? 'glpusa-' + mol + '-vial' : mol === 'tirzepatide' ? 'glpusa-tirzepatide-tablets' : molecule === 'unsure' && priority === 'ease' ? 'foundayo' : priority === 'ease' ? 'wegovy-pill' : 'glpusa-semaglutide-tablets';
+      const sku = 'glpusa-' + mol + (form === 'vial' ? '-vial' : '-tablets');
       const p = CAT.products.find((x) => x.sku === sku);
       const why = {
-        'wegovy-pill': 'FDA-approved semaglutide as a daily pill: no needle, no fridge, the lowest starting price on the site. The tradeoff is a morning rule: empty stomach, small sip of water, wait 30 minutes.',
-        'foundayo': 'Lilly’s small-molecule GLP-1 pill with no food or water rules. The easiest daily routine on the site.',
         'glpusa-semaglutide-tablets': 'Compounded semaglutide in a daily rapid-dissolve tablet at our lowest tablet price. No needle, no fridge; not FDA-approved, and we say so on the page.',
         'glpusa-tirzepatide-tablets': 'Compounded tirzepatide in a daily rapid-dissolve tablet. No needle, no fridge; not FDA-approved, and we say so on the page.',
         'glpusa-semaglutide-vial': 'Compounded semaglutide at our lowest monthly price. A thin insulin needle once a week; not FDA-approved, and we say so on the page.',

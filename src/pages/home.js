@@ -7,7 +7,7 @@ module.exports = function home() {
   // Hero: two floating renders (vial, tablet) straight on the page — no cards, no borders.
   const trio = [
     ['vial', D.product('glpusa-semaglutide-vial'), -4],
-    ['tablet', D.product('foundayo'), -6],
+    ['tablet', D.product('glpusa-semaglutide-tablets'), -6],
   ];
   const body = `
 <section class="hero hero--float">
@@ -64,7 +64,7 @@ module.exports = function home() {
       </div>
     </div>
     ${H.compareTable({ highlight: 'vial' })}
-    <p class="tiny mt-16">Pills are the easiest routine; the Wegovy® pill has a morning rule, Foundayo™ does not. The compounded vials are the lowest-cost way to take either molecule. We say that out loud because you will find out anyway.</p>
+    <p class="tiny mt-16">Tablets are the easiest routine. Vials are the lowest-cost way to take either molecule. We say that out loud because you will find out anyway.</p>
   </div>
 </section>
 
@@ -99,7 +99,7 @@ module.exports = function home() {
 <section class="section section--alt">
   <div class="wrap wrap--narrow">
     <div class="mb-32 center"><p class="eyebrow">FAQ</p><h2 class="h2 mt-8">Questions, answered plainly.</h2></div>
-    ${H.accordion(D.FAQ.filter((f) => ['Do I need a prescription?', 'Are these the real brand-name medications?', 'What is the difference between the pill and the vial?', 'How much does it cost, really?', 'How is it shipped?', 'Can I cancel or pause?'].includes(f.q)), { id: 'faq' })}
+    ${H.accordion(D.FAQ.filter((f) => ['Do I need a prescription?', 'Are these brand-name medications?', 'What is the difference between the pill and the vial?', 'How much does it cost, really?', 'How is it shipped?', 'Can I cancel or pause?'].includes(f.q)), { id: 'faq' })}
     <p class="center mt-24"><a class="btn btn--secondary" href="/faq">All questions ${I.arrow}</a></p>
   </div>
 </section>
@@ -110,7 +110,7 @@ module.exports = function home() {
 
   return H.layout({
     title: 'Home',
-    description: `The Wegovy® pill, Foundayo™ and the Ozempic® pill, plus GLPUSA compounded semaglutide and tirzepatide as daily tablets or weekly vials. Prescribed by licensed US providers, from ${money(D.fromPrice(D.PRODUCTS))}/mo with provider review and shipping included.`,
+    description: `Compounded semaglutide and tirzepatide as a daily tablet or a weekly vial, prepared by licensed US pharmacies. Prescribed by licensed US providers, from ${money(D.fromPrice(D.PRODUCTS))}/mo with provider review and shipping included.`,
     path: '/',
     body,
     jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'GLPUSA', url: D.SITE.url, email: D.SITE.email },
