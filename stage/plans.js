@@ -17,6 +17,8 @@
   function base() { var r = strengthInput(); var p = +(r && r.dataset.price); if (!p) { var f = firstPriced(); p = +(f && f.dataset.price); } return p || 0; }
   function planId() { var r = box.querySelector('input[name=plan]:checked'); return hasPlans && r ? r.value : 'm1'; }
   function priceFor(b, id) { var pl = PLANS[id]; return pl.months === 1 ? b : near9(b * pl.mult); }
+  function totalFor(id, per) { var pl = PLANS[id]; return pl.months === 1 ? per : FIRST + (pl.months - 1) * per; }
+  function fmtMoney(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function setAll(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
   function withPlan(href, id) { try { var u = new URL(href, location.origin); if (hasPlans) u.searchParams.set('plan', id); return u.pathname + u.search; } catch (e) { return href; } }
   function render() {
@@ -28,18 +30,20 @@
       setAll('[data-plan-price="' + k + '"]', function (e) { e.textContent = money(pr); });
       setAll('[data-plan-was="' + k + '"]', function (e) { e.textContent = money(b); });
       setAll('[data-plan-save="' + k + '"]', function (e) { e.textContent = Math.round((1 - pr / b) * 100) + '%'; });
+      setAll('[data-plan-bill="' + k + '"]', function (e) { e.textContent = PLANS[k].months === 1 ? 'Billed monthly' : 'Billed ' + fmtMoney(totalFor(k, pr)) + ' upfront'; });
     });
     setAll('[data-out="price"]', function (e) { e.textContent = money(per); });
     setAll('[data-out="cadence"]', function (e) { e.textContent = 'per month at ' + sLabel + ', ' + (hasPlans ? pl.short : 'billed monthly'); });
     setAll('[data-out="cadence-short"]', function (e) { e.textContent = hasPlans ? pl.short : 'billed monthly'; });
     setAll('[data-out="cta"]', function (e) { e.textContent = 'Start intake, ' + money(per) + '/mo'; });
-    setAll('[data-out="promo"]', function (e) { if (hasPlans && pl.months > 1) { e.textContent = 'First month ' + money(FIRST) + ', then ' + money(per) + '/mo. Membership included.'; e.hidden = false; } else { e.hidden = true; } });
+    var total = totalFor(id, per);
+    setAll('[data-out="promo"]', function (e) { if (hasPlans && pl.months > 1) { e.textContent = pl.label + ': ' + fmtMoney(total) + ' billed upfront for ' + pl.months + ' months (first month ' + money(FIRST) + ', then ' + money(per) + '/mo). Membership included.'; e.hidden = false; } else { e.hidden = true; } });
     setAll('[data-out="offer-sub"]', function (e) { e.textContent = sLabel + ' · ' + (hasPlans ? pl.label : 'Billed monthly') + ' · ' + (box.dataset.ship || 'ships cold-packed'); });
-    setAll('[data-out="offer-note"]', function (e) { e.textContent = hasPlans && pl.months > 1 ? 'First month ' + money(FIRST) : 'Cancel any time'; });
+    setAll('[data-out="offer-note"]', function (e) { e.textContent = hasPlans && pl.months > 1 ? fmtMoney(total) + ' billed upfront' : 'Billed monthly · cancel any time'; });
     var dl = box.querySelector('[data-strength-detail]'); if (dl && hasPlans && r) dl.textContent = (r.dataset.detail || '').replace(/\s*·\s*\$\d+\/mo.*$/, '').replace(/\s*\(\$\d+\/mo\)/, '');
     box.querySelectorAll('[data-intake-link]').forEach(function (a) { a.setAttribute('href', withPlan(a.getAttribute('href'), id)); });
     var sl = document.querySelector('[data-sticky-link]'); if (sl) sl.setAttribute('href', withPlan(sl.getAttribute('href'), id));
-    try { if (hasPlans) sessionStorage.setItem('glpusa.plan', id + ':' + per); else sessionStorage.removeItem('glpusa.plan'); } catch (e) {}
+    try { if (hasPlans) sessionStorage.setItem('glpusa.plan', id + ':' + per + ':' + total); else sessionStorage.removeItem('glpusa.plan'); } catch (e) {}
   }
   var q = new URLSearchParams(location.search); var pq = q.get('plan');
   if (hasPlans && pq && box.querySelector('input[name=plan][value="' + pq + '"]')) box.querySelector('input[name=plan][value="' + pq + '"]').checked = true;

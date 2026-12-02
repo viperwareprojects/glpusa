@@ -1891,3 +1891,9 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .buybox__more .micro, .buybox__more .plans-note, .buybox__more .tiny { margin-top: 10px; }
 .buybox__more .buybox__note { margin-top: 12px; }
 .buybox__more .buybox__bullets { margin-top: 12px; }
+
+/* plan billing disclosure */
+.plan__bill { display: block; font-size: 11.5px; font-weight: 600; color: #5b5f66; margin-top: 3px; }
+.plan input:checked + label .plan__bill { color: rgba(255, 255, 255, 0.85); }
+.plan__bill--banner { margin-top: 4px; }
+.plan--best input:checked + label .plan__bill { color: rgba(255, 255, 255, 0.85); }

@@ -69,7 +69,7 @@
           <button class="remove" data-cart-remove>Remove</button></div>
       </div>
       <div class="cart-incl"><h4>Included</h4><ul>${p.inBox.map((t) => `<li>${ICON_CHECK}<span>${t}</span></li>`).join('')}</ul></div>`;
-      foot.innerHTML = `<div class="cart-total"><span><small>${c.plan && c.plan !== 'm1' ? 'First month $49 · ' + PLAN_LABEL[c.plan] : 'Billed monthly, cancel any time'}</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
+      foot.innerHTML = `<div class="cart-total"><span><small>${c.plan && c.plan !== 'm1' ? PLAN_LABEL[c.plan] + ' · ' + (c.planTotal ? '$' + String(c.planTotal).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' billed upfront' : 'billed upfront') : 'Billed monthly, cancel any time'}</small></span><span><b class="num">${money(per)}</b><small>/mo</small></span></div>
         <a class="btn btn--primary btn--block btn--lg" href="/intake?sku=${c.sku}&strength=${encodeURIComponent(c.strength)}${c.plan ? '&plan=' + c.plan : ''}">Review and continue</a>
         <p class="cart-note">Not charged until a licensed provider approves your prescription.</p>`;
       $('[data-cart-remove]', body).addEventListener('click', () => this.set(null));
@@ -191,7 +191,7 @@
     };
     $$('input', box).forEach((i) => i.addEventListener('change', update));
     $$('[data-add-cart]', box).forEach((b) =>
-      b.addEventListener('click', () => { let ps = {}; try { const v = sessionStorage.getItem('glpusa.plan'); if (v) ps = { plan: v.split(':')[0], planPrice: +v.split(':')[1] }; } catch (e) {} cart.set(Object.assign(state(), ps)); cart.open(); })
+      b.addEventListener('click', () => { let ps = {}; try { const v = sessionStorage.getItem('glpusa.plan'); if (v) ps = { plan: v.split(':')[0], planPrice: +v.split(':')[1], planTotal: +v.split(':')[2] || 0 }; } catch (e) {} cart.set(Object.assign(state(), ps)); cart.open(); })
     );
     const q = new URLSearchParams(location.search);
     if (q.get('strength') && $(`input[name=strength][value="${q.get('strength')}"]`, box)) $(`input[name=strength][value="${q.get('strength')}"]`, box).checked = true;
