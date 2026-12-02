@@ -194,6 +194,7 @@ const SITE = {
   name: 'GLPUSA',
   domain: 'glpusa.com',
   url: 'https://glpusa.com',
+  shareUrl: 'https://glpusa-trevor-8572.vercel.app', // serves the share image until glpusa.com's DNS points at Vercel; drop it then
   tagline: 'Compounded semaglutide and tirzepatide. Tablet or vial.',
   email: 'care@glpusa.com',
   phone: '(555) 555-0100',

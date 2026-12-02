@@ -315,7 +315,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${D.SITE.url}${path === '/' ? '' : path}">
-<meta property="og:image" content="${D.SITE.url}/og.jpg">
+<meta property="og:image" content="${D.SITE.shareUrl || D.SITE.url}/og.jpg?v=8">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GLPUSA compounded semaglutide and tirzepatide: a daily tablet or a weekly vial">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
