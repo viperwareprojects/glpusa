@@ -39,14 +39,14 @@ The two compounded vials on `stage/` carry plan tiers on top of the per-strength
 
 | Compounded vial, per month | Month-to-month | 3-month | 6-month | 12-month |
 | --- | --- | --- | --- | --- |
-| Semaglutide 0.25 / 0.5 / 1 mg | $75 | $69 | $65 | $59 |
-| Semaglutide 1.7 mg | $85 | $79 | $75 | $69 |
-| Semaglutide 2.4 mg | $109 | $99 | $95 | $89 |
-| Tirzepatide 2.5 / 5 mg | $85 | $85 | $84 | $83 |
-| Tirzepatide 7.5 / 10 mg | $119 | $115 | $109 | $105 |
-| Tirzepatide 12.5 / 15 mg | $149 | $145 | $139 | $135 |
+| Semaglutide 0.25 / 0.5 / 1 mg | $129 | $93 | $89 | $85 |
+| Semaglutide 1.7 mg | $139 | $103 | $99 | $95 |
+| Semaglutide 2.4 mg | $159 | $123 | $119 | $115 |
+| Tirzepatide 2.5 / 5 mg | $219 | $149 | $137 | $129 |
+| Tirzepatide 7.5 / 10 mg | $249 | $179 | $167 | $159 |
+| Tirzepatide 12.5 / 15 mg | $279 | $209 | $197 | $189 |
 
-First month $37 (semaglutide) / $55 (tirzepatide) on any plan. Every cell clears a 30% margin on supplier vial cost at the most expensive strength in its tier (22% or better after the 10% upfront discount), and the first-month prices sit just above cost, so no offer goes negative. Provider, supplies and shipping are not in that check. Set against a 23-provider price survey (2 Dec 2026): lowest published price in every compounded column except tirzepatide first month. The intake receives `plan` alongside `sku` and `strength`. These tiers are not yet in `src/data/catalog.js` / `node src/build.js`.
+First month $74 (semaglutide) / $99 (tirzepatide) on any plan. Starter-tier prices sit about 25% below the median published price of a 22-provider survey (2 Dec 2026) in each column; the margin on supplier vial cost is 55% to 76% at list. Provider, supplies and shipping are not in that check. The intake receives `plan` alongside `sku` and `strength`. These tiers are not yet in `src/data/catalog.js` / `node src/build.js`. The generator that produces `stage/` from the mirror lives outside the repo; rebuild by re-mirroring and re-applying.
 
 ## Editing
 
