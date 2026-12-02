@@ -6,7 +6,7 @@ const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding-to
 
 function compare() {
   const body = `
-${pageHead('Compare', 'Tablet or vial. <span class="accent">All of it, side by side.</span>', `${D.PRODUCTS.length} products in two forms, brand and compounded. The table says what each one asks of you and what it costs. Your provider sets the dose either way.`)}
+${pageHead('Compare', 'Tablet or vial. <span class="accent">All of it, side by side.</span>', `${D.PRODUCTS.length} products in two forms, all compounded. The table says what each one asks of you and what it costs. Your provider sets the dose either way.`)}
 <section class="section section--tight" data-form-switch="vial">
   <div class="wrap">
     <div class="row mb-24"><span class="muted small">Highlight:</span><div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form"><button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button><button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button></div></div>

@@ -35,10 +35,7 @@ module.exports = function home() {
 
 <section class="section section--alt" id="lineup">
   <div class="wrap">
-    <div class="between mb-24">
-      <div><p class="eyebrow">The full lineup</p><h2 class="h2 mt-8">Ten products, <span class="accent">three categories.</span></h2></div>
-      <p class="lead" style="max-width:40ch">Open a category to see what is in it. Prices are per month at the starting strength.</p>
-    </div>
+    <h2 class="sr-only">The full lineup</h2>
     ${H.categoryAccordion()}
     <p class="tiny mt-24">Every price includes the provider review, dose changes, supplies, messaging and shipping. You are not charged until a licensed provider approves your prescription.</p>
   </div>
@@ -79,15 +76,8 @@ module.exports = function home() {
   </div>
 </section>
 
-<section class="section section--alt">
-  <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">Safety and standards</p><h2 class="h2 mt-8">Licensed US pharmacies, brand or compounded. <span class="accent">Prescribed only when it's right for you.</span></h2></div>
-    ${H.trustStrip()}
-    <p class="compliance mt-24">${D.COMPLIANCE}</p>
-  </div>
-</section>
 
-<section class="section">
+<section class="section section--alt">
   <div class="wrap">
     <div class="two">
       <div><p class="eyebrow">Not sure which one?</p><h2 class="h2 mt-8">Four questions. <span class="accent">Sixty seconds.</span> One recommendation.</h2><p class="lead mt-16">No email, no account. The answer deep-links to a product with the plan preselected, and your provider still sets the dose.</p><a class="link mt-24" style="display:inline-block" href="/find-my-form">Open the full quiz ${I.arrow}</a></div>
@@ -96,7 +86,7 @@ module.exports = function home() {
   </div>
 </section>
 
-<section class="section section--alt">
+<section class="section">
   <div class="wrap wrap--narrow">
     <div class="mb-32 center"><p class="eyebrow">FAQ</p><h2 class="h2 mt-8">Questions, answered plainly.</h2></div>
     ${H.accordion(D.FAQ.filter((f) => ['Do I need a prescription?', 'Are these brand-name medications?', 'What is the difference between the pill and the vial?', 'How much does it cost, really?', 'How is it shipped?', 'Can I cancel or pause?'].includes(f.q)), { id: 'faq' })}

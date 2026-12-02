@@ -10,6 +10,8 @@ const money = (n) => `$${Number(n).toLocaleString('en-US')}`;
 
 /* ---------- icons (1.5px line, currentColor) ---------- */
 const I = {
+  pill: '<svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M160,160l-50.75,50.75a45.26,45.26,0,0,1-64,0h0a45.26,45.26,0,0,1,0-64L96,96Z" opacity="0.2"/><path d="M216.43,39.6a53.27,53.27,0,0,0-75.33,0L39.6,141.09a53.26,53.26,0,0,0,75.32,75.31L216.43,114.91A53.32,53.32,0,0,0,216.43,39.6ZM103.61,205.09h0a37.26,37.26,0,0,1-52.7-52.69L96,107.31,148.7,160ZM205.11,103.6,160,148.69,107.32,96l45.1-45.09a37.26,37.26,0,0,1,52.69,52.69ZM189.68,82.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,1,1-11.31-11.32l24-24A8,8,0,0,1,189.68,82.34Z"/></svg>',
+  drop: '<svg class="ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,144a80,80,0,0,1-160,0c0-72,80-128,80-128S208,72,208,144Z" opacity="0.2"/><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
   checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
   arrow: '<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -142,25 +144,30 @@ function steps() {
 }
 
 function compareTable({ highlight = '', full = false } = {}) {
+  // Aligned column cards: a label column plus one card per form. Rows are display:contents so every row lines up across the cards.
   const forms = Object.keys(D.FORMS);
-  const row = (label, fn, cls = '') => `<tr><th scope="row">${label}</th>${forms.map((f) => `<td class="${highlight === f ? 'is-hi' : ''} ${cls}" data-col="${f}">${fn(f)}</td>`).join('')}</tr>`;
+  const hi = (f) => (highlight === f ? ' is-hi' : '');
+  const ROW_ICON = { Products: I.box, Routine: I.calendar, Needle: I.needle, Storage: I.snow, Absorption: I.flask, Travel: I.truck, Supplies: I.bag, 'Best if…': I.checkCircle, 'Consider another form if…': I.info };
+  const HEAD_ICON = { tablet: I.pill, vial: I.drop };
+  const row = (label, fn, kind = 'plain') => `<div class="cmp__row cmp__row--${kind}" role="row"><div class="cmp__lab" role="rowheader">${ROW_ICON[label] || ''}<span>${label}</span></div>${forms.map((f) => `<div class="cmp__cell cmp__cell--${kind}${hi(f)}" data-col="${f}" role="cell"><span class="cmp__mlab" aria-hidden="true">${label}</span>${fn(f)}</div>`).join('')}</div>`;
   const rows = [
-    row('Products', (f) => D.byForm(f).map((p) => `<a class="link" href="/products/${p.sku}">${p.name}</a>`).join('<br>')),
+    row('Products', (f) => `<div class="cmp-prods">${D.byForm(f).map((p) => `<a class="cmp-prod" href="/products/${p.sku}"><span class="cmp-prod__img"><img src="${p.image.src}" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="cmp-prod__name">${p.name}</span></a>`).join('')}</div>`, 'prod'),
     row('Routine', (f) => D.FORMS[f].routine),
     row('Needle', (f) => D.FORMS[f].needle),
     row('Storage', (f) => D.FORMS[f].storage),
     row('Absorption', (f) => (f === 'tablet' ? 'Less predictable than an injection; dissolves under the tongue' : 'Predictable, weekly')),
-    row('Travel', (f) => (f === 'tablet' ? 'Easiest. No cooler.' : f === 'vial' ? 'Cooler bag and syringes' : 'Cooler bag; many pens tolerate days at room temperature')),
-    row('Supplies', (f) => (f === 'tablet' ? 'None' : f === 'vial' ? 'Syringes, swabs, sharps pouch (included)' : 'Pen needles where needed, swabs (included)')),
-    row('From', (f) => `<span class="num">${money(D.fromPrice(D.byForm(f)))}/mo</span>`, 'price'),
-    row('Best if\u2026', (f) => `<span class="best">${D.FORMS[f].bestIf}</span>`),
+    row('Travel', (f) => (f === 'tablet' ? 'Easiest. No cooler.' : 'Cooler bag and syringes')),
+    row('Supplies', (f) => (f === 'tablet' ? 'None' : 'Syringes, swabs, sharps pouch (included)')),
+    row('Best if…', (f) => `<p class="cmp-note cmp-note--best"><b>Best if</b> ${D.FORMS[f].bestIf}</p>`, 'best'),
   ];
-  if (full) rows.push(row('Consider another form if\u2026', (f) => D.FORMS[f].considerIf));
-  return `<div class="tablewrap"><table class="compare" data-compare>
-<thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${forms.map((f) => `<th scope="col" class="${highlight === f ? 'is-hi' : ''}" data-col="${f}">${D.FORMS[f].singular}<span class="sub">${D.FORMS[f].tagline}</span></th>`).join('')}</tr></thead>
-<tbody>${rows.join('')}</tbody>
-<tfoot><tr><th scope="row"></th>${forms.map((f) => `<td class="${highlight === f ? 'is-hi' : ''}" data-col="${f}"><a class="btn btn--secondary btn--sm" href="${D.FORMS[f].path}">See ${D.FORMS[f].name.toLowerCase()}</a></td>`).join('')}</tr></tfoot>
-</table></div>`;
+  if (full) rows.push(row('Consider another form if…', (f) => `<p class="cmp-note cmp-note--alt"><b>Consider another form if</b> ${D.FORMS[f].considerIf}</p>`, 'alt'));
+  const head = `<div class="cmp__row cmp__row--head" role="row"><div class="cmp__lab cmp__corner" role="columnheader"><span class="sr-only">Feature</span></div>${forms.map((f) => `<div class="cmp__cell cmp__head cmp__head--${f}${hi(f)}" data-col="${f}" role="columnheader"><span class="cmp__ico">${HEAD_ICON[f] || ''}</span><span class="cmp__name">${D.FORMS[f].singular}</span><span class="cmp__sub">${D.FORMS[f].tagline}</span><span class="cmp__price"><small>From</small> ${money(D.fromPrice(D.byForm(f)))}<small>/mo</small></span></div>`).join('')}</div>`;
+  const cta = `<div class="cmp__row cmp__row--cta" role="row"><div class="cmp__lab" role="rowheader"><span class="sr-only">Browse</span></div>${forms.map((f) => `<div class="cmp__cell cmp__cta${hi(f)}" data-col="${f}" role="cell"><a class="btn btn--block cmp__btn cmp__btn--${f}" href="${D.FORMS[f].path}">See ${D.FORMS[f].name.toLowerCase()} ${I.arrow}</a></div>`).join('')}</div>`;
+  return `<div class="cmp" data-compare role="table" aria-label="${forms.map((f) => D.FORMS[f].singular).join(' and ')} compared">
+${head}
+${rows.join('\n')}
+${cta}
+</div>`;
 }
 
 function priceStrip({ summary = false } = {}) {
