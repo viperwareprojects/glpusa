@@ -1680,3 +1680,114 @@ a.link svg { flex: none; }
   .priceline .per { flex: 1 1 100%; margin: 0; }
   .buybox .chip { font-size: 12.5px; }
 }
+
+/* ========================================================================
+   Neutral palette: one white system everywhere (replaces the per-category colour blocks)
+   ======================================================================== */
+:root { --c-tablet: #121417; --c-vial: #121417; --c-pen: #121417; --c-tablet-soft: #f6f6f8; --c-vial-soft: #f6f6f8; --c-pen-soft: #f6f6f8; --c-tablet-block: #ffffff; --c-vial-block: #ffffff; --c-pen-block: #ffffff; --tab-mid: #121417; --vial-mid: #121417; --pen-mid: #121417; }
+.cat, .cat--tablet, .cat--vial, .cat--pen { color: #121417; background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea, 0 30px 50px -40px rgba(18, 20, 23, 0.3); }
+.cat__title h3 { color: #121417; text-shadow: none; }
+.cat__title p { color: #5b5f66; }
+.cat--tablet .cat__from, .cat--vial .cat__from, .cat--pen .cat__from { color: #121417; }
+.cat__from small { color: #5b5f66; }
+.cat--tablet .cat__ico, .cat--vial .cat__ico, .cat--pen .cat__ico { background: #f6f6f8; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.cat .cat__all { background: linear-gradient(180deg, #2b2f37 0%, #121417 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px -8px rgba(18, 20, 23, 0.55); }
+.cat .cat__all:hover { background: linear-gradient(180deg, #363b45 0%, #1b1e23 100%); color: #fff; }
+.cat .plist a, .section--alt .plist a { background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.catnav__btn--tablet.is-on, .catnav__btn--vial.is-on, .catnav__btn--pen.is-on { background: linear-gradient(180deg, #2b2f37 0%, #121417 100%); color: #fff; box-shadow: none; }
+.catnav__btn.is-on svg.ico, .catnav__btn.is-on small { color: rgba(255, 255, 255, 0.85); }
+body[data-path="/tablets"] .cat-hero, body[data-path="/injectable-vials"] .cat-hero, body[data-path="/weight-loss-pens"] .cat-hero { background: #fff; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea, 0 30px 50px -40px rgba(18, 20, 23, 0.3); }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .h1 { color: #121417; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .accent { color: #8b9099; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .lead { color: #5b5f66; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .crumbs, :is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .crumbs a { color: #5b5f66; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .chip { background: #f6f6f8; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .chip--rx { background: #121417; color: #fff; box-shadow: none; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .btn--primary { background: linear-gradient(180deg, #2b2f37 0%, #121417 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px -8px rgba(18, 20, 23, 0.55); }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .btn--secondary { color: #121417; background: transparent; box-shadow: inset 0 0 0 1.5px #121417; }
+:is(body[data-path="/tablets"], body[data-path="/injectable-vials"], body[data-path="/weight-loss-pens"]) .cat-hero .family { background: radial-gradient(110% 80% at 40% 20%, #ffffff 0%, #f6f6f8 70%, #ececf0 100%); }
+.section--alt, .section--alt:has(.trust), .section--alt:has(.faq-split), body[data-path="/tablets"] .section--alt, body[data-path="/injectable-vials"] .section--alt, body[data-path="/weight-loss-pens"] .section--alt { background: #f6f6f8; }
+.pricecard--tablet, .pricecard--vial, .pricecard--pen { background: #fff; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.pricecard--tablet .amt, .pricecard--vial .amt, .pricecard--pen .amt { color: #121417; }
+.pricecard--tablet .amt small, .pricecard--vial .amt small, .pricecard--pen .amt small { color: #5b5f66; }
+.section:has(.pricegrid) .grid-2 > div:first-child { background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea; }
+[class*="inc--"] .inc__ico, .inc__ico { background: #f6f6f8; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea; }
+[class*="shelf__ico--"] { background: #f6f6f8; color: #121417; }
+.trust .trust__item, .trust .trust__item:nth-child(1), .trust .trust__item:nth-child(2), .trust .trust__item:nth-child(3), .trust .trust__item:nth-child(4) { background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.trust .trust__item .ico { background: #f6f6f8 !important; }
+.trust .trust__item .ico svg.ico, .trust__item:nth-child(1) .ico svg.ico, .trust__item:nth-child(2) .ico svg.ico, .trust__item:nth-child(3) .ico svg.ico, .trust__item:nth-child(4) .ico svg.ico { color: #121417; }
+.section--quiz .wrap { background: #fff; box-shadow: inset 0 0 0 1px #e6e6ea; color: #121417; }
+.section--quiz .eyebrow--pill { background: #f6f6f8; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea; }
+.section--quiz .h2 { color: #121417; }
+.section--quiz .h2 .accent { color: #8b9099; }
+.section--quiz .lead { color: #5b5f66; }
+.section--quiz .two > div:first-child .link { color: #121417; }
+.section--quiz .card, .section--quiz .quiz, .section--quiz [data-quiz] { box-shadow: inset 0 0 0 1px #e6e6ea; }
+.compare thead [data-col="tablet"], .compare thead [data-col="vial"], .compare thead [data-col="pen"] { box-shadow: inset 0 3px 0 #121417; }
+.compare thead .is-hi[data-col="tablet"], .compare thead .is-hi[data-col="vial"], .compare thead .is-hi[data-col="pen"] { background: #f6f6f8; }
+
+/* ========================================================================
+   Header: Log in pill
+   ======================================================================== */
+.header__login { background: #fff; color: #121417; box-shadow: inset 0 0 0 1px #e6e6ea, 0 8px 18px -10px rgba(18, 20, 23, 0.45); }
+.header__login:hover { background: #f6f6f8; }
+@media (max-width: 720px) {
+  .header__actions .header__login { display: inline-flex; height: 38px; padding: 0 14px; font-size: 14px; }
+  .mobile-nav__login { display: block; margin-top: 12px; text-align: center; }
+}
+
+/* ========================================================================
+   Footer wordmark: outlined GLP writes itself above a giant usa.
+   ======================================================================== */
+.footer { padding-bottom: 0; overflow: hidden; }
+.footer__mark { position: relative; margin-top: 32px; padding-top: clamp(56px, 8vw, 120px); line-height: 0.86; text-align: center; -webkit-user-select: none; user-select: none; pointer-events: none; }
+.footer__mark-usa { font-family: var(--font-display); font-weight: 700; font-size: clamp(132px, 25vw, 380px); letter-spacing: -0.07em; color: rgba(246, 244, 238, 0.085); white-space: nowrap; margin: 0 0 -0.08em; }
+.footer__mark-glp { position: absolute; left: 50%; bottom: 55%; width: min(58%, 720px); height: auto; transform: translateX(-50%); overflow: visible; }
+.footer__mark-glp text { font-family: var(--font-display); font-weight: 700; font-size: 236px; letter-spacing: -0.04em; fill: none; stroke: rgba(246, 244, 238, 0.62); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2000; stroke-dashoffset: 2000px; animation: footer-write 7s ease-in-out infinite; }
+@keyframes footer-write { 0% { stroke-dashoffset: 2000px; opacity: 1; } 55% { stroke-dashoffset: 0; opacity: 1; } 84% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .footer__mark-glp text { animation: none; stroke-dashoffset: 0; } }
+@media (max-width: 720px) { .footer__mark { margin-top: 24px; } .footer__mark-glp { width: 64%; bottom: 55%; } }
+
+/* ========================================================================
+   Account: log in / create account
+   ======================================================================== */
+.auth { min-height: calc(100vh - var(--header-h)); display: grid; place-items: start center; padding: 28px var(--gutter) 72px; background: #f6f6f8; }
+.auth__panel { position: relative; width: 100%; max-width: 600px; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px #e6e6ea, 0 30px 60px -40px rgba(18, 20, 23, 0.35); padding: 22px 24px 40px; }
+.auth__close { position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #121417; box-shadow: inset 0 0 0 1px #ececf0, 0 8px 18px -8px rgba(18, 20, 23, 0.4); }
+.auth__close:hover { background: #f6f6f8; }
+.auth__kicker { text-align: center; font-weight: 600; font-size: 16px; margin: 8px 0 0; color: #121417; }
+.auth__body { max-width: 360px; margin: 64px auto 0; }
+.auth__title { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; color: #121417; }
+.fld { position: relative; margin-top: 14px; }
+.fld__in { display: block; width: 100%; height: 60px; border-radius: 14px; border: 1.5px solid #d9d9df; background: #fff; padding: 20px 16px 0; font: inherit; font-size: 16px; color: #121417; outline: none; transition: border-color 0.15s, box-shadow 0.15s; -webkit-appearance: none; appearance: none; }
+.fld__in:focus { border-color: #121417; box-shadow: 0 0 0 3px rgba(18, 20, 23, 0.08); }
+.fld label { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: #6b7079; font-size: 16px; pointer-events: none; transition: top 0.15s, font-size 0.15s, transform 0.15s; }
+.fld__in:focus + label, .fld__in:not(:placeholder-shown) + label { top: 11px; transform: none; font-size: 12px; }
+.fld .err { display: none; margin: 6px 0 0 4px; font-size: 13px; color: #b3261e; }
+.fld.has-err .fld__in { border-color: #b3261e; }
+.fld.has-err .err { display: block; }
+.fld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth__aux { text-align: right; margin: 10px 0 0; font-size: 14px; }
+.auth__link { color: #0e2a47; font-weight: 600; text-decoration: none; }
+.auth__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.auth__submit { width: 100%; height: 50px; margin-top: 18px; }
+.auth__switch { text-align: center; font-size: 14px; color: #5b5f66; margin: 18px 0 0; }
+.auth__or { display: flex; align-items: center; gap: 14px; color: #5b5f66; font-size: 14px; margin: 22px 0 6px; }
+.auth__or::before, .auth__or::after { content: ''; flex: 1; height: 1px; background: #e6e6ea; }
+.auth__social { width: 100%; height: 50px; margin-top: 12px; border-radius: 999px; background: #fff; border: 1.5px solid #d9d9df; font: inherit; font-weight: 600; font-size: 15px; color: #121417; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; transition: background 0.15s; }
+.auth__social:hover { background: #f6f6f8; }
+.auth__social svg { width: 20px; height: 20px; flex: none; }
+.auth__note { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #f6f6f8; box-shadow: inset 0 0 0 1px #e6e6ea; font-size: 14px; line-height: 1.45; color: #121417; }
+.auth__fine { font-size: 12.5px; line-height: 1.45; color: #5b5f66; margin: 12px 0 0; }
+.auth__fine a { color: #121417; }
+body[data-path="/account"] .footer__mark { display: none; }
+@media (max-width: 720px) {
+  .auth { padding: 0 0 40px; background: #fff; }
+  .auth__panel { max-width: none; border-radius: 0; box-shadow: none; padding: 18px 20px 36px; }
+  .auth__body { margin-top: 52px; }
+  .fld-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* follow-ups */
+.header__actions a[href="/find-my-form"] { display: none; }
+body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #products, body[data-path="/weight-loss-pens"] #products { background: #f6f6f8; }

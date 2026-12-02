@@ -1,32 +1,43 @@
-// Renders src/static/og.jpg (1200x630) and src/static/apple-touch-icon.png from the product photos + logo. Run locally: node src/art/og.js
+// Renders src/static/og.jpg (1200x630, the link-preview card) and src/static/apple-touch-icon.png. Run locally: node src/art/og.js [out.jpg]
+// Built for how previews are actually seen: a thumbnail in a chat. One wordmark, one headline, three renders, nothing small.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const D = require('../data/catalog');
 
 const STATIC = path.join(__dirname, '..', 'static');
+const OUT = process.argv[2] || path.join(STATIC, 'og.jpg');
 const fontsCss = fs.readFileSync(path.join(__dirname, '..', 'fonts', 'fonts.css'), 'utf8').replace(/url\('\/fonts\//g, `url('file://${path.join(__dirname, '..', 'fonts')}/`);
 const img = (f) => `file://${path.join(STATIC, 'products', 'v2', f)}`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss}
-body{margin:0;width:1200px;height:630px;background:radial-gradient(90% 90% at 20% 10%,#ffffff 0%,#ffffff 45%,#ececf0 100%);font-family:Inter,system-ui;overflow:hidden;position:relative}
-.copy{position:absolute;left:72px;top:88px;width:470px}
-.logo{font-family:Inter;font-weight:700;font-size:40px;letter-spacing:-.04em;color:#121417;display:flex;align-items:center}
-.logo img{width:44px;height:44px;border-radius:10px;margin-right:12px}
-h1{font-family:'Inter Tight';font-weight:700;font-size:52px;letter-spacing:-.03em;line-height:1.02;color:#121417;margin:26px 0 0}
-h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#0e2a47}
-p{font-size:20px;color:#5b5f66;margin:20px 0 0;line-height:1.4}
-.chips{position:absolute;left:72px;bottom:60px;display:flex;gap:10px}
-.chip{height:36px;padding:0 14px;border-radius:999px;background:#121417;color:#f6f4ee;font-weight:600;font-size:15px;display:flex;align-items:center}
-.chip.l{background:#f6f6f8;color:#121417}
-.stage{position:absolute;right:44px;top:70px;width:600px;height:520px;display:flex;align-items:flex-end;justify-content:flex-end;gap:26px}
-.stage img{filter:drop-shadow(0 30px 40px rgba(18,20,23,.16));object-fit:contain}
+body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter,system-ui;color:#121417;background:#fff}
+.bg{position:absolute;inset:0;background:radial-gradient(52% 70% at 79% 58%,rgba(196,178,240,.62) 0%,rgba(196,178,240,0) 72%),radial-gradient(36% 48% at 96% 12%,rgba(156,195,238,.5) 0%,rgba(156,195,238,0) 70%),radial-gradient(30% 40% at 60% 100%,rgba(243,195,164,.35) 0%,rgba(243,195,164,0) 70%),linear-gradient(180deg,#ffffff 0%,#f4f4f7 100%)}
+.copy{position:absolute;left:72px;top:72px;width:560px}
+.logo{display:flex;align-items:center;font-weight:700;font-size:46px;letter-spacing:-.045em;line-height:1}
+.logo img{width:52px;height:52px;border-radius:13px;margin-right:16px;box-shadow:0 8px 20px -8px rgba(14,42,71,.5)}
+h1{font-family:'Inter Tight';font-weight:700;font-size:64px;letter-spacing:-.032em;line-height:1.0;margin:40px 0 0}
+h1 em{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:#0e2a47;letter-spacing:-.01em}
+p{font-size:25px;line-height:1.35;color:#4f545c;margin:24px 0 0;max-width:470px}
+.chips{position:absolute;left:72px;bottom:66px;display:flex;gap:12px}
+.chip{height:48px;padding:0 22px;border-radius:999px;display:flex;align-items:center;font-size:22px;font-weight:600;letter-spacing:-.01em;background:#fff;color:#121417;box-shadow:inset 0 0 0 1.5px #e3e3e8}
+.chip.dark{background:#121417;color:#fff;box-shadow:none}
+.stage{position:absolute;left:570px;top:0;width:630px;height:630px}
+.stage img{position:absolute;filter:drop-shadow(0 34px 40px rgba(18,20,23,.2)) drop-shadow(0 6px 10px rgba(18,20,23,.06))}
+.vial{width:410px;left:-6px;bottom:52px;z-index:2}
+.tab{width:300px;left:238px;bottom:14px;z-index:3}
+.pen{width:470px;left:190px;top:40px;z-index:1}
 </style></head><body>
-<div class="copy"><div class="logo"><img src="file://${path.join(STATIC, 'favicon.svg')}">glpusa</div><h1>Weight loss, in the form you'll actually <em>stick with.</em></h1><p>Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro®. Pill, vial or pen. FDA-approved, prescribed online, shipped free.</p></div>
-<div class="chips"><div class="chip">Rx only</div><div class="chip l">From ${'$'}${D.fromPrice(D.PRODUCTS)}/mo</div><div class="chip l">No membership fee</div></div>
+<div class="bg"></div>
+<div class="copy">
+  <div class="logo"><img src="file://${path.join(STATIC, 'favicon.svg')}">glpusa</div>
+  <h1>Weight loss, in the form you'll actually <em>stick with.</em></h1>
+  <p>Pill, vial or pen. Prescribed online by licensed US providers, shipped free.</p>
+</div>
+<div class="chips"><span class="chip dark">Rx only</span><span class="chip">From ${'$'}${D.fromPrice(D.PRODUCTS)}/mo</span><span class="chip">No membership fee</span></div>
 <div class="stage">
-  <img src="${img('glpusa-semaglutide-vial.webp')}" style="height:300px">
-  <img src="${img('foundayo.webp')}" style="height:280px;margin-bottom:10px">
-  <img src="${img('ozempic-pen.webp')}" style="height:380px">
+  <img class="pen" src="${img('ozempic-pen.webp')}">
+  <img class="vial" src="${img('glpusa-semaglutide-vial.webp')}">
+  <img class="tab" src="${img('foundayo.webp')}">
 </div>
 </body></html>`;
 const icon = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;width:180px;height:180px;background:#112F5B;display:grid;place-items:center}svg{width:180px;height:180px}</style></head><body>${fs.readFileSync(path.join(STATIC, 'favicon.svg'), 'utf8')}</body></html>`;
@@ -39,12 +50,14 @@ const icon = `<!doctype html><html><head><meta charset="utf-8"><style>body{margi
   await page.goto('file://' + tmp);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(STATIC, 'og.jpg'), type: 'jpeg', quality: 80 });
-  await page.setViewportSize({ width: 180, height: 180 });
-  fs.writeFileSync(tmp, icon);
-  await page.goto('file://' + tmp);
-  await page.screenshot({ path: path.join(STATIC, 'apple-touch-icon.png') });
+  await page.screenshot({ path: OUT, type: 'jpeg', quality: 88 });
+  if (!process.argv[2]) {
+    await page.setViewportSize({ width: 180, height: 180 });
+    fs.writeFileSync(tmp, icon);
+    await page.goto('file://' + tmp);
+    await page.screenshot({ path: path.join(STATIC, 'apple-touch-icon.png') });
+  }
   fs.unlinkSync(tmp);
   await browser.close();
-  console.log('wrote og.jpg and apple-touch-icon.png');
+  console.log('wrote', OUT);
 })();
