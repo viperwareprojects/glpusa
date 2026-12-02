@@ -77,7 +77,7 @@ function shippingReturns() {
     path: '/legal/shipping-returns',
     description: 'GLPUSA shipping, refund and cancellation policy.',
     sections: [
-      ['Shipping', `<p>Free on every plan, in a plain unmarked box. Vials and pens ship cold-packed in an insulated mailer; refrigerate on arrival. Tablets ship at room temperature. Orders typically arrive 3–5 business days after approval and payment. We ship to residential and business addresses in the states where the service is available; no PO boxes for cold-chain items.</p>`],
+      ['Shipping', `<p>Free on every plan, in a plain unmarked box. Vials ship cold-packed in an insulated mailer; refrigerate on arrival. Tablets ship at room temperature. Orders typically arrive 3–5 business days after approval and payment. We ship to residential and business addresses in the states where the service is available; no PO boxes for cold-chain items.</p>`],
       ['Not charged until approved', `<p>No payment is taken until a licensed provider has written your prescription. If treatment is not appropriate, you pay nothing.</p>`],
       ['Returns', `<p>Prescription medication cannot be returned or resold once it leaves the pharmacy. If your order arrives damaged, warm when it should be cold, or incorrect, message your care team within 48 hours of delivery with photos and we will replace it at no cost.</p>`],
       ['Cancellation and pauses', `<p>Pause, skip or cancel from your account before your next fulfillment date. Cancellation takes effect at the end of the current plan period. Medication already shipped for that period is yours to keep.</p>`],

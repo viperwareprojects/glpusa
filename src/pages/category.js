@@ -17,20 +17,13 @@ const COPY = {
     routine: [['Draw up', 'Wipe the stopper, draw the whole vial into the syringe.'], ['Pinch and inject', 'Belly or thigh, a pinch of skin, needle straight in, press slowly.'], ['Hold, then done', 'Count to five, withdraw, swab. Same day next week.']],
     faqs: ['Semaglutide, tirzepatide or orforglipron?', 'What are the side effects?', 'How is it shipped?'],
   },
-  pen: {
-    h1: 'The pens. <span class="accent">Pre-filled by the maker.</span>',
-    lead: 'Wegovy® pen, Zepbound® KwikPen®, Ozempic® and Mounjaro®. The exact pens your doctor would name, manufacturer-sealed, once a week.',
-    honest: ['Wegovy® and Mounjaro® pens are single-dose: uncap, press, hold. The Zepbound® KwikPen® and Ozempic® pens hold four weekly doses and you dial each one.', 'Pens are the easiest routine. The Zepbound® vial is the same tirzepatide for less at most strengths if price matters most.', 'Ozempic® and Mounjaro® are FDA-approved for type 2 diabetes; a provider prescribes them for weight management only where clinically appropriate.'],
-    routine: [['Prepare', 'Single-dose pens: uncap. Multi-dose pens: attach a needle and dial the dose.'], ['Press and hold', 'Belly, thigh or upper arm. Hold until the clicks stop or the counter reads 0.'], ['Done for the week', 'Same day next week. Sharps pouch for pens and needles.']],
-    faqs: ['Why are Ozempic® and Mounjaro® listed if they are diabetes drugs?', 'What are the side effects?', 'Can I switch products, say from the vial to the KwikPen®?'],
-  },
 };
 
 module.exports = function category(formKey) {
   const f = D.FORMS[formKey];
   const c = COPY[formKey];
   const list = D.byForm(formKey);
-  const others = ['tablet', 'vial', 'pen'].filter((k) => k !== formKey);
+  const others = Object.keys(D.FORMS).filter((k) => k !== formKey);
   const body = `
 <section class="wrap">
   <div class="cat-hero">
@@ -42,7 +35,7 @@ module.exports = function category(formKey) {
       <div class="hero__ctas"><a class="btn btn--primary btn--lg" href="#products">Choose a plan ${I.arrow}</a><a class="btn btn--secondary btn--lg" href="/find-my-form">Not sure? Find my form</a></div>
     </div>
     <div class="family" data-tilt>
-      ${list.slice(0, 3).map((p, i) => `<div class="${H.artClass(p)} ${i === 0 ? 'back' : ''}" style="height:100%;display:flex;align-items:flex-end">${H.productArt(p, { tilt: formKey === 'pen' ? (i === 0 ? -10 : 8) : i === 0 ? -5 : 4 })}</div>`).join('')}
+      ${list.slice(0, 3).map((p, i) => `<div class="${H.artClass(p)} ${i === 0 ? 'back' : ''}" style="height:100%;display:flex;align-items:flex-end">${H.productArt(p, { tilt: i === 0 ? -5 : 4 })}</div>`).join('')}
     </div>
   </div>
 </section>
@@ -61,7 +54,7 @@ module.exports = function category(formKey) {
         <p class="eyebrow">The honest version</p>
         <h2 class="h2 mt-8">What you should know before you pick ${f.name.toLowerCase()}.</h2>
         <ul class="icon-list mt-24">${c.honest.map((t) => `<li>${I.info}<span>${t}</span></li>`).join('')}</ul>
-        <p class="mt-24"><a class="link" href="/compare">Compare all three forms ${I.arrow}</a></p>
+        <p class="mt-24"><a class="link" href="/compare">Compare both forms ${I.arrow}</a></p>
       </div>
       <div>
         <p class="eyebrow mb-16">The routine</p>
@@ -73,8 +66,8 @@ module.exports = function category(formKey) {
 
 <section class="section section--alt">
   <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">Also available</p><h2 class="h2 mt-8">Same molecules, other forms.</h2></div>
-    <div class="grid grid-2">${others.map((k) => H.formCard(k)).join('')}</div>
+    <div class="mb-32"><p class="eyebrow">Also available</p><h2 class="h2 mt-8">Same molecules, ${others.length === 1 ? 'the other form' : 'other forms'}.</h2></div>
+    <div class="grid grid-2 ${others.length === 1 ? 'grid--single' : ''}">${others.map((k) => H.formCard(k)).join('')}</div>
   </div>
 </section>
 

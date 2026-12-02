@@ -23,19 +23,19 @@ p{font-size:25px;line-height:1.35;color:#4f545c;margin:24px 0 0;max-width:470px}
 .chip.dark{background:#121417;color:#fff;box-shadow:none}
 .stage{position:absolute;left:570px;top:0;width:630px;height:630px}
 .stage img{position:absolute;filter:drop-shadow(0 34px 40px rgba(18,20,23,.2)) drop-shadow(0 6px 10px rgba(18,20,23,.06))}
-.vial{width:410px;left:-6px;bottom:52px;z-index:2}
-.tab{width:300px;left:238px;bottom:14px;z-index:3}
-.pen{width:470px;left:190px;top:40px;z-index:1}
+.bottle{width:400px;left:300px;top:40px;z-index:1}
+.vial{width:400px;left:10px;bottom:50px;z-index:2}
+.tab{width:230px;left:330px;bottom:30px;z-index:3}
 </style></head><body>
 <div class="bg"></div>
 <div class="copy">
   <div class="logo"><img src="file://${path.join(STATIC, 'favicon.svg')}">glpusa</div>
   <h1>Weight loss, in the form you'll actually <em>stick with.</em></h1>
-  <p>Pill, vial or pen. Prescribed online by licensed US providers, shipped free.</p>
+  <p>Daily tablet or weekly vial. Prescribed online by licensed US providers, shipped free.</p>
 </div>
 <div class="chips"><span class="chip dark">Rx only</span><span class="chip">From ${'$'}${D.fromPrice(D.PRODUCTS)}/mo</span><span class="chip">No membership fee</span></div>
 <div class="stage">
-  <img class="pen" src="${img('ozempic-pen.webp')}">
+  <img class="bottle" src="${img('glpusa-semaglutide-tablets.webp')}">
   <img class="vial" src="${img('glpusa-semaglutide-vial.webp')}">
   <img class="tab" src="${img('foundayo.webp')}">
 </div>

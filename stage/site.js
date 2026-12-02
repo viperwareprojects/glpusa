@@ -109,7 +109,7 @@
     };
     buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.form)));
     const initial = root.dataset.formSwitch || store.get('glpusa.form', 'vial');
-    apply(['tablet', 'vial', 'pen'].includes(initial) ? initial : 'vial', false);
+    apply(['tablet', 'vial'].includes(initial) ? initial : 'vial', false);
   });
 
   /* ---------- pointer tilt on stages ---------- */
@@ -218,21 +218,17 @@
     const show = (n) => { i = n; qs.forEach((q, k) => q.classList.toggle('is-on', k === n)); prog.forEach((b, k) => b.classList.toggle('is-on', k <= n)); res.classList.remove('is-on'); };
     const finish = () => {
       const [needle, routine, priority, molecule] = answers;
-      let form = 'vial';
-      if (needle === 'no') form = 'tablet';
-      else if (routine === 'daily' && needle !== 'fine') form = 'tablet';
-      else if (needle === 'rather-not' || priority === 'ease') form = 'pen';
-      if (needle === 'fine' && priority === 'price') form = 'vial';
+      const form = needle === 'fine' && routine === 'weekly' ? 'vial' : 'tablet';
       const mol = molecule === 'tirzepatide' ? 'tirzepatide' : 'semaglutide';
-      const sku = form === 'tablet' ? (mol === 'tirzepatide' ? 'foundayo' : 'wegovy-pill') : form === 'vial' ? 'glpusa-' + mol + '-vial' : mol === 'tirzepatide' ? 'zepbound-kwikpen' : 'wegovy-pen';
+      const sku = form === 'vial' ? 'glpusa-' + mol + '-vial' : mol === 'tirzepatide' ? 'glpusa-tirzepatide-tablets' : molecule === 'unsure' && priority === 'ease' ? 'foundayo' : priority === 'ease' ? 'wegovy-pill' : 'glpusa-semaglutide-tablets';
       const p = CAT.products.find((x) => x.sku === sku);
       const why = {
         'wegovy-pill': 'FDA-approved semaglutide as a daily pill: no needle, no fridge, the lowest starting price on the site. The tradeoff is a morning rule: empty stomach, small sip of water, wait 30 minutes.',
-        'foundayo': 'Lilly’s small-molecule GLP-1 pill with no food or water rules. There is no tirzepatide pill, so this is the Lilly daily option.',
+        'foundayo': 'Lilly’s small-molecule GLP-1 pill with no food or water rules. The easiest daily routine on the site.',
+        'glpusa-semaglutide-tablets': 'Compounded semaglutide in a daily rapid-dissolve tablet at our lowest tablet price. No needle, no fridge; not FDA-approved, and we say so on the page.',
+        'glpusa-tirzepatide-tablets': 'Compounded tirzepatide in a daily rapid-dissolve tablet. No needle, no fridge; not FDA-approved, and we say so on the page.',
         'glpusa-semaglutide-vial': 'Compounded semaglutide at our lowest monthly price. A thin insulin needle once a week; not FDA-approved, and we say so on the page.',
         'glpusa-tirzepatide-vial': 'Compounded tirzepatide at our lowest tirzepatide price. A thin insulin needle once a week; not FDA-approved, and we say so on the page.',
-        'wegovy-pen': 'Pre-filled, single-dose, click and hold. The simplest weekly routine, and the only one with the heart-event indication.',
-        'zepbound-kwikpen': 'Four weekly tirzepatide doses in one pre-filled pen: dial, press, hold. No syringes.',
       }[sku];
       $('[data-result-name]', root).textContent = p.name;
       $('[data-result-why]', root).textContent = why + (molecule === 'unsure' ? ' We defaulted to semaglutide; your provider can recommend tirzepatide if it suits you better.' : '');

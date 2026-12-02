@@ -4,11 +4,10 @@ const { I, money } = H;
 
 module.exports = function home() {
 
-  // Hero: three floating renders (vial, tablet, pen) straight on the page — no cards, no borders.
+  // Hero: two floating renders (vial, tablet) straight on the page — no cards, no borders.
   const trio = [
     ['vial', D.product('glpusa-semaglutide-vial'), -4],
     ['tablet', D.product('foundayo'), -6],
-    ['pen', D.product('ozempic-pen'), 10],
   ];
   const body = `
 <section class="hero hero--float">
@@ -58,15 +57,14 @@ module.exports = function home() {
 <section class="section section--alt" data-form-switch="vial">
   <div class="wrap">
     <div class="between mb-32">
-      <div><p class="eyebrow">Honest comparison</p><h2 class="h2 mt-8">Tablet, vial or pen? <span class="accent">The straight answer.</span></h2></div>
+      <div><p class="eyebrow">Honest comparison</p><h2 class="h2 mt-8">Tablet or vial? <span class="accent">The straight answer.</span></h2></div>
       <div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form">
         <button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button>
         <button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button>
-        <button class="seg__btn" data-form="pen" aria-pressed="false">Pen</button>
       </div>
     </div>
     ${H.compareTable({ highlight: 'vial' })}
-    <p class="tiny mt-16">Pills are the easiest routine; the Wegovy® pill has a morning rule, Foundayo™ does not. The Zepbound® vial is the lowest-cost tirzepatide. Pens are pre-filled by the manufacturer. We say that out loud because you will find out anyway.</p>
+    <p class="tiny mt-16">Pills are the easiest routine; the Wegovy® pill has a morning rule, Foundayo™ does not. The compounded vials are the lowest-cost way to take either molecule. We say that out loud because you will find out anyway.</p>
   </div>
 </section>
 
@@ -75,7 +73,7 @@ module.exports = function home() {
     <div class="mb-32"><p class="eyebrow">Pricing</p><h2 class="h2 mt-8">One number per strength. <span class="accent">No membership fee.</span></h2><p class="lead mt-16">Provider review, dose changes, supplies, messaging and shipping are in the price. No consultation fee, no membership, FSA/HSA eligible.</p></div>
     ${H.priceStrip({ summary: true })}
     <div class="grid grid-2 mt-48" style="align-items:start">
-      <div class="card card--soft"><h3 class="h4">Included in every plan</h3>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes or pen needles, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
+      <div class="card card--soft"><h3 class="h4">Included in every plan</h3>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
       <div class="card"><h3 class="h4">Not charged until approved</h3><p class="muted mt-8">You complete the intake first. A licensed provider reviews it. Only if they write the prescription are you charged and does your order ship. If treatment is not right for you, you pay nothing.</p><a class="btn btn--primary mt-24" href="/pricing">See full pricing ${I.arrow}</a></div>
     </div>
   </div>
@@ -101,7 +99,7 @@ module.exports = function home() {
 <section class="section section--alt">
   <div class="wrap wrap--narrow">
     <div class="mb-32 center"><p class="eyebrow">FAQ</p><h2 class="h2 mt-8">Questions, answered plainly.</h2></div>
-    ${H.accordion(D.FAQ.filter((f) => ['Do I need a prescription?', 'Are these the real brand-name medications?', 'What is the difference between the pill, the vial and the pens?', 'How much does it cost, really?', 'How is it shipped?', 'Can I cancel or pause?'].includes(f.q)), { id: 'faq' })}
+    ${H.accordion(D.FAQ.filter((f) => ['Do I need a prescription?', 'Are these the real brand-name medications?', 'What is the difference between the pill and the vial?', 'How much does it cost, really?', 'How is it shipped?', 'Can I cancel or pause?'].includes(f.q)), { id: 'faq' })}
     <p class="center mt-24"><a class="btn btn--secondary" href="/faq">All questions ${I.arrow}</a></p>
   </div>
 </section>
@@ -112,7 +110,7 @@ module.exports = function home() {
 
   return H.layout({
     title: 'Home',
-    description: 'Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® as a daily pill, a weekly vial or a pre-filled pen. FDA-approved GLP-1s prescribed by licensed US providers, from $149/mo with provider review and shipping included.',
+    description: `The Wegovy® pill, Foundayo™ and the Ozempic® pill, plus GLPUSA compounded semaglutide and tirzepatide as daily tablets or weekly vials. Prescribed by licensed US providers, from ${money(D.fromPrice(D.PRODUCTS))}/mo with provider review and shipping included.`,
     path: '/',
     body,
     jsonld: { '@context': 'https://schema.org', '@type': 'Organization', name: 'GLPUSA', url: D.SITE.url, email: D.SITE.email },

@@ -1904,3 +1904,8 @@ body[data-path="/tablets"] #products, body[data-path="/injectable-vials"] #produ
 .marquee--top li { font-size: 13.5px; }
 .marquee--top li svg { width: 18px; height: 18px; }
 @media (max-width: 720px) { .marquee--top ul { padding: 8px 16px; gap: 24px; } .marquee--top li { font-size: 13px; } }
+
+/* two forms, two hero cards */
+@media (min-width: 721px) { .float3 { grid-template-columns: repeat(2, 1fr); max-width: 960px; margin-left: auto; margin-right: auto; } }
+.pricegrid:has(> .pricecard--tablet) { grid-template-columns: repeat(2, 1fr); }
+.grid--single, .grid-2:has(> .formcard:only-child) { grid-template-columns: minmax(0, 640px); justify-content: center; }

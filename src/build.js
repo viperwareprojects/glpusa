@@ -24,7 +24,6 @@ async function main() {
     ['/', home()],
     ['/tablets', category('tablet')],
     ['/injectable-vials', category('vial')],
-    ['/weight-loss-pens', category('pen')],
     ...D.PRODUCTS.map((p) => [`/products/${p.sku}`, product(p)]),
     ['/compare', misc.compare()],
     ['/find-my-form', misc.findMyForm()],

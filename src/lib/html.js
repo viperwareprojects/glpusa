@@ -114,7 +114,7 @@ function accordion(items, { id = 'faq', open = -1 } = {}) {
 }
 
 function categoryAccordion() {
-  const forms = ['tablet', 'vial', 'pen'];
+  const forms = Object.keys(D.FORMS);
   return `<div class="acc acc--cat" data-accordion id="lineup-cats">${forms.map((key) => {
     const f = D.FORMS[key];
     const list = D.byForm(key);
@@ -133,7 +133,7 @@ function steps() {
     ['Answer the intake', 'Sixty seconds on where you live, your numbers and your history. No appointment.', '60 sec'],
     ['A licensed provider reviews it', 'A provider licensed in your state reads your intake and messages you if they have questions.', 'Within 24 hours'],
     ['Approved? Then you are charged', 'Not before. If treatment is not right for you, you pay nothing.', 'No charge until approved'],
-    ['It ships free', 'Manufacturer-sealed, from a licensed US pharmacy, in a plain box. Pens and vials cold-packed.', '3–5 business days'],
+    ['It ships free', 'Manufacturer-sealed, from a licensed US pharmacy, in a plain box. Vials cold-packed.', '3–5 business days'],
     ['Adjust as you go', 'Dose changes, product switches and messaging are included. Pause or cancel from your account.', 'Included'],
   ];
   return `<div class="steps" data-stepper><div class="steps__line"><i></i></div>${S.map(
@@ -142,7 +142,7 @@ function steps() {
 }
 
 function compareTable({ highlight = '', full = false } = {}) {
-  const forms = ['tablet', 'vial', 'pen'];
+  const forms = Object.keys(D.FORMS);
   const row = (label, fn, cls = '') => `<tr><th scope="row">${label}</th>${forms.map((f) => `<td class="${highlight === f ? 'is-hi' : ''} ${cls}" data-col="${f}">${fn(f)}</td>`).join('')}</tr>`;
   const rows = [
     row('Products', (f) => D.byForm(f).map((p) => `<a class="link" href="/products/${p.sku}">${p.name}</a>`).join('<br>')),
@@ -165,7 +165,7 @@ function compareTable({ highlight = '', full = false } = {}) {
 
 function priceStrip({ summary = false } = {}) {
   if (summary) {
-    return `<div class="pricegrid">${['tablet', 'vial', 'pen'].map((key) => {
+    return `<div class="pricegrid">${Object.keys(D.FORMS).map((key) => {
       const f = D.FORMS[key];
       const list = D.byForm(key);
       const lead = list.find((p) => p.indication === 'weight') || list[0];
@@ -207,7 +207,7 @@ function ctaBand({ headline = 'Start today. Pay only if a provider approves you.
 
 function quiz({ compact = false } = {}) {
   const Q = [
-    ['How do you feel about a small weekly injection?', [['fine', 'Fine', 'A thin needle, once a week'], ['rather-not', 'I would rather not', 'But I could if it is a pre-filled pen'], ['no', 'Absolutely not', 'No needles']]],
+    ['How do you feel about a small weekly injection?', [['fine', 'Fine', 'A thin needle, once a week'], ['rather-not', 'I would rather not', 'I would avoid it if I can'], ['no', 'Absolutely not', 'No needles']]],
     ['Which routine would you actually keep?', [['daily', 'A daily pill', 'One tablet a day'], ['weekly', 'A weekly task', 'Same day each week, then forget it']]],
     ['What matters more?', [['price', 'The lowest price', 'I do not mind a little setup'], ['ease', 'The easiest routine', 'I will pay a bit more for it']]],
     ['Which molecule are you leaning toward?', [['semaglutide', 'Semaglutide (Wegovy\u00ae)', 'The original GLP-1, lower starting price'], ['tirzepatide', 'Tirzepatide (Zepbound\u00ae)', 'Dual-action; more weight loss on average in trials'], ['unsure', 'Let my provider decide', 'Recommended']]],
@@ -233,7 +233,6 @@ function header(path) {
   const links = [
     ['/tablets', 'Tablets'],
     ['/injectable-vials', 'Vials'],
-    ['/weight-loss-pens', 'Pens'],
     ['/compare', 'Compare'],
     ['/how-it-works', 'How it works'],
     ['/pricing', 'Pricing'],
@@ -263,7 +262,7 @@ function footer() {
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
-      <div><a class="logo" href="/">glpusa</a><p class="tagline">FDA-approved GLP-1s from Novo Nordisk and Lilly. Pill, vial or pen. Prescribed by licensed US providers, dispensed by licensed US pharmacies.</p></div>
+      <div><a class="logo" href="/">glpusa</a><p class="tagline">FDA-approved GLP-1s from Novo Nordisk and Lilly. Pill or vial. Prescribed by licensed US providers, dispensed by licensed US pharmacies.</p></div>
       <div><h4>Products</h4><ul>${D.PRODUCTS.map((p) => `<li><a href="/products/${p.sku}">${p.name}</a></li>`).join('')}</ul></div>
       <div><h4>Learn</h4><ul><li><a href="/how-it-works">How it works</a></li><li><a href="/compare">Compare</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/safety">Safety information</a></li><li><a href="/faq">FAQ</a></li><li><a href="/find-my-form">Find my form</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/account">Account</a></li></ul></div>

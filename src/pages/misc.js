@@ -6,16 +6,16 @@ const pageHead = (eyebrow, h1, lead) => `<section class="wrap" style="padding-to
 
 function compare() {
   const body = `
-${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side by side.</span>', 'Ten products in three forms, brand and compounded. The table says what each one asks of you and what it costs. Your provider sets the dose either way.')}
+${pageHead('Compare', 'Tablet or vial. <span class="accent">All of it, side by side.</span>', `${D.PRODUCTS.length} products in two forms, brand and compounded. The table says what each one asks of you and what it costs. Your provider sets the dose either way.`)}
 <section class="section section--tight" data-form-switch="vial">
   <div class="wrap">
-    <div class="row mb-24"><span class="muted small">Highlight:</span><div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form"><button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button><button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button><button class="seg__btn" data-form="pen" aria-pressed="false">Pen</button></div></div>
+    <div class="row mb-24"><span class="muted small">Highlight:</span><div class="seg" style="margin-top:0" role="group" aria-label="Highlight a form"><button class="seg__btn" data-form="tablet" aria-pressed="false">Tablet</button><button class="seg__btn" data-form="vial" aria-pressed="true">Vial</button></div></div>
     ${H.compareTable({ highlight: 'vial', full: true })}
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="mb-32"><p class="eyebrow">All ten products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
+    <div class="mb-32"><p class="eyebrow">All products</p><h2 class="h2 mt-8">Every price, every strength.</h2></div>
     <div class="tablewrap"><table class="compare compare--wide">
       <thead><tr><th scope="col"><span class="sr-only">Feature</span></th>${D.PRODUCTS.map((p) => `<th scope="col"><a href="/products/${p.sku}">${p.name}</a><span class="sub">${D.MAKERS[p.maker].name}</span></th>`).join('')}</tr></thead>
       <tbody>
@@ -36,9 +36,9 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
   <div class="wrap">
     <div class="mb-32"><p class="eyebrow">GLPUSA vs the alternatives</p><h2 class="h2 mt-8">What you get for the money.</h2></div>
     <div class="tablewrap"><table class="compare compare--wide">
-      <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-hi">GLPUSA</th><th scope="col">Brand-name pens<span class="sub">Manufacturer direct</span></th><th scope="col">Generic telehealth<span class="sub">Weight-loss tab on a big menu</span></th><th scope="col">Local clinic</th></tr></thead>
+      <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-hi">GLPUSA</th><th scope="col">Manufacturer direct<span class="sub">The maker's own pharmacy</span></th><th scope="col">Generic telehealth<span class="sub">Weight-loss tab on a big menu</span></th><th scope="col">Local clinic</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Products</th><td class="is-hi">Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic®, Mounjaro®</td><td>One manufacturer's products</td><td>Usually compounded vials, brand on request</td><td>Varies</td></tr>
+        <tr><th scope="row">Products</th><td class="is-hi">Wegovy® pill, Foundayo™, Ozempic® pill, plus compounded semaglutide and tirzepatide tablets and vials</td><td>One manufacturer's products</td><td>Usually compounded vials, brand on request</td><td>Varies</td></tr>
         <tr><th scope="row">From</th><td class="is-hi price"><span class="num">${money(D.fromPrice(D.PRODUCTS))}/mo</span>, no membership</td><td>Same manufacturer cash price, no provider</td><td>Similar medication price plus a monthly membership</td><td>Visit fees plus pharmacy price</td></tr>
         <tr><th scope="row">Provider review</th><td class="is-hi yes">Included, within 24 hours</td><td>Separate prescription needed</td><td>Often a separate membership</td><td>In person, appointment required</td></tr>
         <tr><th scope="row">Supplies and shipping</th><td class="is-hi yes">Included</td><td>Varies</td><td>Varies</td><td>Pharmacy pickup</td></tr>
@@ -51,15 +51,15 @@ ${pageHead('Compare', 'Tablet, vial or pen. <span class="accent">All of it, side
   </div>
 </section>
 <section class="section"><div class="wrap">${H.ctaBand()}</div></section>`;
-  return H.layout({ title: 'Compare tablet, vial and pen', description: 'Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® compared on routine, needle, storage, strengths and price.', path: '/compare', body });
+  return H.layout({ title: 'Compare tablet and vial', description: 'Every GLPUSA product compared on routine, needle, storage, strengths and price.', path: '/compare', body });
 }
 
 function findMyForm() {
   const body = `
 ${pageHead('Find my form', 'Four questions. <span class="accent">One recommendation.</span>', 'Needle comfort, routine, budget and molecule. No email, no account. The answer deep-links to a product with the 6-month plan preselected; your provider still sets the dose.')}
 <section class="section section--tight"><div class="wrap wrap--narrow">${H.quiz()}</div></section>
-<section class="section section--alt"><div class="wrap"><div class="mb-24"><p class="eyebrow">Or browse</p><h2 class="h2 mt-8">All three forms.</h2></div><div class="grid grid-3">${['tablet', 'vial', 'pen'].map((f) => H.formCard(f)).join('')}</div></div></section>`;
-  return H.layout({ title: 'Find my form', description: 'A 60-second quiz that recommends a pill, vial or pen based on needle comfort, routine and budget.', path: '/find-my-form', body });
+<section class="section section--alt"><div class="wrap"><div class="mb-24"><p class="eyebrow">Or browse</p><h2 class="h2 mt-8">Both forms.</h2></div><div class="grid grid-2">${Object.keys(D.FORMS).map((f) => H.formCard(f)).join('')}</div></div></section>`;
+  return H.layout({ title: 'Find my form', description: 'A 60-second quiz that recommends a pill or a vial based on needle comfort, routine and budget.', path: '/find-my-form', body });
 }
 
 function howItWorks() {
@@ -71,7 +71,7 @@ ${pageHead('How it works', 'From intake to first dose <span class="accent">in un
     <div class="grid grid-3" style="align-items:start">
       <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.clock}</div><h3 class="h4">Review within 24 hours</h3><p class="muted mt-8">A provider licensed in your state reads your intake. Most reviews finish the same business day. If they need more information, they message you.</p></div>
       <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.lock}</div><h3 class="h4">Charged only after approval</h3><p class="muted mt-8">You add payment after the provider writes the prescription. If treatment is not appropriate, you pay nothing and we tell you why.</p></div>
-      <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.box}</div><h3 class="h4">Ships free, unmarked</h3><p class="muted mt-8">Vials and pens go cold-packed in an insulated mailer. Tablets ship at room temperature. Typically 3–5 business days after approval.</p></div>
+      <div class="card"><div class="ico" style="width:44px;height:44px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:16px">${I.box}</div><h3 class="h4">Ships free, unmarked</h3><p class="muted mt-8">Vials go cold-packed in an insulated mailer. Tablets ship at room temperature. Typically 3–5 business days after approval.</p></div>
     </div>
   </div>
 </section>
@@ -105,7 +105,7 @@ ${pageHead('How it works', 'From intake to first dose <span class="accent">in un
     <div class="grid grid-4">
       <div class="trust__item"><div class="ico">${I.message}</div><h3>Message any time</h3><p>Nausea, questions, a trip coming up: your care team replies, typically the same business day.</p></div>
       <div class="trust__item"><div class="ico">${I.calendar}</div><h3>Step up on schedule</h3><p>Roughly every four weeks, only if side effects are manageable. Your provider moves the dose; the next shipment matches.</p></div>
-      <div class="trust__item"><div class="ico">${I.needle}</div><h3>Switch forms at any refill</h3><p>Vial to pen, pen to tablet. The prescription updates and the price changes to the new form's plan.</p></div>
+      <div class="trust__item"><div class="ico">${I.needle}</div><h3>Switch forms at any refill</h3><p>Vial to tablet, tablet to vial. The prescription updates and the price changes to the new form's plan.</p></div>
       <div class="trust__item"><div class="ico">${I.pause}</div><h3>Pause or cancel</h3><p>From your account, before the next fulfillment date. You keep what already shipped.</p></div>
     </div>
   </div>
@@ -121,7 +121,7 @@ ${pageHead('Pricing', 'One number per strength. <span class="accent">Provider re
 <section class="section section--alt">
   <div class="wrap">
     <div class="grid grid-3" style="align-items:start">
-      <div class="card"><p class="eyebrow">Included in every plan</p>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes or pen needles, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
+      <div class="card"><p class="eyebrow">Included in every plan</p>${H.checkList(['Licensed provider review within 24 hours', 'Dose adjustments and product switches', 'Supplies: syringes, swabs, sharps pouch', 'Unlimited messaging with your care team', 'Free cold-chain shipping in an unmarked box', 'Pause or cancel from your account'], 'included mt-16')}</div>
       <div class="card"><p class="eyebrow">How billing works</p><ul class="icon-list mt-16"><li>${I.checkCircle}<span>Billed monthly for the strength you are prescribed. Step-ups are shown before they happen.</span></li><li>${I.checkCircle}<span>Payment is taken only after a provider writes your prescription.</span></li><li>${I.checkCircle}<span>Prices track the manufacturers’ cash-pay programs; if they drop, yours drops.</span></li><li>${I.checkCircle}<span>Shipped medication cannot be returned. Cancel before the next fulfillment date.</span></li></ul></div>
       <div class="card card--navy"><p class="eyebrow">Not charged until approved</p><h3 class="h3 mt-8">If it isn't right for you, you don't pay for it.</h3><p class="mt-12" style="color:rgba(246,244,238,.75)">A licensed provider reads every intake. If treatment is not appropriate, they tell you why and no payment is taken.</p><a class="btn btn--white mt-24" href="/intake">Start intake ${I.arrow}</a></div>
     </div>
@@ -204,7 +204,7 @@ ${pageHead('About', 'The real medications, <span class="accent">without the runa
 <section class="section section--alt">
   <div class="wrap wrap--prose prose">
     <h2>What we sell, and what we don't</h2>
-    <p>The FDA-approved GLP-1s: Wegovy® pill and pen, Zepbound® vial and KwikPen®, Foundayo™, Ozempic® and Mounjaro®. Plus GLPUSA compounded semaglutide and tirzepatide vials for a lower monthly price, labeled as compounded everywhere they appear. Three forms: a daily pill, a weekly vial, and pre-filled weekly pens. No peptide stacks, no hormone menus.</p>
+    <p>The FDA-approved GLP-1 pills: the Wegovy® pill, Foundayo™ and the Ozempic® pill. Plus GLPUSA compounded semaglutide and tirzepatide as rapid-dissolve tablets and weekly vials for a lower monthly price, labeled as compounded everywhere they appear. Two forms: a daily pill and a weekly vial. No peptide stacks, no hormone menus.</p>
     <p>All of it is prescription only and dispensed by a licensed US pharmacy after a licensed provider decides treatment is appropriate.</p>
     <h2>How we price</h2>
     <p>One number per strength, per month. It includes the provider review, dose changes, supplies, messaging and shipping. No consultation fee, no membership, no insurance billing. Prices follow the manufacturers’ cash-pay programs, and the same price feeds every page on this site, so what you see on the homepage is what you see at checkout.</p>
@@ -212,7 +212,7 @@ ${pageHead('About', 'The real medications, <span class="accent">without the runa
     <p>${D.SITE.email} · ${D.SITE.phone} · ${D.SITE.hours}. Members message their care team from their account.</p>
   </div>
 </section>`;
-  return H.layout({ title: 'About', description: 'GLPUSA sells FDA-approved Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® as pills, vials and pens, prescribed by licensed US providers. Who we are and how we work.', path: '/about', body });
+  return H.layout({ title: 'About', description: 'GLPUSA sells FDA-approved Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro® as pills and vials, prescribed by licensed US providers. Who we are and how we work.', path: '/about', body });
 }
 
 function contact() {
@@ -249,8 +249,8 @@ ${pageHead('Account', 'Your account lives with <span class="accent">your care te
 
 function notFound() {
   const body = `
-${pageHead('404', 'That page is <span class="accent">not here.</span>', 'Three forms, two molecules, six products. One of these is probably what you wanted.')}
-<section class="section section--tight"><div class="wrap"><div class="grid grid-3">${['tablet', 'vial', 'pen'].map((f) => H.formCard(f)).join('')}</div></div></section>`;
+${pageHead('404', 'That page is <span class="accent">not here.</span>', `Two forms, three molecules, ${D.PRODUCTS.length} products. One of these is probably what you wanted.`)}
+<section class="section section--tight"><div class="wrap"><div class="grid grid-2">${Object.keys(D.FORMS).map((f) => H.formCard(f)).join('')}</div></div></section>`;
   return H.layout({ title: 'Page not found', description: 'Page not found.', path: '/404', body, noindex: true });
 }
 
