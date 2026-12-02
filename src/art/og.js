@@ -6,7 +6,7 @@ const D = require('../data/catalog');
 
 const STATIC = path.join(__dirname, '..', 'static');
 const fontsCss = fs.readFileSync(path.join(__dirname, '..', 'fonts', 'fonts.css'), 'utf8').replace(/url\('\/fonts\//g, `url('file://${path.join(__dirname, '..', 'fonts')}/`);
-const img = (f) => `file://${path.join(STATIC, 'products', f)}`;
+const img = (f) => `file://${path.join(STATIC, 'products', 'v2', f)}`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss}
 body{margin:0;width:1200px;height:630px;background:radial-gradient(90% 90% at 20% 10%,#ffffff 0%,#ffffff 45%,#ececf0 100%);font-family:Inter,system-ui;overflow:hidden;position:relative}
 .copy{position:absolute;left:72px;top:88px;width:470px}
@@ -24,9 +24,9 @@ p{font-size:20px;color:#5b5f66;margin:20px 0 0;line-height:1.4}
 <div class="copy"><div class="logo"><img src="file://${path.join(STATIC, 'favicon.svg')}">glpusa</div><h1>Weight loss, in the form you'll actually <em>stick with.</em></h1><p>Wegovy®, Zepbound®, Foundayo™, Ozempic® and Mounjaro®. Pill, vial or pen. FDA-approved, prescribed online, shipped free.</p></div>
 <div class="chips"><div class="chip">Rx only</div><div class="chip l">From ${'$'}${D.fromPrice(D.PRODUCTS)}/mo</div><div class="chip l">No membership fee</div></div>
 <div class="stage">
-  <img src="${img('zepbound-vial.png')}" style="height:270px">
-  <img src="${img('wegovy-pill.png')}" style="height:220px;margin-bottom:24px">
-  <img src="${img('wegovy-pen.png')}" style="height:450px">
+  <img src="${img('glpusa-semaglutide-vial.webp')}" style="height:300px">
+  <img src="${img('foundayo.webp')}" style="height:280px;margin-bottom:10px">
+  <img src="${img('ozempic-pen.webp')}" style="height:380px">
 </div>
 </body></html>`;
 const icon = `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;width:180px;height:180px;background:#112F5B;display:grid;place-items:center}svg{width:180px;height:180px}</style></head><body>${fs.readFileSync(path.join(STATIC, 'favicon.svg'), 'utf8')}</body></html>`;

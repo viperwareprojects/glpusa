@@ -41,7 +41,7 @@ let artSeq = 0;
 const hasImage = (p) => !!(p.image && fs.existsSync(path.join(STATIC, p.image.src.replace(/^\//, ''))));
 const plain = (p) => p.brand.toLowerCase().replace(/[\u00ae\u2122]/g, '');
 function productArt(p, opts = {}) {
-  if (hasImage(p)) return `<img class="prodimg prodimg--${p.image.fit || 'tall'}" src="${p.image.src}" alt="${esc(p.image.alt)}" ${opts.eager ? '' : 'loading="lazy"'} decoding="async">`;
+  if (hasImage(p)) return `<img class="prodimg prodimg--${p.image.fit || 'tall'}" src="${p.image.src}" alt="${esc(p.image.alt)}" width="1200" height="1200" ${opts.eager ? '' : 'loading="lazy"'} decoding="async">`;
   const c = D.COMPOUNDS[p.compound];
   const id = `a${++artSeq}`;
   const tilt = opts.tilt ?? 0;

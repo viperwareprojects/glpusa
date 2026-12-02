@@ -49,7 +49,7 @@ const PRODUCTS = [
   {
     sku: 'wegovy-pill', brand: 'Wegovy®', name: 'Wegovy® Pill', maker: 'novo', compound: 'semaglutide', form: 'tablet',
     subtitle: 'The semaglutide pill.', indication: 'weight', badge: 'Most popular',
-    image: { src: '/products/wegovy-pill.png', alt: 'Wegovy semaglutide tablets', fit: 'wide' },
+    image: { src: '/products/v2/wegovy-pill.webp', alt: 'Wegovy semaglutide tablets', fit: 'square' },
     strengths: [
       { label: '1.5 mg', detail: 'daily · starter', price: 149 },
       { label: '4 mg', detail: 'daily', price: 149 },
@@ -71,7 +71,7 @@ const PRODUCTS = [
   {
     sku: 'foundayo', brand: 'Foundayo™', name: 'Foundayo™ Tablets', maker: 'lilly', compound: 'orforglipron', form: 'tablet',
     subtitle: 'No food or water rules.', indication: 'weight', badge: 'New',
-    image: { src: '/products/foundayo.png', alt: 'Foundayo orforglipron tablet', fit: 'wide' },
+    image: { src: '/products/v2/foundayo.webp', alt: 'Foundayo orforglipron tablet', fit: 'square' },
     strengths: [
       { label: '0.8 mg', detail: 'daily · starter', price: 149 },
       { label: '2.5 mg', detail: 'daily', price: 149 },
@@ -95,7 +95,7 @@ const PRODUCTS = [
   {
     sku: 'ozempic-pill', brand: 'Ozempic®', name: 'Ozempic® Pill', maker: 'novo', compound: 'semaglutide', form: 'tablet',
     subtitle: 'Semaglutide for type 2 diabetes.', indication: 't2d',
-    image: { src: '/products/ozempic-pill.png', alt: 'Ozempic semaglutide pill bottle', fit: 'wide' },
+    image: { src: '/products/v2/ozempic-pill.webp', alt: 'Ozempic semaglutide pill bottle', fit: 'square' },
     strengths: [
       { label: '1.5 mg', detail: 'daily · starter', price: 349 },
       { label: '4 mg', detail: 'daily', price: 349 },
@@ -116,6 +116,7 @@ const PRODUCTS = [
   {
     sku: 'glpusa-semaglutide-vial', brand: 'GLPUSA', name: 'Compounded Semaglutide Vial', maker: 'glpusa', compound: 'semaglutide', form: 'vial', compounded: true,
     subtitle: 'The weekly shot, at the lowest price.', indication: 'weight', badge: 'Lowest price',
+    image: { src: '/products/v2/glpusa-semaglutide-vial.webp', alt: 'GLPUSA compounded semaglutide vial', fit: 'square' },
     strengths: [
       { label: '0.25 mg', detail: 'weekly · starter', price: 129 },
       { label: '0.5 mg', detail: 'weekly', price: 129 },
@@ -138,6 +139,7 @@ const PRODUCTS = [
   {
     sku: 'glpusa-tirzepatide-vial', brand: 'GLPUSA', name: 'Compounded Tirzepatide Vial', maker: 'glpusa', compound: 'tirzepatide', form: 'vial', compounded: true,
     subtitle: 'Dual-action, weekly, compounded.', indication: 'weight',
+    image: { src: '/products/v2/glpusa-tirzepatide-vial.webp', alt: 'GLPUSA compounded tirzepatide vial', fit: 'square' },
     strengths: [
       { label: '2.5 mg', detail: 'weekly · starter', price: 169 },
       { label: '5 mg', detail: 'weekly', price: 169 },
@@ -161,7 +163,7 @@ const PRODUCTS = [
   {
     sku: 'zepbound-vial', brand: 'Zepbound®', name: 'Zepbound® Vial', maker: 'lilly', compound: 'tirzepatide', form: 'vial',
     subtitle: 'Tirzepatide at the lowest price.', indication: 'weight', badge: 'Best value',
-    image: { src: '/products/zepbound-vial.png', alt: 'Zepbound tirzepatide single-dose vial', fit: 'tall' },
+    image: { src: '/products/v2/zepbound-vial.webp', alt: 'Zepbound tirzepatide single-dose vial', fit: 'square' },
     strengths: [
       { label: '2.5 mg', detail: 'weekly · starter', price: 299 },
       { label: '5 mg', detail: 'weekly', price: 449 },
@@ -186,7 +188,7 @@ const PRODUCTS = [
   {
     sku: 'wegovy-pen', brand: 'Wegovy®', name: 'Wegovy® Pen', maker: 'novo', compound: 'semaglutide', form: 'pen',
     subtitle: 'The weekly semaglutide pen.', indication: 'weight', badge: 'High dose available',
-    image: { src: '/products/wegovy-pen.png', alt: 'Wegovy FlexTouch pen', fit: 'tall' },
+    image: { src: '/products/v2/wegovy-pen.webp', alt: 'Wegovy FlexTouch pen', fit: 'square' },
     strengths: [
       { label: '0.25 mg', detail: 'weekly · starter', price: 199 },
       { label: '0.5 mg', detail: 'weekly', price: 199 },
@@ -210,7 +212,7 @@ const PRODUCTS = [
   {
     sku: 'zepbound-kwikpen', brand: 'Zepbound®', name: 'Zepbound® KwikPen®', maker: 'lilly', compound: 'tirzepatide', form: 'pen',
     subtitle: 'Four weekly doses in one pen.', indication: 'weight',
-    image: { src: '/products/zepbound-kwikpen.png', alt: 'Zepbound KwikPen', fit: 'tall' },
+    image: { src: '/products/v2/zepbound-kwikpen.webp', alt: 'Zepbound KwikPen', fit: 'square' },
     strengths: [
       { label: '2.5 mg', detail: 'weekly · starter', price: 299 },
       { label: '5 mg', detail: 'weekly', price: 449 },
@@ -233,7 +235,7 @@ const PRODUCTS = [
   {
     sku: 'ozempic-pen', brand: 'Ozempic®', name: 'Ozempic® Pen', maker: 'novo', compound: 'semaglutide', form: 'pen',
     subtitle: 'Semaglutide for type 2 diabetes.', indication: 't2d',
-    image: { src: '/products/ozempic-pen.png', alt: 'Ozempic pen', fit: 'tall' },
+    image: { src: '/products/v2/ozempic-pen.webp', alt: 'Ozempic pen', fit: 'square' },
     strengths: [
       { label: '0.25 mg', detail: 'weekly · starter', price: 349 },
       { label: '0.5 mg', detail: 'weekly', price: 349 },
@@ -254,7 +256,7 @@ const PRODUCTS = [
   {
     sku: 'mounjaro-pen', brand: 'Mounjaro®', name: 'Mounjaro® Pen', maker: 'lilly', compound: 'tirzepatide', form: 'pen',
     subtitle: 'Tirzepatide for type 2 diabetes.', indication: 't2d',
-    image: { src: '/products/mounjaro-pen.png', alt: 'Mounjaro pen', fit: 'tall' },
+    image: { src: '/products/v2/mounjaro-pen.webp', alt: 'Mounjaro pen', fit: 'square' },
     strengths: [
       { label: '2.5 mg', detail: 'weekly · starter', price: 1049 },
       { label: '5 mg', detail: 'weekly', price: 1049 },
