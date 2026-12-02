@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   document.documentElement.classList.add('has-js');
+  /* Internal link helper: when window.DPRX_ROOT is set (relative builds served from a sub-path),
+     '/a/b/?q' becomes ROOT + 'a/b/index.html?q'. Otherwise paths are left root-relative. */
+  function dpu(p) { var r = window.DPRX_ROOT; if (!r) return p; return r + String(p).replace(/^\//, '').replace(/\/(?=(\?|#|$))/, '/index.html').replace(/^(\?|#)/, 'index.html$1'); }
 
   /* Hamburger menu (DP pattern: sheet drops from under the header over a frosted scrim). */
   var burger = document.querySelector('.dp-burger');
@@ -68,7 +71,7 @@
     var sync = function () {
       var sel = document.querySelector('input[name="dp-plan"]:checked'); if (!sel) return;
       if (price) price.textContent = '$' + sel.getAttribute('data-price');
-      if (start) { var u = new URL(start.getAttribute('href'), location.href); u.searchParams.set('plan', sel.value); start.setAttribute('href', u.pathname + u.search); }
+      if (start) { var h = start.getAttribute('href').replace(/([?&])plan=[^&#]*&?/, '$1').replace(/[?&]$/, ''); start.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 'plan=' + encodeURIComponent(sel.value)); }
     };
     plans.forEach(function (p) { p.addEventListener('change', sync); });
     sync();
@@ -77,7 +80,7 @@
   /* Current-page link in the header. */
   document.querySelectorAll('.dp-head__links a').forEach(function (a) {
     var p = a.getAttribute('href');
-    if (p !== '/' && location.pathname.indexOf(p) === 0) a.classList.add('is-current');
+    if (p && p !== '/' && location.pathname.indexOf(p.replace(/index\.html$/, '')) > -1) a.classList.add('is-current');
   });
 
   window.dpToast = function (msg) {

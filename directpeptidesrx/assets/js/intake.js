@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var CFG = window.DPRX || {};
+  /* Internal link helper: when window.DPRX_ROOT is set (relative builds served from a sub-path),
+     '/a/b/?q' becomes ROOT + 'a/b/index.html?q'. Otherwise paths are left root-relative. */
+  function dpu(p) { var r = window.DPRX_ROOT; if (!r) return p; return r + String(p).replace(/^\//, '').replace(/\/(?=(\?|#|$))/, '/index.html').replace(/^(\?|#)/, 'index.html$1'); }
   var root = document.getElementById('dp-intake');
   if (!root) return;
 
@@ -52,7 +55,7 @@
           var list = PRODUCTS.filter(function (p) { return p.category === cat; });
           var out = '<span class="dp-field__lbl">Medication preference</span><small>Your provider makes the final decision after reviewing your history.</small><div class="dp-opts">';
           out += '<label class="dp-opt"><input type="radio" name="product" value="recommend"' + (!data.product || data.product === 'recommend' ? ' checked' : '') + '><span><b>Let my provider recommend</b><small>Based on my history, goals and budget</small></span></label>';
-          list.forEach(function (p) { out += '<label class="dp-opt"><input type="radio" name="product" value="' + p.slug + '"' + (data.product === p.slug ? ' checked' : '') + '><span class="dp-opt__img"><img src="' + p.thumb + '" alt=""></span><span><b>' + esc(p.name) + '</b><small>' + esc(p.regLabel) + ' · from $' + p.price_from + '/mo</small></span></label>'; });
+          list.forEach(function (p) { out += '<label class="dp-opt"><input type="radio" name="product" value="' + p.slug + '"' + (data.product === p.slug ? ' checked' : '') + '><span class="dp-opt__img"><img src="' + dpu(p.thumb) + '" alt=""></span><span><b>' + esc(p.name) + '</b><small>' + esc(p.regLabel) + ' · from $' + p.price_from + '/mo</small></span></label>'; });
           pick.innerHTML = out + '</div>';
         };
         el.querySelectorAll('input[name="category"]').forEach(function (r) { r.addEventListener('change', function () { data.product = 'recommend'; draw(); }); });
@@ -161,9 +164,9 @@
           '<div class="dp-row"><div class="dp-field"><label for="f-city">City</label><input class="dp-input" id="f-city" name="city" autocomplete="address-level2" value="' + esc(data.city) + '"></div><div class="dp-field"><label for="f-zip">ZIP</label><input class="dp-input" id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric" value="' + esc(data.zip) + '"></div></div>' +
           '<div class="dp-row"><label class="dp-upload' + (data.idfile ? ' is-set' : '') + '"><input type="file" name="idfile" accept="image/*,.pdf"><b>' + (data.idfile ? '✓ ' + esc(data.idfile) : 'Upload government photo ID') + '</b><span>Driver’s licence, passport or state ID</span></label>' +
           '<label class="dp-upload' + (data.selfie ? ' is-set' : '') + '"><input type="file" name="selfie" accept="image/*" capture="user"><b>' + (data.selfie ? '✓ ' + esc(data.selfie) : 'Take a selfie') + '</b><span>Matched to your ID by our care team</span></label></div>' +
-          '<label class="dp-check"><input type="checkbox" name="c_tele"' + (data.c_tele ? ' checked' : '') + '><span>I have read and agree to the <a class="dp-link" href="/legal/telehealth-consent/" target="_blank">Consent to Telehealth</a>, including that my evaluation may be asynchronous where state law allows.</span></label>' +
-          '<label class="dp-check"><input type="checkbox" name="c_priv"' + (data.c_priv ? ' checked' : '') + '><span>I acknowledge the <a class="dp-link" href="/legal/hipaa/" target="_blank">Notice of Privacy Practices</a> and agree to the <a class="dp-link" href="/legal/terms/" target="_blank">Terms of Use</a> and <a class="dp-link" href="/legal/privacy/" target="_blank">Privacy Policy</a>.</span></label>' +
-          '<label class="dp-check"><input type="checkbox" name="c_sms"' + (data.c_sms ? ' checked' : '') + '><span>Optional: text me order and care-team updates. Message and data rates may apply. Reply STOP to opt out. <a class="dp-link" href="/legal/sms/" target="_blank">SMS terms</a>.</span></label>';
+          '<label class="dp-check"><input type="checkbox" name="c_tele"' + (data.c_tele ? ' checked' : '') + '><span>I have read and agree to the <a class="dp-link" href="' + dpu('/legal/telehealth-consent/') + '" target="_blank">Consent to Telehealth</a>, including that my evaluation may be asynchronous where state law allows.</span></label>' +
+          '<label class="dp-check"><input type="checkbox" name="c_priv"' + (data.c_priv ? ' checked' : '') + '><span>I acknowledge the <a class="dp-link" href="' + dpu('/legal/hipaa/') + '" target="_blank">Notice of Privacy Practices</a> and agree to the <a class="dp-link" href="' + dpu('/legal/terms/') + '" target="_blank">Terms of Use</a> and <a class="dp-link" href="' + dpu('/legal/privacy/') + '" target="_blank">Privacy Policy</a>.</span></label>' +
+          '<label class="dp-check"><input type="checkbox" name="c_sms"' + (data.c_sms ? ' checked' : '') + '><span>Optional: text me order and care-team updates. Message and data rates may apply. Reply STOP to opt out. <a class="dp-link" href="' + dpu('/legal/sms/') + '" target="_blank">SMS terms</a>.</span></label>';
       },
       mount: function (el) {
         el.querySelectorAll('.dp-upload input').forEach(function (inp) { inp.addEventListener('change', function () { var f = inp.files && inp.files[0]; if (!f) return; var lab = inp.closest('.dp-upload'); lab.classList.add('is-set'); lab.querySelector('b').textContent = '✓ ' + f.name; data[inp.name] = f.name; save(); }); });
@@ -203,7 +206,7 @@
         if (p && p.plans && p.plans.length) { out += '<div class="dp-field"><span class="dp-field__lbl">If prescribed, bill me on</span><div class="dp-plans">' + p.plans.map(function (x) { return '<label class="dp-plan"><input type="radio" name="plan" value="' + esc(x.label) + '"' + (plan && plan.label === x.label ? ' checked' : '') + '><b>' + esc(x.label) + '<small>' + esc(p.name) + '</small></b><span>$' + x.price + '/mo</span></label>'; }).join('') + '</div></div>'; }
         out += '<div class="dp-panel" style="padding:16px;border-radius:16px"><div class="dp-summary"><div class="dp-summary__row"><b>Due today</b><span><strong>$' + FEE + '</strong> provider evaluation. Refunded in full if we cannot evaluate you; credited to your first order if prescribed.</span></div><div class="dp-summary__row"><b>If prescribed</b><span>' + (p && plan ? '$' + plan.price + '/mo for ' + esc(p.name) + ', includes medication, supplies, shipping and provider follow-ups.' : 'Your provider will recommend a treatment and you approve the price before anything is charged.') + '</span></div></div></div>';
         out += '<div class="dp-field"><span class="dp-field__lbl">Payment</span><div id="dp-payment-element" class="dp-input" style="min-height:52px;display:grid;align-items:center;color:var(--dp-muted)">Secure card entry loads here when payments are connected. No card is charged in this preview.</div><small>HSA/FSA cards accepted. Charges appear as DIRECT PEPTIDES RX.</small></div>';
-        out += '<label class="dp-check"><input type="checkbox" name="c_pay"' + (data.c_pay ? ' checked' : '') + '><span>I authorize the <strong>$' + FEE + ' evaluation fee</strong> today and understand that a prescription is not guaranteed and is at the sole discretion of a licensed provider. See the <a class="dp-link" href="/legal/refunds/" target="_blank">refund policy</a>.</span></label>';
+        out += '<label class="dp-check"><input type="checkbox" name="c_pay"' + (data.c_pay ? ' checked' : '') + '><span>I authorize the <strong>$' + FEE + ' evaluation fee</strong> today and understand that a prescription is not guaranteed and is at the sole discretion of a licensed provider. See the <a class="dp-link" href="' + dpu('/legal/refunds/') + '" target="_blank">refund policy</a>.</span></label>';
         return out;
       },
       validate: function (el) { var pl = el.querySelector('input[name="plan"]:checked'); if (pl) data.plan = pl.value; if (!el.querySelector('[name="c_pay"]').checked) return 'Please authorize the evaluation fee to submit.'; data.c_pay = true; return ''; },
@@ -222,7 +225,7 @@
       '<form class="dp-form" novalidate>' + step.render() + '<div class="dp-error" role="alert" hidden></div>' +
       '<div class="dp-intake__nav">' + (idx > 0 ? '<button type="button" class="dp-intake__back">← Back</button>' : '<span></span>') +
       '<button type="submit" class="dp-btn dp-btn--lg">' + ARROW + '<span class="dp-btn__lbl">' + (step.submit ? 'Submit for provider review' : 'Continue') + '</span></button></div></form>' +
-      '<p class="dp-intake__foot">Your answers are encrypted in transit and reviewed only by licensed clinicians and the care team. Need help? <a class="dp-link" href="/contact/">Contact us</a>.</p>';
+      '<p class="dp-intake__foot">Your answers are encrypted in transit and reviewed only by licensed clinicians and the care team. Need help? <a class="dp-link" href="' + dpu('/contact/') + '">Contact us</a>.</p>';
     card.innerHTML = html;
     var form = card.querySelector('form'); var err = card.querySelector('.dp-error');
     if (step.mount) step.mount(form);
@@ -246,7 +249,7 @@
       card.innerHTML = '<div class="dp-done"><div class="dp-done__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div><h1>You’re in the queue.</h1><p class="dp-intake__intro">Reference <b>' + ref + '</b>. A licensed provider in ' + esc(STATES[data.state] || 'your state') + ' will review your intake' + (data.visit === 'video' ? ' and we will text you a video time' : ' within ' + esc(CFG.reviewWindow || '24–48 hours')) + '.</p>' +
         '<ol><li>Watch for an email from ' + esc(CFG.supportEmail || 'our care team') + ' with a secure link to your patient portal and messages from your provider.</li><li>If a prescription is appropriate, you approve the final treatment and price before medication is charged and sent to the pharmacy.</li><li>Medication ships in discreet packaging with tracking, usually 2–4 days after dispensing, and your provider checks in through the portal.</li></ol>' +
         (ok ? '' : '<div class="dp-callout dp-callout--warn">Preview mode: this intake was saved on this device only because no intake endpoint is configured yet.</div>') +
-        '<div class="dp-intake__nav" style="justify-content:center"><a class="dp-btn dp-btn--lg" href="/treatments/">' + ARROW + '<span class="dp-btn__lbl">Browse treatments</span></a></div></div>';
+        '<div class="dp-intake__nav" style="justify-content:center"><a class="dp-btn dp-btn--lg" href="' + dpu('/treatments/') + '">' + ARROW + '<span class="dp-btn__lbl">Browse treatments</span></a></div></div>';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     if (CFG.intakeEndpoint) {

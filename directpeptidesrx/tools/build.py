@@ -98,7 +98,8 @@ def shell(title, body, path, desc="", extra_head="", extra_js="", body_class="")
         "Legal": [("/legal/terms/", "Terms of use"), ("/legal/privacy/", "Privacy policy"), ("/legal/hipaa/", "Notice of privacy practices"), ("/legal/telehealth-consent/", "Telehealth consent"), ("/legal/refunds/", "Refund policy"), ("/legal/compounded-disclosure/", "Compounded drug disclosure"), ("/legal/sms/", "SMS terms")],
     }
     footcols = "".join(f'<div class="dp-foot__col"><h4>{esc(k)}</h4>{"".join(f"<a href=\"{h}\">{esc(l)}</a>" for h, l in v)}</div>' for k, v in cols.items())
-    dprx = json.dumps({
+    global DPRX_JSON
+    DPRX_JSON = json.dumps({
         "excludedStates": SITE["excluded_states"], "videoStates": SITE["video_required_states"], "evaluationFee": SITE["evaluation_fee"],
         "reviewWindow": SITE["review_window"], "supportEmail": SITE["support_email"], "intakeEndpoint": SITE["intake_endpoint"],
         "categories": CATS,
@@ -117,7 +118,7 @@ def shell(title, body, path, desc="", extra_head="", extra_js="", body_class="")
 <link rel="icon" href="/assets/icons/icon-32.png" sizes="32x32"><link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/site.css">
-<script>window.DPRX={dprx};</script>
+<script src="/assets/js/config.js"></script>
 {extra_head}
 </head>
 <body class="dp {body_class}">
@@ -441,6 +442,7 @@ pages = {"/": page_home(), "/treatments/": page_treatments(), "/get-started/": p
 for p in PRODUCTS: pages[f"/treatments/{p['slug']}/"] = page_product(p)
 for k, (t, b) in LEGAL.items(): pages[f"/legal/{k}/"] = doc(t, b, f"/legal/{k}/", meta=f"Draft for counsel review · effective {TODAY}")
 for path, content in pages.items(): write(path, content)
+with open(os.path.join(ROOT, "assets", "js", "config.js"), "w", encoding="utf-8") as f: f.write("window.DPRX=" + DPRX_JSON + ";\n")
 with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f: f.write(page_404())
 with open(os.path.join(ROOT, "robots.txt"), "w") as f: f.write(f"User-agent: *\nDisallow: /account/\nDisallow: /get-started/\nSitemap: https://{SITE['domain']}/sitemap.xml\n")
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
