@@ -27,7 +27,7 @@ module.exports = function product(p) {
       <div class="pstage" data-pstage data-tilt>
         <div class="${H.artClass(p)}" style="height:100%;display:grid;place-items:center">${mainArt}</div>
         <div class="pstage__strength" data-stage-strength>${starter.label} starter</div>
-        <div class="pstage__label">${H.hasImage(p) ? `Manufacturer product image. ${p.brand} is a trademark of ${maker.name}.` : p.compounded ? 'Illustrative render. Compounded product; pharmacy labeling varies.' : 'Illustrative render. Manufacturer-sealed product ships.'}</div>
+        <div class="pstage__label">${p.compounded ? 'Illustrative render. Compounded product; pharmacy labeling varies.' : H.hasImage(p) ? `Manufacturer product image. ${p.brand} is a trademark of ${maker.name}.` : 'Illustrative render. Manufacturer-sealed product ships.'}</div>
       </div>
     </div>
     <div class="buybox" data-configurator="${p.sku}">
