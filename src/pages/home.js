@@ -15,7 +15,6 @@ module.exports = function home() {
   <div class="wrap">
     <div class="hero__top">
       <h1 class="h1">Weight loss, in the form you'll actually <span class="accent">stick with.</span></h1>
-      <p class="lead">Wegovy®, Zepbound®, Foundayo™ and the rest of the FDA-approved GLP-1s, plus compounded vials for less. A daily pill, a weekly vial, or a pre-filled pen. Prescribed online, shipped free.</p>
     </div>
     <div class="float3" data-tilt>
       ${trio.map(([f, p, tilt], i) => `<a class="float3__item" href="${D.FORMS[f].path}" style="--i:${i}">
