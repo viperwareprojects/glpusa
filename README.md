@@ -16,6 +16,7 @@ Vercel runs `node src/build.js` on every push (see `vercel.json`) and serves `pu
 | Path | What |
 | --- | --- |
 | `src/data/catalog.js` | **The only place products, strengths, prices, FAQ, safety and compliance copy live.** Every page reads from here, so nothing can contradict anything else. |
+| `src/data/costs.js` | Cost inputs that are not shown on the site: the Rimo consult fee schedule (fee per consult and how many months it covers), with a per-month helper for pricing. |
 | `src/static/products/` | Product photos (manufacturer images; see "Image rights" below). A product whose image is missing falls back to the SVG render in `src/art/gen.js`. |
 | `src/lib/html.js` | Layout, header, footer, cart drawer and shared components (product cards, compare table, price strip, quiz, accordion, steps). |
 | `src/pages/*.js` | One function per route. `build.js` lists the routes. |
