@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #292e4c;
+  --color-ink: #171a2e;
+  --color-blue: #007eff;
+  --color-blue-deep: #0062cc;
+  --color-blue-dark: #0a3d8f;
+  --color-sky: #e9f3ff;
+  --color-sky-2: #f3f8ff;
+  --color-sky-3: #d6e8ff;
+  --color-mist: #f4f6f9;
+  --color-line: #e2e7f0;
+  --color-slate: #5c6375;
+  --color-sand: #f6efe6;
+  --color-sand-2: #efe3d3;
+  --color-mint: #e6f7f0;
+  --color-success: #15a36c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2.25rem;
+
+  --shadow-soft: 0 1px 2px rgba(23, 26, 46, 0.04), 0 12px 40px -12px rgba(23, 26, 46, 0.12);
+  --shadow-lift: 0 2px 6px rgba(23, 26, 46, 0.06), 0 24px 60px -20px rgba(0, 98, 204, 0.25);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-blue);
+  color: #fff;
+}
+
+/* Display headings */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.display em,
+.accent {
+  font-style: italic;
+  color: var(--color-blue);
+}
+
+.underline-accent {
+  position: relative;
+  white-space: nowrap;
+}
+.underline-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.06em;
+  background: var(--color-blue);
+  border-radius: 1em;
+  opacity: 0.9;
+}
+
+/* Eyebrow / mono label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.875rem 1.375rem;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--color-blue);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 126, 255, 0.6);
+}
+.btn-primary:hover {
+  background: var(--color-blue-deep);
+}
+.btn-ghost {
+  background: var(--color-mist);
+  color: var(--color-navy);
+}
+.btn-ghost:hover {
+  background: var(--color-line);
+}
+.btn-white {
+  background: #fff;
+  color: var(--color-navy);
+  box-shadow: var(--shadow-soft);
+}
+.btn-white:hover {
+  background: var(--color-sky-2);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-navy);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.btn-outline:hover {
+  background: var(--color-mist);
+}
+.btn-navy {
+  background: var(--color-navy);
+  color: #fff;
+}
+.btn-navy:hover {
+  background: var(--color-ink);
+}
+.btn-sm {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+}
+.btn-lg {
+  padding: 1.05rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* Cards */
+.card {
+  background: var(--color-mist);
+  border-radius: var(--radius-3xl);
+}
+.card-sky {
+  background: var(--color-sky);
+}
+.card-sand {
+  background: var(--color-sand);
+}
+.card-white {
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Links in prose */
+.link {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  color: var(--color-blue-deep);
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Floating vial animation */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--r, 0deg));
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* Gradient hero backdrop */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgba(0, 126, 255, 0.16), transparent 60%),
+    radial-gradient(50% 40% at 10% 90%, rgba(0, 126, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(41, 46, 76, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Scrollbar hide for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  color: var(--color-navy);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: #9aa1b2;
+}
+.field:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 4px rgba(0, 126, 255, 0.15);
+}
+
+/* Prose for legal pages */
+.prose-legal h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.prose-legal p,
+.prose-legal li {
+  color: var(--color-slate);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
