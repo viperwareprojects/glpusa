@@ -126,7 +126,7 @@ export default function Home() {
           <div className="flex items-end justify-between gap-4">
             <h2 className="display text-[1.7rem] md:text-3xl">Explore treatments</h2>
             <Link href="/peptides" className="text-sm font-semibold text-blue hover:text-blue-deep whitespace-nowrap">
-              Shop all ›
+              See all treatments ›
             </Link>
           </div>
         </section>
@@ -135,7 +135,7 @@ export default function Home() {
         <div className="flex gap-5 px-4 w-max mx-auto xl:pl-[max(1rem,calc((100vw-1200px)/2+1rem))]">
           {featured.map((p) => (
             <div key={p.slug} className="w-[272px] shrink-0">
-              <PeptideCard p={p} compact />
+              <PeptideCard p={p} compact layout="rail" />
             </div>
           ))}
         </div>
