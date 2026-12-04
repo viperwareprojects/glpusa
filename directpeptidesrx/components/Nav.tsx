@@ -16,6 +16,31 @@ const links = [
   { label: "FAQ", href: "/faq" },
 ];
 
+const tints = [
+  "from-[#E3EDFF] to-[#F7F1EA]",
+  "from-[#EDE7FF] to-[#F3F6FB]",
+  "from-[#FBEDE6] to-[#EEF3FF]",
+  "from-[#E4F4EE] to-[#F4F2FB]",
+];
+
+type MenuItem = { label: string; sub: string; img: string; href: string; badge: string; tint: string };
+
+const weightLossItems: MenuItem[] = [
+  { label: "Semaglutide Tablets", sub: "Daily oral GLP-1", img: "semaglutide-tablets", href: "/peptides/semaglutide-tablets", badge: "New", tint: tints[0] },
+  { label: "Tirzepatide Tablets", sub: "Daily oral GLP-1 + GIP", img: "tirzepatide-tablets", href: "/peptides/tirzepatide-tablets", badge: "New", tint: tints[1] },
+  { label: "Semaglutide Injection", sub: "Once weekly", img: "semaglutide", href: "/peptides/semaglutide", badge: "", tint: tints[2] },
+  { label: "Tirzepatide Injection", sub: "Once weekly", img: "tirzepatide", href: "/peptides/tirzepatide", badge: "", tint: tints[3] },
+];
+
+const goalItems: MenuItem[] = treatments
+  .filter((t) => t.slug !== "weight-loss")
+  .map((t, i) => ({ label: t.name, sub: t.short, img: t.peptides[0], href: `/treatments/${t.slug}`, badge: "", tint: tints[(i + 2) % tints.length] }));
+
+const menuGroups = [
+  { title: "Weight loss", items: weightLossItems },
+  { title: "Explore by goal", items: goalItems },
+];
+
 /** White masthead in the shop's layout: logo left, centered pill links, Log in + blue "Get started" on the right. */
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -64,25 +89,44 @@ export default function Nav() {
                     menu ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"
                   }`}
                 >
-                  <div className="w-[760px] panel p-3 grid grid-cols-2 gap-1">
-                    {treatments.map((t) => (
-                      <Link
-                        key={t.slug}
-                        href={`/treatments/${t.slug}`}
-                        className="group flex items-center gap-3 rounded-2xl p-2.5 hover:bg-sky-2 transition-colors"
-                      >
-                        <span className="w-12 h-14 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
-                          <VialImg slug={t.peptides[0]} className="w-9" sizes="36px" />
-                        </span>
-                        <span>
-                          <span className="block font-semibold text-navy group-hover:text-blue transition-colors">{t.name}</span>
-                          <span className="block text-sm text-slate">{t.short}</span>
-                        </span>
-                      </Link>
+                  <div className="w-[880px] rounded-[28px] bg-white/95 backdrop-blur-xl border border-line shadow-[0_24px_60px_-20px_rgba(14,27,61,0.28)] p-5 grid grid-cols-2 gap-x-6">
+                    {menuGroups.map((g) => (
+                      <div key={g.title}>
+                        <p className="px-1 pb-3 text-[22px] font-semibold tracking-tight text-navy">{g.title}</p>
+                        <div className="space-y-2">
+                          {g.items.map((it) => (
+                            <Link
+                              key={it.label}
+                              href={it.href}
+                              className="group flex items-center h-[68px] rounded-2xl border border-line bg-white overflow-hidden hover:border-blue/30 hover:shadow-[0_8px_24px_-12px_rgba(0,126,255,0.35)] transition-all"
+                            >
+                              <span className={`relative w-[76px] h-full shrink-0 overflow-hidden bg-gradient-to-br ${it.tint}`}>
+                                <VialImg
+                                  slug={it.img}
+                                  className="absolute left-1/2 top-1/2 w-[58px] -translate-x-1/2 -translate-y-[42%] transition-transform duration-300 group-hover:scale-110"
+                                  sizes="58px"
+                                />
+                              </span>
+                              <span className="flex-1 min-w-0 px-4">
+                                <span className="flex items-center gap-2">
+                                  <span className="text-[15.5px] font-medium text-navy truncate">{it.label}</span>
+                                  {it.badge && (
+                                    <span className="shrink-0 rounded-full bg-[#E8F5EC] text-[#0b8a3e] text-[11px] font-semibold px-2 py-0.5">
+                                      {it.badge}
+                                    </span>
+                                  )}
+                                </span>
+                                {it.sub && <span className="block text-[12.5px] text-slate truncate">{it.sub}</span>}
+                              </span>
+                              <Icon name="arrow" className="w-4 h-4 mr-4 text-slate group-hover:text-blue group-hover:translate-x-0.5 transition-all" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     ))}
                     <Link
                       href="/peptides"
-                      className="col-span-2 mt-1 flex items-center justify-between rounded-2xl bg-navy text-white px-4 py-3 text-sm font-medium hover:bg-ink"
+                      className="col-span-2 mt-4 flex items-center justify-between rounded-2xl bg-navy text-white px-5 py-3.5 text-sm font-medium hover:bg-ink transition-colors"
                     >
                       Browse all {peptides.length} physician-prescribed peptides
                       <Icon name="arrow" className="w-4 h-4" />

@@ -10,6 +10,7 @@ import type { Peptide } from "@/lib/content";
  */
 export default function PeptideCard({ p, compact = false, layout = "grid" }: { p: Peptide; compact?: boolean; layout?: "grid" | "rail" }) {
   const href = `/get-started?treatment=${p.category}&peptide=${p.slug}`;
+  const detail = `/peptides/${p.slug}`;
   const pill = (
     <span className="inline-flex items-center gap-1.5 rounded-md border border-[#BBF7D0] bg-[#ECFDF3] px-1.5 py-0.5 text-[10px] font-bold leading-[1.3] text-[#15803D]">
       <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
@@ -23,9 +24,9 @@ export default function PeptideCard({ p, compact = false, layout = "grid" }: { p
     >
       {/* Studio well */}
       <Link
-        href={href}
+        href={detail}
         className="relative block aspect-square overflow-hidden bg-[linear-gradient(180deg,#f7f8fb_46%,#eceff5)]"
-        aria-label={`${p.name}: get started`}
+        aria-label={`${p.name}: details`}
         tabIndex={-1}
       >
         {layout === "rail" && (
@@ -60,7 +61,7 @@ export default function PeptideCard({ p, compact = false, layout = "grid" }: { p
       {/* Body */}
       <div className="flex flex-col flex-1 p-4">
         <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-bold leading-[1.25] tracking-[-0.01em] text-navy">
-          <Link href={href} className="after:absolute after:inset-0 after:z-[1]">
+          <Link href={detail} className="after:absolute after:inset-0 after:z-[1]">
             {p.name}
           </Link>
           {layout === "grid" && pill}

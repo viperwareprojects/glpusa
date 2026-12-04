@@ -13,6 +13,8 @@ import { faqs, peptides, steps, treatments, u } from "@/lib/content";
 const featured = [
   "semaglutide",
   "tirzepatide",
+  "semaglutide-tablets",
+  "tirzepatide-tablets",
   "bpc-157",
   "tb-500",
   "nad-plus",
@@ -72,8 +74,52 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4">
+        {/* Browse by goal */}
+        <section className="mt-7">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="display text-[1.7rem] md:text-3xl">Browse by goal</h2>
+            <Link href="/how-it-works" className="text-sm font-semibold text-blue hover:text-blue-deep whitespace-nowrap">
+              How it works ›
+            </Link>
+          </div>
+          <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {treatments.map((t, i) => (
+              <Reveal key={t.slug} delay={i * 40}>
+                <Link
+                  href={`/treatments/${t.slug}`}
+                  className="group panel flex items-center gap-3 p-3 md:p-4 h-full hover:bg-sky-2 transition-colors"
+                >
+                  <span className="w-14 h-16 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
+                    <VialImg slug={t.peptides[0]} className="w-10 transition-transform group-hover:-translate-y-0.5" sizes="40px" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold leading-tight">{t.name}</span>
+                    <span className="block text-xs text-slate mt-0.5 truncate">{t.short}</span>
+                    <span className="block text-sm font-semibold text-blue mt-1">From ${t.priceFrom}/mo</span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+            <Reveal delay={treatments.length * 40}>
+              <Link
+                href="/peptides"
+                className="group panel flex items-center gap-3 p-3 md:p-4 h-full bg-sky-2 hover:bg-sky transition-colors"
+              >
+                <span className="w-14 h-16 rounded-xl bg-white dot-grid flex items-center justify-center shrink-0 overflow-hidden">
+                  <Icon name="arrow" className="w-5 h-5 text-blue transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-tight">Shop all</span>
+                  <span className="block text-xs text-slate mt-0.5 truncate">All {peptides.length} peptides</span>
+                  <span className="block text-sm font-semibold text-blue mt-1">View catalog ›</span>
+                </span>
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+
         {/* Prescription notice box (replaces "Research Use Only") */}
-        <div className="mt-7 rounded-2xl border border-line px-4 py-3.5">
+        <div className="mt-10 rounded-2xl border border-line px-4 py-3.5">
           <p className="text-sm font-semibold">Prescription only</p>
           <p className="text-xs text-slate mt-0.5">
             Every treatment requires an evaluation by a licensed physician, who decides whether a prescription is appropriate.
@@ -191,35 +237,6 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
-
-        {/* Browse by goal */}
-        <section className="mt-10">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="display text-[1.7rem] md:text-3xl">Browse by goal</h2>
-            <Link href="/how-it-works" className="text-sm font-semibold text-blue hover:text-blue-deep whitespace-nowrap">
-              How it works ›
-            </Link>
-          </div>
-          <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {treatments.map((t, i) => (
-              <Reveal key={t.slug} delay={i * 40}>
-                <Link
-                  href={`/treatments/${t.slug}`}
-                  className="group panel flex items-center gap-3 p-3 md:p-4 h-full hover:bg-sky-2 transition-colors"
-                >
-                  <span className="w-14 h-16 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
-                    <VialImg slug={t.peptides[0]} className="w-10 transition-transform group-hover:-translate-y-0.5" sizes="40px" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold leading-tight">{t.name}</span>
-                    <span className="block text-xs text-slate mt-0.5 truncate">{t.short}</span>
-                    <span className="block text-sm font-semibold text-blue mt-1">From ${t.priceFrom}/mo</span>
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
         {/* Our process */}
         <Reveal>
