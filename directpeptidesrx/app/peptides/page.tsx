@@ -17,7 +17,7 @@ export default function PeptidesPage() {
       <section className="hero-glow">
         <Container className="pt-10 md:pt-16 pb-10">
           <p className="eyebrow mb-4">The formulary</p>
-          <h1 className="display text-5xl md:text-7xl max-w-3xl">
+          <h1 className="display text-4xl md:text-6xl max-w-3xl">
             Every peptide, <em>physician-prescribed.</em>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-navy/80 max-w-2xl">

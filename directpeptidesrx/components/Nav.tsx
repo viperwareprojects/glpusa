@@ -1,29 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import Icon from "./Icon";
-import { treatments } from "@/lib/content";
+import VialImg from "./VialImg";
+import { peptides, treatments } from "@/lib/content";
 
-const simpleLinks = [
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Treatments", href: "/treatments/weight-loss", menu: true },
   { label: "Peptides", href: "/peptides" },
   { label: "How it works", href: "/how-it-works" },
-  { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
 
+/** White masthead in the shop's layout: logo left, centered pill links, Log in + blue "Get started" on the right. */
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const path = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -32,75 +29,85 @@ export default function Nav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    setOpen(false);
+    setMenu(false);
+  }, [path]);
+
+  const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.split("/").slice(0, 2).join("/")));
+
   return (
-    <header
-      className={`sticky top-0 z-50 bg-white/85 backdrop-blur-xl transition-shadow ${
-        scrolled ? "shadow-[0_1px_0_0_var(--color-line)]" : ""
-      }`}
-    >
-      <div className="mx-auto max-w-[1400px] px-4 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
-        <Link href="/" className="shrink-0" aria-label="DirectPeptidesRx home" onClick={() => setOpen(false)}>
-          <Logo height={24} />
+    <header className="sticky top-0 z-50 bg-white border-b border-line">
+      <div className="relative mx-auto max-w-[1440px] px-4 md:px-10 h-[60px] flex items-center justify-between gap-6">
+        <Link href="/" className="shrink-0" aria-label="DirectPeptidesRx home">
+          <Logo height={20} />
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1 text-[15px] font-medium text-navy">
-          <div className="relative" onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
-            <button
-              type="button"
-              className="flex items-center gap-1 px-3.5 py-2 rounded-full hover:bg-mist transition-colors"
-              aria-expanded={menu}
-              onClick={() => setMenu((m) => !m)}
-            >
-              Treatments
-              <Icon name="chevron" className={`w-4 h-4 transition-transform ${menu ? "rotate-180" : ""}`} />
-            </button>
-            <div
-              className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 transition-all ${
-                menu ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="w-[720px] rounded-3xl bg-white shadow-lift border border-line p-3 grid grid-cols-2 gap-1">
-                {treatments.map((t) => (
-                  <Link
-                    key={t.slug}
-                    href={`/treatments/${t.slug}`}
-                    onClick={() => setMenu(false)}
-                    className="group flex items-start gap-3 rounded-2xl p-3 hover:bg-sky-2 transition-colors"
-                  >
-                    <span className="mt-0.5 w-9 h-9 rounded-xl bg-sky text-blue flex items-center justify-center shrink-0">
-                      <Icon name={iconFor(t.slug)} className="w-4.5 h-4.5" />
-                    </span>
-                    <span>
-                      <span className="block font-medium text-navy group-hover:text-blue transition-colors">{t.name}</span>
-                      <span className="block text-sm text-slate">{t.short}</span>
-                    </span>
-                  </Link>
-                ))}
-                <Link
-                  href="/peptides"
-                  onClick={() => setMenu(false)}
-                  className="col-span-2 mt-1 flex items-center justify-between rounded-2xl bg-navy text-white px-4 py-3 text-sm font-medium hover:bg-ink"
+        {/* Centered desktop links */}
+        <nav className="hidden lg:flex items-center gap-0.5 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[15px] font-medium">
+          {links.map((l) =>
+            l.menu ? (
+              <div key={l.label} className="relative" onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
+                <button
+                  type="button"
+                  className={`flex items-center gap-1 px-3.5 py-2 rounded-full hover:bg-mist transition-colors ${
+                    isCurrent("/treatments") ? "text-blue" : "text-navy"
+                  }`}
+                  aria-expanded={menu}
+                  onClick={() => setMenu((m) => !m)}
                 >
-                  Browse all 16 physician-prescribed peptides
-                  <Icon name="arrow" className="w-4 h-4" />
-                </Link>
+                  {l.label}
+                  <Icon name="chevron" className={`w-4 h-4 transition-transform ${menu ? "rotate-180" : ""}`} />
+                </button>
+                <div
+                  className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 transition-all ${
+                    menu ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"
+                  }`}
+                >
+                  <div className="w-[760px] panel p-3 grid grid-cols-2 gap-1">
+                    {treatments.map((t) => (
+                      <Link
+                        key={t.slug}
+                        href={`/treatments/${t.slug}`}
+                        className="group flex items-center gap-3 rounded-2xl p-2.5 hover:bg-sky-2 transition-colors"
+                      >
+                        <span className="w-12 h-14 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
+                          <VialImg slug={t.peptides[0]} className="w-9" sizes="36px" />
+                        </span>
+                        <span>
+                          <span className="block font-semibold text-navy group-hover:text-blue transition-colors">{t.name}</span>
+                          <span className="block text-sm text-slate">{t.short}</span>
+                        </span>
+                      </Link>
+                    ))}
+                    <Link
+                      href="/peptides"
+                      className="col-span-2 mt-1 flex items-center justify-between rounded-2xl bg-navy text-white px-4 py-3 text-sm font-medium hover:bg-ink"
+                    >
+                      Browse all {peptides.length} physician-prescribed peptides
+                      <Icon name="arrow" className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-          {simpleLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="px-3.5 py-2 rounded-full hover:bg-mist transition-colors">
-              {l.label}
-            </Link>
-          ))}
+            ) : (
+              <Link
+                key={l.label}
+                href={l.href}
+                className={`px-3.5 py-2 rounded-full hover:bg-mist transition-colors ${isCurrent(l.href) ? "text-blue" : "text-navy"}`}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
-          <Link href="/get-started" className="btn btn-primary btn-sm">
-            Get started
-          </Link>
-          <Link href="/contact" className="btn btn-ghost btn-sm">
+        <div className="hidden lg:flex items-center gap-4">
+          <Link href="/contact" className="text-[15px] font-medium text-navy hover:text-blue transition-colors">
             Log in
+          </Link>
+          <Link href="/get-started" className="rounded-full bg-blue text-white text-[15px] font-semibold px-4 py-2 hover:bg-blue-deep transition-colors">
+            Get started
           </Link>
         </div>
 
@@ -118,7 +125,7 @@ export default function Nav() {
 
       {/* Mobile panel */}
       <div
-        className={`lg:hidden fixed inset-x-0 top-16 bottom-0 bg-white z-40 overflow-y-auto transition-all ${
+        className={`lg:hidden fixed inset-x-0 top-[60px] bottom-0 bg-white z-40 overflow-y-auto transition-all ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -128,13 +135,12 @@ export default function Nav() {
             <ul className="grid grid-cols-1 gap-1">
               {treatments.map((t) => (
                 <li key={t.slug}>
-                  <Link
-                    href={`/treatments/${t.slug}`}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 bg-mist"
-                  >
-                    <span>
-                      <span className="block font-medium">{t.name}</span>
+                  <Link href={`/treatments/${t.slug}`} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 bg-mist">
+                    <span className="w-10 h-12 rounded-xl bg-white dot-grid flex items-center justify-center shrink-0">
+                      <VialImg slug={t.peptides[0]} className="w-7" sizes="28px" />
+                    </span>
+                    <span className="flex-1">
+                      <span className="block font-semibold">{t.name}</span>
                       <span className="block text-sm text-slate">{t.short}</span>
                     </span>
                     <Icon name="arrow" className="w-4 h-4 text-blue" />
@@ -144,22 +150,23 @@ export default function Nav() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-3">More</p>
             <ul className="space-y-1">
-              {simpleLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} onClick={() => setOpen(false)} className="block px-4 py-3 text-lg font-medium">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+              {links
+                .filter((l) => !l.menu)
+                .map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="block px-4 py-3 text-lg font-semibold">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
           <div className="flex gap-2">
-            <Link href="/get-started" onClick={() => setOpen(false)} className="btn btn-primary flex-1">
+            <Link href="/get-started" className="btn btn-primary flex-1">
               Get started
             </Link>
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-ghost flex-1">
+            <Link href="/contact" className="btn btn-ghost flex-1">
               Log in
             </Link>
           </div>

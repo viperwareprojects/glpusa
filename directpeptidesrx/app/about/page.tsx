@@ -25,7 +25,7 @@ export default function About() {
       <section className="hero-glow">
         <Container className="pt-10 md:pt-16 pb-12">
           <p className="eyebrow mb-4">About DirectPeptidesRx</p>
-          <h1 className="display text-5xl md:text-7xl max-w-4xl">
+          <h1 className="display text-4xl md:text-6xl max-w-4xl">
             Peptides, done <em>properly.</em>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-navy/80 max-w-2xl">

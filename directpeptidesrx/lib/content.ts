@@ -16,7 +16,9 @@ export type Peptide = {
   summary: string;
   bullets: string[];
   route: string;
-  labelColor: string; // vial label color
+  /** Monthly placeholder price, replace with pharmacy pricing before launch */
+  price: number;
+  labelColor?: string;
 };
 
 export type Treatment = {
@@ -40,6 +42,7 @@ export const peptides: Peptide[] = [
   {
     slug: "semaglutide",
     name: "Semaglutide",
+    price: 199,
     tag: "GLP-1",
     category: "weight-loss",
     summary: "Once-weekly GLP-1 receptor agonist that reduces appetite and improves metabolic signaling.",
@@ -50,6 +53,7 @@ export const peptides: Peptide[] = [
   {
     slug: "tirzepatide",
     name: "Tirzepatide",
+    price: 299,
     tag: "GLP-1 + GIP",
     category: "weight-loss",
     summary: "Dual-agonist that targets both GLP-1 and GIP receptors for stronger appetite and glucose control.",
@@ -58,8 +62,29 @@ export const peptides: Peptide[] = [
     labelColor: "#0A3D8F",
   },
   {
+    slug: "retatrutide",
+    name: "Retatrutide",
+    price: 349,
+    tag: "Triple agonist",
+    category: "weight-loss",
+    summary: "Next-generation GLP-1, GIP and glucagon triple agonist for patients who need more than a GLP-1 alone.",
+    bullets: ["Weekly subcutaneous injection", "Triple-receptor mechanism", "Physician-managed titration"],
+    route: "Weekly injection",
+  },
+  {
+    slug: "aod-9604",
+    name: "AOD-9604",
+    price: 179,
+    tag: "Fat metabolism",
+    category: "weight-loss",
+    summary: "Modified fragment of growth hormone studied for fat metabolism without affecting blood sugar.",
+    bullets: ["Daily subcutaneous injection", "Pairs with GLP-1 therapy", "No appetite suppression"],
+    route: "Daily injection",
+  },
+  {
     slug: "bpc-157",
     name: "BPC-157",
+    price: 149,
     tag: "Recovery",
     category: "recovery",
     summary: "Body-protective compound studied for tissue repair, gut health and tendon and ligament recovery.",
@@ -70,6 +95,7 @@ export const peptides: Peptide[] = [
   {
     slug: "tb-500",
     name: "TB-500",
+    price: 159,
     tag: "Recovery",
     category: "recovery",
     summary: "Thymosin beta-4 fragment associated with cellular migration, flexibility and injury recovery.",
@@ -78,8 +104,19 @@ export const peptides: Peptide[] = [
     labelColor: "#2F7DE1",
   },
   {
+    slug: "kpv",
+    name: "KPV",
+    price: 139,
+    tag: "Gut & inflammation",
+    category: "recovery",
+    summary: "Anti-inflammatory tripeptide studied for gut health, skin and inflammatory recovery.",
+    bullets: ["Daily oral or injection", "Gut and skin focus", "Pairs with BPC-157"],
+    route: "Daily capsule or injection",
+  },
+  {
     slug: "sermorelin",
     name: "Sermorelin",
+    price: 249,
     tag: "GH secretagogue",
     category: "growth-hormone",
     summary: "Growth hormone releasing hormone analog that supports your body's own natural GH pulses.",
@@ -90,6 +127,7 @@ export const peptides: Peptide[] = [
   {
     slug: "cjc-1295-ipamorelin",
     name: "CJC-1295 / Ipamorelin",
+    price: 279,
     tag: "GH secretagogue",
     category: "growth-hormone",
     summary: "A synergistic pair that amplifies natural growth hormone release with a clean, selective profile.",
@@ -100,6 +138,7 @@ export const peptides: Peptide[] = [
   {
     slug: "tesamorelin",
     name: "Tesamorelin",
+    price: 329,
     tag: "GH secretagogue",
     category: "growth-hormone",
     summary: "Stabilized GHRH analog studied for visceral fat reduction and body composition.",
@@ -110,6 +149,7 @@ export const peptides: Peptide[] = [
   {
     slug: "nad-plus",
     name: "NAD+",
+    price: 179,
     tag: "Longevity",
     category: "longevity",
     summary: "The coenzyme at the center of cellular energy, DNA repair and healthy aging.",
@@ -120,6 +160,7 @@ export const peptides: Peptide[] = [
   {
     slug: "mots-c",
     name: "MOTS-c",
+    price: 199,
     tag: "Longevity",
     category: "longevity",
     summary: "Mitochondrial-derived peptide studied for metabolic flexibility and exercise capacity.",
@@ -128,18 +169,29 @@ export const peptides: Peptide[] = [
     labelColor: "#0369A1",
   },
   {
-    slug: "epitalon",
-    name: "Epitalon",
+    slug: "ss-31",
+    name: "SS-31",
+    price: 229,
     tag: "Longevity",
     category: "longevity",
-    summary: "Tetrapeptide researched for telomerase activity, sleep regulation and healthy aging.",
-    bullets: ["Short 10 to 20 day cycles", "Sleep and circadian support", "1 to 2 cycles per year"],
-    route: "Cycle-based injection",
-    labelColor: "#075985",
+    summary: "Mitochondria-targeted peptide (elamipretide) studied for cellular energy, endurance and healthy aging.",
+    bullets: ["Daily subcutaneous injection", "Mitochondrial membrane support", "Pairs with NAD+ and MOTS-c"],
+    route: "Daily injection",
+  },
+  {
+    slug: "thymosin-alpha-1",
+    name: "Thymosin Alpha-1",
+    price: 249,
+    tag: "Longevity",
+    category: "longevity",
+    summary: "Immune-modulating peptide studied for immune resilience and healthy aging.",
+    bullets: ["2x weekly injection", "Immune support focus", "Physician-monitored cycles"],
+    route: "Twice-weekly injection",
   },
   {
     slug: "pt-141",
     name: "PT-141",
+    price: 99,
     tag: "Sexual health",
     category: "sexual-health",
     summary: "Bremelanotide works on the brain's melanocortin pathways to support desire and arousal.",
@@ -150,6 +202,7 @@ export const peptides: Peptide[] = [
   {
     slug: "oxytocin",
     name: "Oxytocin",
+    price: 89,
     tag: "Connection",
     category: "sexual-health",
     summary: "The bonding hormone, used in low doses for intimacy, calm and social connection.",
@@ -160,6 +213,7 @@ export const peptides: Peptide[] = [
   {
     slug: "ghk-cu",
     name: "GHK-Cu",
+    price: 129,
     tag: "Skin & hair",
     category: "skin-hair",
     summary: "Copper peptide that supports collagen, wound healing and hair follicle health.",
@@ -170,6 +224,7 @@ export const peptides: Peptide[] = [
   {
     slug: "glow",
     name: "GLOW Blend",
+    price: 199,
     tag: "Skin & hair",
     category: "skin-hair",
     summary: "GHK-Cu, BPC-157 and TB-500 combined for skin, recovery and whole-body repair.",
@@ -180,6 +235,7 @@ export const peptides: Peptide[] = [
   {
     slug: "selank",
     name: "Selank",
+    price: 119,
     tag: "Sleep & stress",
     category: "sleep-stress",
     summary: "Anxiolytic peptide studied for calm focus without sedation or dependence.",
@@ -188,8 +244,19 @@ export const peptides: Peptide[] = [
     labelColor: "#4F46E5",
   },
   {
+    slug: "semax",
+    name: "Semax",
+    price: 129,
+    tag: "Focus",
+    category: "sleep-stress",
+    summary: "Nootropic peptide studied for focus, memory and stress resilience, taken as a nasal spray.",
+    bullets: ["Daily nasal spray", "Focus and memory support", "No needles required"],
+    route: "Daily nasal spray",
+  },
+  {
     slug: "dsip",
     name: "DSIP",
+    price: 129,
     tag: "Sleep & stress",
     category: "sleep-stress",
     summary: "Delta sleep-inducing peptide researched for deeper, more restorative sleep architecture.",
@@ -218,7 +285,7 @@ export const treatments: Treatment[] = [
       { stat: "20.9%", label: "average body-weight loss with tirzepatide", note: "SURMOUNT-1 trial, 72 weeks" },
       { stat: "Weekly", label: "one small injection, no daily pills" },
     ],
-    peptides: ["semaglutide", "tirzepatide"],
+    peptides: ["semaglutide", "tirzepatide", "retatrutide", "aod-9604"],
     faqs: [
       {
         q: "Is compounded semaglutide the same as Ozempic or Wegovy?",
@@ -252,7 +319,7 @@ export const treatments: Treatment[] = [
       { stat: "4 to 8 wk", label: "typical targeted recovery cycle" },
       { stat: "100%", label: "online. No clinic visits." },
     ],
-    peptides: ["bpc-157", "tb-500"],
+    peptides: ["bpc-157", "tb-500", "kpv"],
     faqs: [
       {
         q: "What does a recovery protocol look like?",
@@ -301,7 +368,7 @@ export const treatments: Treatment[] = [
     eyebrow: "Cellular health",
     headline: ["Age on", "your terms."],
     intro:
-      "NAD+, MOTS-c and epitalon support cellular energy, mitochondrial function and healthy aging, prescribed and monitored by your physician.",
+      "NAD+, MOTS-c and SS-31 support cellular energy, mitochondrial function and healthy aging, prescribed and monitored by your physician.",
     priceFrom: 179,
     image: u("1552674605-db6ffd4facb5"),
     imageAlt: "Runners silhouetted against a sunrise",
@@ -312,7 +379,7 @@ export const treatments: Treatment[] = [
       { stat: "3", label: "longevity peptides, one personalized plan" },
       { stat: "Lab-tracked", label: "optional biomarker panels to measure progress" },
     ],
-    peptides: ["nad-plus", "mots-c", "epitalon"],
+    peptides: ["nad-plus", "mots-c", "ss-31", "thymosin-alpha-1"],
     faqs: [
       {
         q: "Why injectable NAD+ instead of a supplement?",
@@ -390,7 +457,7 @@ export const treatments: Treatment[] = [
       { stat: "Nasal", label: "Selank spray, no needles required" },
       { stat: "Deep sleep", label: "DSIP targets slow-wave sleep" },
     ],
-    peptides: ["selank", "dsip"],
+    peptides: ["selank", "dsip", "semax"],
     faqs: [
       {
         q: "Will I feel groggy in the morning?",
@@ -404,13 +471,12 @@ export const treatmentBySlug = (slug: string) => treatments.find((t) => t.slug =
 export const peptideBySlug = (slug: string) => peptides.find((p) => p.slug === slug);
 
 export const trustPoints = [
-  { icon: "stethoscope", label: "Licensed U.S. physicians" },
-  { icon: "ban", label: "No membership fee" },
-  { icon: "truck", label: "Free, discreet shipping" },
-  { icon: "flask", label: "Licensed 503A pharmacies" },
-  { icon: "beaker", label: "Third-party tested" },
-  { icon: "monitor", label: "100% online" },
-  { icon: "chat", label: "Unlimited messaging" },
+  { icon: "stethoscope", label: "Licensed U.S. Physicians" },
+  { icon: "truck", label: "Free, Discreet Shipping" },
+  { icon: "flask", label: "Compounded in the USA" },
+  { icon: "ban", label: "No Insurance Needed" },
+  { icon: "chat", label: "24/7 Care Team" },
+  { icon: "monitor", label: "100% Online" },
 ];
 
 export const steps = [

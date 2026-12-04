@@ -32,7 +32,7 @@ export default function FAQPage() {
       <section className="hero-glow">
         <Container className="pt-10 md:pt-16 pb-12">
           <p className="eyebrow mb-4">FAQ</p>
-          <h1 className="display text-5xl md:text-7xl max-w-3xl">
+          <h1 className="display text-4xl md:text-6xl max-w-3xl">
             Everything you want to <em>know.</em>
           </h1>
         </Container>

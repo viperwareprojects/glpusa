@@ -18,7 +18,6 @@
   --color-success: #15a36c;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   --radius-2xl: 1.25rem;
@@ -52,17 +51,17 @@ body {
   color: #fff;
 }
 
-/* Display headings */
+/* Display headings: bold sans, like the Direct Peptides shop */
 .display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
 }
 
 .display em,
 .accent {
-  font-style: italic;
+  font-style: normal;
   color: var(--color-blue);
 }
 
@@ -159,6 +158,87 @@ body {
 .card {
   background: var(--color-mist);
   border-radius: var(--radius-3xl);
+}
+/* Shop-style white panel with hairline + soft shadow */
+.panel {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(23, 26, 46, 0.03), 0 10px 30px -18px rgba(23, 26, 46, 0.18);
+}
+/* Shop CTA button: blue pill with a white round icon on the left */
+.btn-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.18s ease;
+}
+.btn-shop:hover {
+  background: var(--color-blue-deep);
+}
+.btn-shop:active {
+  transform: translateY(1px);
+}
+.btn-shop .ico {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-shop:hover .ico svg {
+  transform: rotate(-45deg);
+}
+.btn-shop .ico svg {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Round blue plus / arrow button on product cards */
+.btn-round {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: var(--color-blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(0, 126, 255, 0.7);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn-round:hover {
+  background: var(--color-blue-deep);
+  transform: translateY(-1px);
+}
+/* Typewriter caret */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: var(--color-blue);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+/* Hero photo fade to white like the shop */
+.hero-fade {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+  mask-image: linear-gradient(#000 55%, transparent 100%);
 }
 .card-sky {
   background: var(--color-sky);
@@ -281,8 +361,8 @@ body {
 
 /* Prose for legal pages */
 .prose-legal h2 {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-weight: 700;
+  font-size: 1.5rem;
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
   letter-spacing: -0.01em;

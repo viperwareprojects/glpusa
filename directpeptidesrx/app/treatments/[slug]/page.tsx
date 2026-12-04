@@ -47,7 +47,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
                 <span className="text-navy">{t.name}</span>
               </nav>
               <p className="eyebrow mb-4">{t.eyebrow}</p>
-              <h1 className="display text-5xl md:text-7xl">
+              <h1 className="display text-4xl md:text-6xl">
                 {t.headline[0]} <em>{t.headline[1]}</em>
               </h1>
               <p className="mt-6 text-lg md:text-xl text-navy/80 max-w-xl">{t.intro}</p>
@@ -72,7 +72,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
 
       <div className="border-b border-line">
         <Container className="py-5">
-          <TrustStrip />
+          <TrustStrip variant="inline" />
         </Container>
       </div>
 

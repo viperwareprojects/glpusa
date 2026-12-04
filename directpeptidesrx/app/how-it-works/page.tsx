@@ -29,7 +29,7 @@ export default function HowItWorks() {
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <p className="eyebrow mb-4">How it works</p>
-              <h1 className="display text-5xl md:text-7xl">
+              <h1 className="display text-4xl md:text-6xl">
                 Real physicians. <em>Real prescriptions.</em> Zero waiting rooms.
               </h1>
               <p className="mt-6 text-lg md:text-xl text-navy/80 max-w-xl">
@@ -52,7 +52,7 @@ export default function HowItWorks() {
 
       <div className="border-b border-line">
         <Container className="py-5">
-          <TrustStrip />
+          <TrustStrip variant="inline" />
         </Container>
       </div>
 

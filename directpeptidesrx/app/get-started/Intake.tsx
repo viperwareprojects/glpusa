@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import Icon from "@/components/Icon";
-import Vial from "@/components/Vial";
+import VialImg from "@/components/VialImg";
 import { treatments } from "@/lib/content";
 
 const states = [
@@ -229,7 +229,7 @@ export default function Intake() {
               {t && <p className="text-sm text-slate mt-1">{t.short}</p>}
             </div>
             <div className="w-16 shrink-0">
-              <Vial name={t ? t.short.split(",")[0].split(" & ")[0] : "Rx"} color="#007EFF" className="w-full" />
+              <VialImg slug={t ? t.peptides[0] : "bpc-157"} className="w-full" sizes="64px" />
             </div>
           </div>
           <ul className="mt-6 space-y-2.5 text-sm">

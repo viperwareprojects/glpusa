@@ -1,16 +1,17 @@
 import Icon from "./Icon";
 import { trustPoints } from "@/lib/content";
 
-export default function TrustStrip({ variant = "inline" }: { variant?: "inline" | "marquee" }) {
+/** Navy ticker bar with white check badges, as on the Direct Peptides shop. */
+export default function TrustStrip({ variant = "marquee" }: { variant?: "inline" | "marquee" }) {
   if (variant === "marquee") {
-    const items = [...trustPoints, ...trustPoints];
+    const items = [...trustPoints, ...trustPoints, ...trustPoints];
     return (
-      <div className="marquee overflow-hidden border-y border-line bg-white py-3.5">
-        <div className="marquee-track gap-10 px-5">
+      <div className="marquee overflow-hidden bg-navy text-white">
+        <div className="marquee-track gap-12 px-6 py-2.5">
           {items.map((t, i) => (
-            <span key={i} className="flex items-center gap-2 text-sm font-medium text-navy whitespace-nowrap">
-              <span className="w-5 h-5 rounded-full bg-blue text-white flex items-center justify-center">
-                <Icon name="check" className="w-3 h-3" />
+            <span key={i} className="flex items-center gap-2.5 text-[13px] font-medium whitespace-nowrap">
+              <span className="w-4 h-4 rounded-full bg-white text-navy flex items-center justify-center">
+                <Icon name="check" className="w-2.5 h-2.5" />
               </span>
               {t.label}
             </span>
