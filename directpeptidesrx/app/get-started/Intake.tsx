@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSession } from "next-auth/react";
 import Icon from "@/components/Icon";
 import VialImg from "@/components/VialImg";
 import { peptides, treatments, type Peptide } from "@/lib/content";
@@ -40,6 +41,18 @@ export default function Intake() {
   const [months, setMonths] = useState<Months>(6);
   const [form, setForm] = useState({ first: "", email: "", state: "", dob: "", sex: "" });
   const [done, setDone] = useState(false);
+  const { data: session } = useSession();
+
+  // Signed-in visitors: prefill first name and email from their Google account (only into empty fields).
+  useEffect(() => {
+    const u = session?.user;
+    if (!u) return;
+    setForm((f) => ({
+      ...f,
+      first: f.first || (u.name?.split(" ")[0] ?? ""),
+      email: f.email || (u.email ?? ""),
+    }));
+  }, [session?.user]);
 
   const t = useMemo(() => treatments.find((x) => x.slug === treatment), [treatment]);
   const options = useMemo(

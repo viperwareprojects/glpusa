@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import VialImg from "./VialImg";
@@ -46,6 +47,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const path = usePathname();
+  const { data: session } = useSession();
+  const user = session?.user;
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -147,9 +150,16 @@ export default function Nav() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-4">
-          <Link href="/contact" className="text-[15px] font-medium text-navy hover:text-blue transition-colors">
-            Log in
-          </Link>
+          {user ? (
+            <Link href="/account" className="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 hover:bg-mist transition-colors" aria-label="Your account">
+              <Avatar name={user.name} image={user.image} />
+              <span className="text-[15px] font-medium text-navy max-w-[120px] truncate">{user.name?.split(" ")[0] ?? "Account"}</span>
+            </Link>
+          ) : (
+            <Link href="/login" className="text-[15px] font-medium text-navy hover:text-blue transition-colors">
+              Log in
+            </Link>
+          )}
           <Link href="/get-started" className="rounded-full bg-blue text-white text-[15px] font-semibold px-4 py-2 hover:bg-blue-deep transition-colors">
             Get started
           </Link>
@@ -210,9 +220,16 @@ export default function Nav() {
             <Link href="/get-started" className="btn btn-primary flex-1">
               Get started
             </Link>
-            <Link href="/contact" className="btn btn-ghost flex-1">
-              Log in
-            </Link>
+            {user ? (
+              <Link href="/account" className="btn btn-ghost flex-1">
+                <Avatar name={user.name} image={user.image} size={22} />
+                Account
+              </Link>
+            ) : (
+              <Link href="/login" className="btn btn-ghost flex-1">
+                Log in
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -239,4 +256,15 @@ export function iconFor(slug: string) {
     default:
       return "sparkle";
   }
+}
+
+function Avatar({ name, image, size = 30 }: { name?: string | null; image?: string | null; size?: number }) {
+  return image ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={image} alt="" width={size} height={size} referrerPolicy="no-referrer" className="rounded-full" style={{ width: size, height: size }} />
+  ) : (
+    <span className="rounded-full bg-sky text-blue flex items-center justify-center text-xs font-bold" style={{ width: size, height: size }}>
+      {(name ?? "?").charAt(0).toUpperCase()}
+    </span>
+  );
 }
