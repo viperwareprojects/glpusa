@@ -129,40 +129,49 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Promo banner with vials at the corners */}
+        {/* Promo banner: compact stack on phones, two centered rows on tablets/laptops, one row with corner vials on wide screens */}
         <Reveal>
-          <div className="relative mt-4 overflow-hidden rounded-2xl border border-sky-3 bg-gradient-to-r from-white via-sky-2 to-white px-5 py-5 md:py-6">
+          <div className="relative mt-4 overflow-hidden rounded-2xl border border-sky-3 bg-gradient-to-r from-white via-sky-2 to-white px-4 py-5 sm:px-6 xl:px-16 xl:py-6">
             <div className="absolute inset-0 dot-grid opacity-60" />
             <VialImg
               slug="semaglutide"
-              className="absolute -left-4 -top-6 w-[72px] md:w-[90px] -rotate-[28deg] hidden sm:block"
+              className="absolute -left-4 -top-6 w-[84px] -rotate-[28deg] hidden xl:block"
               sizes="90px"
             />
             <VialImg
               slug="bpc-157"
-              className="absolute -right-4 -bottom-8 w-[72px] md:w-[90px] rotate-[24deg] hidden sm:block"
+              className="absolute -right-4 -bottom-8 w-[84px] rotate-[24deg] hidden xl:block"
               sizes="90px"
             />
-            <div className="relative flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-center md:text-left">
-              <p className="text-[2.6rem] md:text-[3.2rem] leading-none font-bold tracking-tight text-[#0b8a3e]">
-                $0 <span className="text-lg md:text-xl font-semibold">consult</span>
-              </p>
-              <div className="md:border-l md:border-line md:pl-8">
-                <p className="font-bold text-lg leading-tight">New patient offer</p>
-                <p className="text-slate text-sm">Physician review included, no membership fee</p>
+            <div className="relative flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap items-center justify-center gap-y-4 sm:gap-y-5 gap-x-8">
+              {/* Offer */}
+              <div className="flex items-center justify-center gap-4 sm:gap-6 w-full sm:basis-full xl:basis-auto xl:w-auto">
+                <p className="shrink-0 text-center sm:text-left leading-none font-bold tracking-tight text-[#0b8a3e] whitespace-nowrap">
+                  <span className="text-[2.75rem] sm:text-[3.2rem]">$0</span>
+                  <span className="block sm:inline sm:ml-2 text-base sm:text-xl font-semibold mt-1 sm:mt-0">consult</span>
+                </p>
+                <div className="min-w-0 border-l border-line pl-4 sm:pl-6">
+                  <p className="font-bold text-base sm:text-lg leading-tight">New patient offer</p>
+                  <p className="text-slate text-[13px] sm:text-sm mt-0.5 leading-snug">
+                    Physician review included, <span className="whitespace-nowrap">no membership fee</span>
+                  </p>
+                </div>
               </div>
-              <CopyCode code="RXSTART" />
-              <div className="flex gap-1.5">
-                {[
-                  ["5", "min intake"],
-                  ["24", "hr review"],
-                  ["2-5", "day ship"],
-                ].map(([n, l]) => (
-                  <span key={l} className="rounded-xl bg-white shadow-soft px-3 py-1.5 text-center min-w-[60px]">
-                    <span className="block text-lg font-bold leading-none">{n}</span>
-                    <span className="block text-[10px] text-slate mt-0.5">{l}</span>
-                  </span>
-                ))}
+              {/* Code + quick facts */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:basis-full xl:basis-auto xl:w-auto">
+                <CopyCode code="RXSTART" />
+                <div className="grid grid-cols-3 gap-1.5 w-full max-w-[300px] sm:w-auto sm:flex">
+                  {[
+                    ["5", "min intake"],
+                    ["24", "hr review"],
+                    ["2-5", "day ship"],
+                  ].map(([n, l]) => (
+                    <span key={l} className="rounded-xl bg-white shadow-soft px-3 py-1.5 text-center sm:min-w-[64px]">
+                      <span className="block text-lg font-bold leading-none">{n}</span>
+                      <span className="block text-[10px] text-slate mt-0.5 whitespace-nowrap">{l}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
