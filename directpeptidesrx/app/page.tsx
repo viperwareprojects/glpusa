@@ -90,8 +90,14 @@ export default function Home() {
                   href={`/treatments/${t.slug}`}
                   className="group panel flex items-center gap-3 p-3 md:p-4 h-full hover:bg-sky-2 transition-colors"
                 >
-                  <span className="w-14 h-16 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
-                    <VialImg slug={t.peptides[0]} className="w-10 transition-transform group-hover:-translate-y-0.5" sizes="40px" />
+                  <span className="relative w-14 h-16 rounded-xl bg-mist shrink-0 overflow-hidden">
+                    <Image
+                      src={t.image}
+                      alt={t.imageAlt}
+                      fill
+                      sizes="56px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
                   </span>
                   <span className="min-w-0">
                     <span className="block font-semibold leading-tight">{t.name}</span>
