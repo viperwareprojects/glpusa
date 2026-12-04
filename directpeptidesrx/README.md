@@ -41,4 +41,4 @@ Next.js. No environment variables are required.
 - [ ] Hook up the "Log in" button to the patient portal.
 
 
-Vial renders in `public/vials/` are the real Direct Peptides product renders (DP1-S/DP2-T/DP3-R map to semaglutide/tirzepatide/retatrutide). Per-peptide monthly prices in `lib/content.ts` are placeholders.
+Vial renders in `public/vials/` are the real Direct Peptides product renders (DP1-S/DP2-T map to semaglutide/tirzepatide). Per-peptide monthly prices in `lib/content.ts` are placeholders.

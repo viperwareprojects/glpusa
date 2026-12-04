@@ -13,7 +13,6 @@ import { faqs, peptides, steps, treatments, u } from "@/lib/content";
 const featured = [
   "semaglutide",
   "tirzepatide",
-  "retatrutide",
   "bpc-157",
   "tb-500",
   "nad-plus",

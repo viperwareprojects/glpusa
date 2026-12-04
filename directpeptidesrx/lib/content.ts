@@ -62,16 +62,6 @@ export const peptides: Peptide[] = [
     labelColor: "#0A3D8F",
   },
   {
-    slug: "retatrutide",
-    name: "Retatrutide",
-    price: 349,
-    tag: "Triple agonist",
-    category: "weight-loss",
-    summary: "Next-generation GLP-1, GIP and glucagon triple agonist for patients who need more than a GLP-1 alone.",
-    bullets: ["Weekly subcutaneous injection", "Triple-receptor mechanism", "Physician-managed titration"],
-    route: "Weekly injection",
-  },
-  {
     slug: "aod-9604",
     name: "AOD-9604",
     price: 179,
@@ -285,7 +275,7 @@ export const treatments: Treatment[] = [
       { stat: "20.9%", label: "average body-weight loss with tirzepatide", note: "SURMOUNT-1 trial, 72 weeks" },
       { stat: "Weekly", label: "one small injection, no daily pills" },
     ],
-    peptides: ["semaglutide", "tirzepatide", "retatrutide", "aod-9604"],
+    peptides: ["semaglutide", "tirzepatide", "aod-9604"],
     faqs: [
       {
         q: "Is compounded semaglutide the same as Ozempic or Wegovy?",
