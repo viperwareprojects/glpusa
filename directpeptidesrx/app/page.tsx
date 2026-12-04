@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import Accordion from "@/components/Accordion";
 import TrustStrip from "@/components/TrustStrip";
 import PeptideCard from "@/components/PeptideCard";
+import AutoRail from "@/components/AutoRail";
 import Typewriter from "@/components/Typewriter";
 import CopyCode from "@/components/CopyCode";
 import { faqs, peptides, steps, treatments, u } from "@/lib/content";
@@ -177,15 +178,13 @@ export default function Home() {
           </div>
         </section>
       </div>
-      <div className="mt-5 overflow-x-auto no-scrollbar">
-        <div className="flex gap-5 px-4 w-max mx-auto xl:pl-[max(1rem,calc((100vw-1200px)/2+1rem))]">
-          {featured.map((p) => (
-            <div key={p.slug} className="w-[272px] shrink-0">
-              <PeptideCard p={p} compact layout="rail" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <AutoRail className="mt-5" innerClassName="pl-4 xl:pl-[max(1rem,calc((100vw-1200px)/2+1rem))]">
+        {featured.map((p) => (
+          <div key={p.slug} className="w-[272px] shrink-0">
+            <PeptideCard p={p} compact layout="rail" />
+          </div>
+        ))}
+      </AutoRail>
 
       <div className="mx-auto max-w-[1200px] px-4">
         {/* Two feature cards */}
