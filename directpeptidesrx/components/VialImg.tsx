@@ -22,7 +22,7 @@ export default function VialImg({
   return (
     <span className={`${/\babsolute\b/.test(className) ? "" : "relative"} block aspect-[12/13] ${className}`}>
       <Image
-        src={`/vials/${slug}.webp`}
+        src={`/vials/${slug}${slug.endsWith("-tablets") ? ".svg" : ".webp"}`}
         alt={alt ?? `${slug} vial`}
         fill
         priority={priority}

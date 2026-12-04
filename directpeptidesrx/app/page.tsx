@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import Accordion from "@/components/Accordion";
 import TrustStrip from "@/components/TrustStrip";
 import PeptideCard from "@/components/PeptideCard";
+import AutoRail from "@/components/AutoRail";
 import Typewriter from "@/components/Typewriter";
 import CopyCode from "@/components/CopyCode";
 import { faqs, peptides, steps, treatments, u } from "@/lib/content";
@@ -13,6 +14,8 @@ import { faqs, peptides, steps, treatments, u } from "@/lib/content";
 const featured = [
   "semaglutide",
   "tirzepatide",
+  "semaglutide-tablets",
+  "tirzepatide-tablets",
   "bpc-157",
   "tb-500",
   "nad-plus",
@@ -72,8 +75,58 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4">
+        {/* Browse by goal */}
+        <section className="mt-7">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="display text-[1.7rem] md:text-3xl">Browse by goal</h2>
+            <Link href="/how-it-works" className="text-sm font-semibold text-blue hover:text-blue-deep whitespace-nowrap">
+              How it works ›
+            </Link>
+          </div>
+          <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {treatments.map((t, i) => (
+              <Reveal key={t.slug} delay={i * 40}>
+                <Link
+                  href={`/treatments/${t.slug}`}
+                  className="group panel flex items-center gap-3 p-3 md:p-4 h-full hover:bg-sky-2 transition-colors"
+                >
+                  <span className="relative w-14 h-16 rounded-xl bg-mist shrink-0 overflow-hidden">
+                    <Image
+                      src={t.image}
+                      alt={t.imageAlt}
+                      fill
+                      sizes="56px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold leading-tight">{t.name}</span>
+                    <span className="block text-xs text-slate mt-0.5 truncate">{t.short}</span>
+                    <span className="block text-sm font-semibold text-blue mt-1">From ${t.priceFrom}/mo</span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+            <Reveal delay={treatments.length * 40}>
+              <Link
+                href="/peptides"
+                className="group panel flex items-center gap-3 p-3 md:p-4 h-full bg-sky-2 hover:bg-sky transition-colors"
+              >
+                <span className="w-14 h-16 rounded-xl bg-white dot-grid flex items-center justify-center shrink-0 overflow-hidden">
+                  <Icon name="arrow" className="w-5 h-5 text-blue transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-tight">Shop all</span>
+                  <span className="block text-xs text-slate mt-0.5 truncate">All {peptides.length} peptides</span>
+                  <span className="block text-sm font-semibold text-blue mt-1">View catalog ›</span>
+                </span>
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+
         {/* Prescription notice box (replaces "Research Use Only") */}
-        <div className="mt-7 rounded-2xl border border-line px-4 py-3.5">
+        <div className="mt-10 rounded-2xl border border-line px-4 py-3.5">
           <p className="text-sm font-semibold">Prescription only</p>
           <p className="text-xs text-slate mt-0.5">
             Every treatment requires an evaluation by a licensed physician, who decides whether a prescription is appropriate.
@@ -82,40 +135,49 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Promo banner with vials at the corners */}
+        {/* Promo banner: compact stack on phones, two centered rows on tablets/laptops, one row with corner vials on wide screens */}
         <Reveal>
-          <div className="relative mt-4 overflow-hidden rounded-2xl border border-sky-3 bg-gradient-to-r from-white via-sky-2 to-white px-5 py-5 md:py-6">
+          <div className="relative mt-4 overflow-hidden rounded-2xl border border-sky-3 bg-gradient-to-r from-white via-sky-2 to-white px-4 py-5 sm:px-6 xl:px-16 xl:py-6">
             <div className="absolute inset-0 dot-grid opacity-60" />
             <VialImg
               slug="semaglutide"
-              className="absolute -left-4 -top-6 w-[72px] md:w-[90px] -rotate-[28deg] hidden sm:block"
+              className="absolute -left-4 -top-6 w-[84px] -rotate-[28deg] hidden xl:block"
               sizes="90px"
             />
             <VialImg
               slug="bpc-157"
-              className="absolute -right-4 -bottom-8 w-[72px] md:w-[90px] rotate-[24deg] hidden sm:block"
+              className="absolute -right-4 -bottom-8 w-[84px] rotate-[24deg] hidden xl:block"
               sizes="90px"
             />
-            <div className="relative flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-center md:text-left">
-              <p className="text-[2.6rem] md:text-[3.2rem] leading-none font-bold tracking-tight text-[#0b8a3e]">
-                $0 <span className="text-lg md:text-xl font-semibold">consult</span>
-              </p>
-              <div className="md:border-l md:border-line md:pl-8">
-                <p className="font-bold text-lg leading-tight">New patient offer</p>
-                <p className="text-slate text-sm">Physician review included, no membership fee</p>
+            <div className="relative flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap items-center justify-center gap-y-4 sm:gap-y-5 gap-x-8">
+              {/* Offer */}
+              <div className="flex items-center justify-center gap-4 sm:gap-6 w-full sm:basis-full xl:basis-auto xl:w-auto">
+                <p className="shrink-0 text-center sm:text-left leading-none font-bold tracking-tight text-[#0b8a3e] whitespace-nowrap">
+                  <span className="text-[2.75rem] sm:text-[3.2rem]">$0</span>
+                  <span className="block sm:inline sm:ml-2 text-base sm:text-xl font-semibold mt-1 sm:mt-0">consult</span>
+                </p>
+                <div className="min-w-0 border-l border-line pl-4 sm:pl-6">
+                  <p className="font-bold text-base sm:text-lg leading-tight">New patient offer</p>
+                  <p className="text-slate text-[13px] sm:text-sm mt-0.5 leading-snug">
+                    Physician review included, <span className="whitespace-nowrap">no membership fee</span>
+                  </p>
+                </div>
               </div>
-              <CopyCode code="RXSTART" />
-              <div className="flex gap-1.5">
-                {[
-                  ["5", "min intake"],
-                  ["24", "hr review"],
-                  ["2-5", "day ship"],
-                ].map(([n, l]) => (
-                  <span key={l} className="rounded-xl bg-white shadow-soft px-3 py-1.5 text-center min-w-[60px]">
-                    <span className="block text-lg font-bold leading-none">{n}</span>
-                    <span className="block text-[10px] text-slate mt-0.5">{l}</span>
-                  </span>
-                ))}
+              {/* Code + quick facts */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:basis-full xl:basis-auto xl:w-auto">
+                <CopyCode code="RXSTART" />
+                <div className="grid grid-cols-3 gap-1.5 w-full max-w-[300px] sm:w-auto sm:flex">
+                  {[
+                    ["5", "min intake"],
+                    ["24", "hr review"],
+                    ["2-5", "day ship"],
+                  ].map(([n, l]) => (
+                    <span key={l} className="rounded-xl bg-white shadow-soft px-3 py-1.5 text-center sm:min-w-[64px]">
+                      <span className="block text-lg font-bold leading-none">{n}</span>
+                      <span className="block text-[10px] text-slate mt-0.5 whitespace-nowrap">{l}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -131,15 +193,13 @@ export default function Home() {
           </div>
         </section>
       </div>
-      <div className="mt-5 overflow-x-auto no-scrollbar">
-        <div className="flex gap-5 px-4 w-max mx-auto xl:pl-[max(1rem,calc((100vw-1200px)/2+1rem))]">
-          {featured.map((p) => (
-            <div key={p.slug} className="w-[272px] shrink-0">
-              <PeptideCard p={p} compact layout="rail" />
-            </div>
-          ))}
-        </div>
-      </div>
+      <AutoRail className="mt-5" innerClassName="pl-4 xl:pl-[max(1rem,calc((100vw-1200px)/2+1rem))]">
+        {featured.map((p) => (
+          <div key={p.slug} className="w-[272px] shrink-0">
+            <PeptideCard p={p} compact layout="rail" />
+          </div>
+        ))}
+      </AutoRail>
 
       <div className="mx-auto max-w-[1200px] px-4">
         {/* Two feature cards */}
@@ -191,35 +251,6 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
-
-        {/* Browse by goal */}
-        <section className="mt-10">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="display text-[1.7rem] md:text-3xl">Browse by goal</h2>
-            <Link href="/how-it-works" className="text-sm font-semibold text-blue hover:text-blue-deep whitespace-nowrap">
-              How it works ›
-            </Link>
-          </div>
-          <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {treatments.map((t, i) => (
-              <Reveal key={t.slug} delay={i * 40}>
-                <Link
-                  href={`/treatments/${t.slug}`}
-                  className="group panel flex items-center gap-3 p-3 md:p-4 h-full hover:bg-sky-2 transition-colors"
-                >
-                  <span className="w-14 h-16 rounded-xl bg-mist dot-grid flex items-center justify-center shrink-0 overflow-hidden">
-                    <VialImg slug={t.peptides[0]} className="w-10 transition-transform group-hover:-translate-y-0.5" sizes="40px" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold leading-tight">{t.name}</span>
-                    <span className="block text-xs text-slate mt-0.5 truncate">{t.short}</span>
-                    <span className="block text-sm font-semibold text-blue mt-1">From ${t.priceFrom}/mo</span>
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
         {/* Our process */}
         <Reveal>
