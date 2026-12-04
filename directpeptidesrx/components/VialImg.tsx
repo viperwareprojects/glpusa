@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * Real Direct Peptides vial render from /public/vials/<slug>.webp.
- * Renders are ~390x800 (shadow-trimmed cutouts). Wrap in a sized container; the image fills it with object-contain.
+ * Renders are the shop's current tilted studio renders, ~750x1000 with their own soft floor shadow. Wrap in a sized container; the image fills it with object-contain.
  */
 export default function VialImg({
   slug,
@@ -20,7 +20,7 @@ export default function VialImg({
   imgClassName?: string;
 }) {
   return (
-    <span className={`${/\babsolute\b/.test(className) ? "" : "relative"} block aspect-[3/4] ${className}`}>
+    <span className={`${/\babsolute\b/.test(className) ? "" : "relative"} block aspect-[12/13] ${className}`}>
       <Image
         src={`/vials/${slug}.webp`}
         alt={alt ?? `${slug} vial`}

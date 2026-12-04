@@ -41,7 +41,7 @@ export default function PeptideCard({ p, compact = false, layout = "grid" }: { p
         <VialImg
           slug={p.slug}
           alt={`${p.name} vial`}
-          className="absolute inset-x-0 top-[9%] mx-auto w-auto h-[80%] transition-transform duration-500 group-hover:scale-[1.05]"
+          className="absolute inset-x-0 top-[6%] mx-auto w-auto h-[88%] transition-transform duration-500 group-hover:scale-[1.05]"
           imgClassName="drop-shadow-[0_10px_8px_rgba(72,76,96,.16)] drop-shadow-[0_2px_3px_rgba(72,76,96,.10)]"
           sizes="(min-width: 1024px) 280px, (min-width: 768px) 40vw, 80vw"
         />
